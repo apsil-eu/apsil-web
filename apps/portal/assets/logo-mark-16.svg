@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" width="16" height="16" role="img" aria-label="Apsil">
+  <title>Apsil</title>
+  <!-- Version simplifiee 16x16 (traits epaissis, favicon / tray Windows) -->
+  <path d="M 4 13 L 14 7" fill="none" stroke="#9A9891" stroke-width="1.6" stroke-linecap="round"/>
+  <path d="M 2 13 Q 5.5 5.2 13.5 3" fill="none" stroke="#EDEBE6" stroke-width="2.1" stroke-linecap="round"/>
+  <path d="M 7.1 6.4 L 9.2 9.9" fill="none" stroke="#E87A24" stroke-width="1.4" stroke-linecap="round"/>
+  <circle cx="7.1" cy="6.4" r="1.9" fill="#E87A24"/>
+</svg>

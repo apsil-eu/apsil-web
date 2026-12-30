@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'none'; img-src 'self' data:; font-src 'self'; style-src 'self'; script-src 'self';">
+  <meta name="theme-color" content="#F59E0B">
+  <meta name="description" content="Apsil Trust Center — Security, read-only CIG gRPC SDK, local DPAPI encryption, zero .p4k assets, CIG Developer Terms §1–§8 self-audit and SHA-256 verification.">
+  <meta property="og:site_name" content="Apsil">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://apsil.eu/security.html">
+  <meta property="og:title" content="Apsil — Security, Transparency &amp; Compliance">
+  <meta property="og:description" content="Strict CSP connect-src 'none', zero admin rights, zero DLL hooks, open-source AGPL-3.0 / MIT and EU hosting (DE/FR).">
+  <meta property="og:image" content="https://apsil.eu/assets/og-preview-1200x630.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://apsil.eu/assets/og-preview-1200x630.png">
+  <title>Apsil — Security, Transparency &amp; Compliance</title>
+  <link rel="icon" type="image/svg+xml" href="assets/logo-mark-16.svg">
+  <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png">
+  <link rel="stylesheet" href="tokens.css">
+  <link rel="stylesheet" href="site.css">
+</head>
+<body class="site-body surface-portal" data-page="security">
+
+  <header class="site-header">
+    <div class="site-container">
+      <div class="site-header__bar">
+        <div class="site-brand-wrap">
+          <a class="site-brand" href="index.html">
+            <img src="assets/logo-mark.svg" width="22" height="22" alt="Apsil logo">
+            <span class="site-brand__wordmark">APSIL</span>
+          </a>
+        </div>
+
+        <nav class="site-nav site-nav--compact" id="site-nav-panel" aria-label="Main navigation" data-i18n-aria="nav.aria">
+          <a class="site-nav__link" href="index.html#apercu" data-i18n="nav.replay">Replay</a>
+          <a class="site-nav__link" href="index.html#telechargements" data-i18n="nav.downloads">Downloads</a>
+          <a class="site-nav__link" href="packs.html" data-i18n="nav.packs">Packs</a>
+          <a class="site-nav__link" href="security.html" aria-current="page" data-i18n="nav.security">Security</a>
+          <a class="v-btn v-btn--primary site-nav__cta-mobile" href="https://replay.apsil.eu/" data-apsil-href="replay_live_url" rel="noopener noreferrer" data-i18n="nav.openReplay">Open Replay</a>
+        </nav>
+
+        <div class="site-header__actions">
+          <button type="button" id="btn-toggle-lang" class="site-lang-btn font-mono" aria-pressed="true" aria-label="Switch to French"><span class="site-lang-btn__opt" data-lang-opt="fr">fr</span><span class="site-lang-btn__sep" aria-hidden="true">/</span><span class="site-lang-btn__opt is-active" data-lang-opt="en">EN</span></button>
+          <button type="button" id="btn-toggle-colorblind" class="v-btn v-btn--colorblind site-cb-btn" aria-pressed="false" aria-label="Enable Okabe-Ito colorblind mode" title="Okabe-Ito colorblind palette" data-i18n-aria="nav.colorblindAria" data-i18n-title="nav.colorblindTitle">
+            <span class="v-icon v-icon--sm" data-icon="icon-eye" aria-hidden="true"></span>
+            <span class="site-cb-btn__label" data-i18n="nav.colorblind">Colorblind</span>
+          </button>
+          <a class="v-btn v-btn--primary site-header__cta" href="https://replay.apsil.eu/" data-apsil-href="replay_live_url" rel="noopener noreferrer">
+            <span data-i18n="nav.openReplay">Open Replay</span>
+            <span class="v-icon v-icon--sm" data-icon="icon-chevron-right" aria-hidden="true"></span>
+          </a>
+          <button type="button" id="btn-nav-toggle" class="site-menu-btn" aria-expanded="false" aria-controls="site-nav-panel" aria-label="Open menu" data-i18n-aria="nav.menuAria">
+            <span class="v-icon v-icon--sm" data-icon="icon-menu" aria-hidden="true"></span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="site-main site-main--landing">
+
+    <!-- TRUST CENTER HEADER & 4 ARCHITECTURAL GUARANTEES -->
+    <section class="trust-hero-band" aria-labelledby="trust-title">
+      <div class="site-container">
+        <div class="trust-hero">
+          <div class="trust-eyebrow font-mono">
+            <span class="trust-dot" aria-hidden="true"></span>
+            <span data-i18n="sec.hero.pill">CSP connect-src 'none' · 0 Admin · 0 Hook · AGPL-3.0 / MIT</span>
+          </div>
+          <h1 id="trust-title" class="trust-hero__title" data-i18n="sec.hero.title">
+            Security, transparency &amp; verifiable compliance
+          </h1>
+          <p class="trust-hero__lead">
+            <span data-i18n="sec.hero.lead1">Compatible with Star Citizen 5.0+ (Telemetry SDK </span><span data-apsil-ver="sdk"></span><span data-i18n="sec.hero.lead2">) through passive local reading. Zero admin rights, zero memory injection, and strict network isolation verifiable in your browser.</span>
+          </p>
+        </div>
+
+        <div class="trust-guarantees" role="list" aria-label="Architectural guarantees" data-i18n-aria="sec.guarantees.aria">
+          <article class="trust-guarantee" role="listitem">
+            <div class="trust-guarantee__top">
+              <span class="trust-guarantee__icon v-icon v-icon--md" data-icon="icon-pulse" aria-hidden="true"></span>
+              <h2 class="trust-guarantee__title" data-i18n="sec.g1.title">Read-only gRPC</h2>
+            </div>
+            <p class="trust-guarantee__desc" data-i18n="sec.g1.desc">
+              Passive reading of the permitted local stream, zero writes, zero memory injection.
+            </p>
+            <span class="trust-guarantee__pill font-mono" data-i18n="sec.g1.pill">Passive capture · Non-intrusive</span>
+          </article>
+
+          <article class="trust-guarantee" role="listitem">
+            <div class="trust-guarantee__top">
+              <span class="trust-guarantee__icon v-icon v-icon--md" data-icon="icon-lock" aria-hidden="true"></span>
+              <h2 class="trust-guarantee__title" data-i18n="sec.g2.title">Local DPAPI encryption</h2>
+            </div>
+            <p class="trust-guarantee__desc" data-i18n="sec.g2.desc">
+              Session secrets protected at OS level (CurrentUser), zero cloud transmission.
+            </p>
+            <span class="trust-guarantee__pill font-mono" data-i18n="sec.g2.pill">Zero transmission · 100% Local</span>
+          </article>
+
+          <article class="trust-guarantee" role="listitem">
+            <div class="trust-guarantee__top">
+              <span class="trust-guarantee__icon v-icon v-icon--md" data-icon="icon-shield" aria-hidden="true"></span>
+              <h2 class="trust-guarantee__title" data-i18n="sec.g3.title">Zero .p4k assets</h2>
+            </div>
+            <p class="trust-guarantee__desc" data-i18n="sec.g3.desc">
+              No extraction or redistribution of RSI/CIG game archives, 3D models or logos.
+            </p>
+            <span class="trust-guarantee__pill font-mono" data-i18n="sec.g3.pill">CIG Terms · No extraction</span>
+          </article>
+
+          <article class="trust-guarantee" role="listitem">
+            <div class="trust-guarantee__top">
+              <span class="trust-guarantee__icon v-icon v-icon--md" data-icon="icon-globe" aria-hidden="true"></span>
+              <h2 class="trust-guarantee__title" data-i18n="sec.g4.title">EU servers DE/FR</h2>
+            </div>
+            <p class="trust-guarantee__desc" data-i18n="sec.g4.desc">
+              GDPR-compliant infrastructure hosted exclusively in Europe (DE/FR).
+            </p>
+            <span class="trust-guarantee__pill font-mono" data-i18n="sec.g4.pill">GDPR · EU sovereignty</span>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <div class="site-container trust-body-stack">
+
+      <!-- 2-COLUMN ISOLATION MATRIX -->
+      <section class="site-section" aria-labelledby="sec-matrix-title">
+        <div class="v-card trust-matrix-shell">
+          <div class="site-section__head trust-matrix-shell__head">
+            <div>
+              <h2 id="sec-matrix-title" data-i18n="sec.matrix.title">Isolation model and trust architecture</h2>
+              <p class="text-secondary s-m-0 s-text-sm" data-i18n="sec.matrix.sub">
+                Clear boundary between the open-source public-local profile and real-time modules pending RSI approval.
+              </p>
+            </div>
+          </div>
+
+          <div class="trust-matrix">
+            <div class="trust-matrix__col">
+              <div class="trust-matrix__head">
+                <h3 class="trust-matrix__title" data-i18n="sec.mLeft.title">Public-local profile (Active — AGPL-3.0 / MIT)</h3>
+                <span class="v-badge v-badge--ok font-mono" data-i18n="sec.mLeft.badge">Open source · AGPL-3.0</span>
+              </div>
+              <ul class="trust-check-list">
+                <li class="trust-check-item">
+                  <span class="trust-check-icon trust-check-icon--ok v-icon v-icon--sm" data-icon="icon-shard-ok" aria-hidden="true"></span>
+                  <span><strong data-i18n="sec.mLeft.i1.t">Unprivileged local capture</strong> — <span data-i18n="sec.mLeft.i1.d">standard user rights (.NET 10 LTS), passive local gRPC reading (read-only allowlist) and local OCR.</span></span>
+                </li>
+                <li class="trust-check-item">
+                  <span class="trust-check-icon trust-check-icon--ok v-icon v-icon--sm" data-icon="icon-shard-ok" aria-hidden="true"></span>
+                  <span><strong data-i18n="sec.mLeft.i2.t">Standalone file:// viewer</strong> — <span data-i18n="sec.mLeft.i2.d">5 built-in MIT archetypes, zero external scripts, zero cookies, strict CSP connect-src 'none'. Separate opt-in fan-made pack (/packs/, All Rights Reserved), session-only.</span></span>
+                </li>
+                <li class="trust-check-item">
+                  <span class="trust-check-icon trust-check-icon--ok v-icon v-icon--sm" data-icon="icon-shard-ok" aria-hidden="true"></span>
+                  <span><strong data-i18n="sec.mLeft.i3.t">SoloHud, DisplayInfo Cloak, ObsSessionBridge &amp; OcrShareExporter</strong> — <span data-i18n="sec.mLeft.i3.d">100% local passive modules: SoloHud, DisplayInfo Cloak (passive overlay masking raw r_DisplayInfo) and Audio alerts are disabled by default (Enabled = false) with zero simulated input; ObsSessionBridge indexes local OBS video headers offline; OcrShareExporter writes OCR positions only (0 gRPC bytes, 0 identifiers).</span></span>
+                </li>
+                <li class="trust-check-item">
+                  <span class="trust-check-icon trust-check-icon--ok v-icon v-icon--sm" data-icon="icon-shard-ok" aria-hidden="true"></span>
+                  <span><strong data-i18n="sec.mLeft.i4.t">Transparent licensing</strong> — <span data-i18n="sec.mLeft.i4.d">apsil-agent (code and Mini-CRNN OCR weights) and apsil-web under AGPL-3.0 (DCO / inbound=outbound), apsil-contracts and 5 archetypes under MIT; zero Microsoft fonts redistributed (Gate G7, Windows.Media.Ocr fallback).</span></span>
+                </li>
+              </ul>
+              <p class="trust-matrix__note font-mono" data-i18n="sec.mLeft.note">
+                Includes stateless GET /time clock (cristian-v1, disabled by default on Agent) and open .apreplay v1..v6 format.
+              </p>
+            </div>
+
+            <div class="trust-matrix__col trust-matrix__col--gated">
+              <div class="trust-matrix__head">
+                <h3 class="trust-matrix__title" data-i18n="sec.mRight.title">Real-time modules (Pending RSI approval)</h3>
+                <span class="v-badge v-badge--pending-approval font-mono" data-i18n="sec.mRight.badge">RSI approval required</span>
+              </div>
+              <ul class="trust-check-list">
+                <li class="trust-check-item">
+                  <span class="trust-check-icon trust-check-icon--amber v-icon v-icon--sm" data-icon="icon-lock" aria-hidden="true"></span>
+                  <span><strong data-i18n="sec.mRight.i1.t">Real-time squad relay</strong> — <span data-i18n="sec.mRight.i1.d">excluded from public builds until written RSI authorization is published.</span></span>
+                </li>
+                <li class="trust-check-item">
+                  <span class="trust-check-icon trust-check-icon--amber v-icon v-icon--sm" data-icon="icon-lock" aria-hidden="true"></span>
+                  <span><strong data-i18n="sec.mRight.i2.t">Server upload of full replays</strong> — <span data-i18n="sec.mRight.i2.d">inactive in public profile; all captures stay stored locally on your PC.</span></span>
+                </li>
+                <li class="trust-check-item">
+                  <span class="trust-check-icon trust-check-icon--amber v-icon v-icon--sm" data-icon="icon-lock" aria-hidden="true"></span>
+                  <span><strong data-i18n="sec.mRight.i3.t">Multi-squad command view</strong> — <span data-i18n="sec.mRight.i3.d">absent from public builds, reserved for a future publisher-approved deployment.</span></span>
+                </li>
+                <li class="trust-check-item">
+                  <span class="trust-check-icon trust-check-icon--amber v-icon v-icon--sm" data-icon="icon-lock" aria-hidden="true"></span>
+                  <span><strong data-i18n="sec.mRight.i4.t">Signed debrief sharing (DebriefShare)</strong> — <span data-i18n="sec.mRight.i4.d">exporter and the certificate-issuance endpoint excluded from public-local; public verifier and schemas locked (PINNED_ROOT_KEYS = []) until written RSI approval.</span></span>
+                </li>
+              </ul>
+              <p class="trust-matrix__note font-mono" data-i18n="sec.mRight.note">
+                Zero hidden activation: no game telemetry leaves your PC under the public-local profile.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- CIG §1-§8 COMPLIANCE + POWERSHELL SHA-256 VERIFICATION -->
+      <section class="site-section" aria-labelledby="doc-terms-title">
+        <div class="trust-split">
+          <article class="v-card trust-split__card">
+            <div class="site-card-head">
+              <div>
+                <h2 id="doc-terms-title" class="trust-sub-heading" data-i18n="sec.terms.title">CIG Developer Terms compliance (§1–§8)</h2>
+                <p class="text-secondary s-m-0 s-text-sm" data-i18n="sec.terms.sub">Self-audit of compliance and technical transparency</p>
+              </div>
+              <span class="v-badge v-badge--info" data-i18n="sec.terms.badge">Built-in audit</span>
+            </div>
+
+            <div class="table-scroll">
+              <table class="v-table trust-terms-table">
+                <thead>
+                  <tr>
+                    <th data-i18n="sec.terms.thArt">Section</th>
+                    <th data-i18n="sec.terms.thStatus">Status</th>
+                    <th data-i18n="sec.terms.thImpl">Requirement &amp; verifiable implementation</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td class="font-mono">§1–§2</td>
+                    <td><span class="v-badge v-badge--ok" data-i18n="sec.status.ok">Compliant</span></td>
+                    <td data-i18n="sec.terms.r1">AGPL-3.0 / MIT, 100% free and self-funded, no active or planned donation collection, zero ads, zero sponsors, zero paywalls.</td>
+                  </tr>
+                  <tr>
+                    <td class="font-mono">§3</td>
+                    <td><span class="v-badge v-badge--ok" data-i18n="sec.status.ok">Compliant</span></td>
+                    <td data-i18n="sec.terms.r2">Neutral brand Apsil (apsil.eu). Zero .p4k extraction, zero game 3D models, zero RSI/CIG logos.</td>
+                  </tr>
+                  <tr>
+                    <td class="font-mono">§4</td>
+                    <td><span class="v-badge v-badge--ok" data-i18n="sec.status.ok">Compliant</span></td>
+                    <td data-i18n="sec.terms.r3">Passive read-only. No DLL injection, no ESP-style 3D markers, write RPCs blocked by strict allowlist.</td>
+                  </tr>
+                  <tr>
+                    <td class="font-mono" data-i18n="sec.terms.art5t">§5 (Transfer)</td>
+                    <td><span class="v-badge v-badge--pending-approval" data-i18n="sec.status.pending">Pending</span></td>
+                    <td data-i18n="sec.terms.r4">Public builds are strictly local. Only the stateless GET /time endpoint (zero personal data, opt-in) is active.</td>
+                  </tr>
+                  <tr>
+                    <td class="font-mono" data-i18n="sec.terms.art5g">§5 (GDPR 24h)</td>
+                    <td><span class="v-badge v-badge--ok" data-i18n="sec.status.ok">Compliant</span></td>
+                    <td data-i18n="sec.terms.r5">Pre-download GDPR notice, EU hosting (DE/FR), local DPAPI, contact@apsil.eu and &lt; 24h incident notification.</td>
+                  </tr>
+                  <tr>
+                    <td class="font-mono">§6</td>
+                    <td><span class="v-badge v-badge--ok" data-i18n="sec.status.ok">Compliant</span></td>
+                    <td data-i18n="sec.terms.r6">Legitimate non-harmful use: zero cheating, zero input automation, zero TriggerGameAction, no anti-cheat bypass.</td>
+                  </tr>
+                  <tr>
+                    <td class="font-mono">§7</td>
+                    <td><span class="v-badge v-badge--ok" data-i18n="sec.status.ok">Compliant</span></td>
+                    <td data-i18n="sec.terms.r7">Explicit non-affiliation notice, documented third-party licenses and notices (AGPL-3.0 §13, MIT, SIL OFL 1.1, ISC libsodium).</td>
+                  </tr>
+                  <tr>
+                    <td class="font-mono">§8</td>
+                    <td><span class="v-badge v-badge--ok" data-i18n="sec.status.ok">Compliant</span></td>
+                    <td data-i18n="sec.terms.r8">Auditable public repositories on github.com/apsil-eu, prompt removal upon reasoned CIG/RSI request, and hard lock on modules pending written approval.</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </article>
+
+          <article class="v-card trust-split__card" id="verification" aria-labelledby="verify-title">
+            <div class="site-card-head">
+              <div>
+                <h2 id="verify-title" class="trust-sub-heading" data-i18n="sec.verify.title">Local SHA-256 verification (PowerShell)</h2>
+                <p class="text-secondary s-m-0 s-text-sm" data-i18n="sec.verify.sub">Check the published checksum before running any downloaded archive.</p>
+              </div>
+            </div>
+
+            <div class="ps-terminal">
+              <div class="ps-terminal__bar">
+                <div class="ps-terminal__title font-mono">
+                  <span class="v-icon v-icon--sm" data-icon="icon-terminal" aria-hidden="true"></span>
+                  <span>PowerShell</span>
+                </div>
+                <span class="ps-terminal__meta font-mono" data-i18n="sec.verify.meta">SHA-256 Checksum</span>
+                <button class="v-btn v-btn--primary ps-terminal__copy" type="button" data-copy-target="sha-ps-cmd" data-copy-label="PowerShell SHA-256" data-i18n-copy-label="copy.psSha">
+                  <span class="v-icon v-icon--sm" data-icon="icon-copy" aria-hidden="true"></span>
+                  <span data-i18n="action.copy">Copy</span>
+                </button>
+              </div>
+              <pre class="ps-terminal__code font-mono" id="sha-ps-cmd"><span class="ps-cmt" data-i18n="sec.ps.c1"># Verify integrity of Apsil Agent (Windows x64, .NET 10 LTS)</span>
+<span class="ps-cmd">Get-FileHash</span> <span class="ps-flag">-Path</span> <span class="ps-str">".\<span data-apsil-release="agent_zip_name"></span>"</span> <span class="ps-flag">-Algorithm</span> SHA256
+
+<span class="ps-cmt" data-i18n="sec.ps.c2"># Verify integrity of the optional fan-made Data Pack (off GitHub)</span>
+<span class="ps-cmd">Get-FileHash</span> <span class="ps-flag">-Path</span> <span class="ps-str">".\apsil_unified_pack_v2_fanmade.json.gz"</span> <span class="ps-flag">-Algorithm</span> SHA256</pre>
+            </div>
+
+            <p class="ps-terminal__foot font-mono">
+              <span>Agent <span data-apsil-ver="agent"></span> · Web/Replay <span data-apsil-ver="web"></span></span> · <span data-i18n="sec.verify.foot">SHA-256 checksums published with each release · Zero admin rights required</span>
+            </p>
+          </article>
+        </div>
+      </section>
+
+      <!-- EU INFRASTRUCTURE & MINIMIZATION / 24H INCIDENT -->
+      <section class="site-section" aria-labelledby="sec-infra-title">
+        <div class="site-grid-2">
+          <article class="v-card">
+            <div class="site-card-head">
+              <h2 id="sec-infra-title" class="trust-sub-heading" data-i18n="sec.infra.title">Sovereign EU infrastructure (DE/FR)</h2>
+              <span class="v-badge v-badge--info" data-i18n="sec.infra.badge">EU Hosting</span>
+            </div>
+            <div class="table-scroll">
+              <table class="v-table">
+                <thead>
+                  <tr>
+                    <th data-i18n="sec.infra.thComp">Component</th>
+                    <th data-i18n="sec.infra.thHost">EU Provider</th>
+                    <th data-i18n="sec.infra.thRole">Role</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td data-i18n="sec.infra.r1c">Caddy + .NET 10 API + PostgreSQL 17</td>
+                    <td><strong>Hetzner Cloud CX23</strong> (DE)</td>
+                    <td data-i18n="sec.infra.r1r">Static sites (strict CSP), ACME TLS, /time, optional Portal OAuth2/RFC 8628 auth, isolated DB.</td>
+                  </tr>
+                  <tr>
+                    <td data-i18n="sec.infra.r2c">Domain &amp; DNS</td>
+                    <td><strong>OVHcloud</strong> (FR)</td>
+                    <td data-i18n="sec.infra.r2r">Domain apsil.eu, EU DNS zone (CAA, SPF, DKIM).</td>
+                  </tr>
+                  <tr>
+                    <td data-i18n="sec.infra.r3c">Support, GDPR &amp; alerts</td>
+                    <td><strong>OVHcloud Zimbra</strong> (FR)</td>
+                    <td data-i18n="sec.infra.r3r">Mailbox contact@apsil.eu hosted in France (&lt; 24h incidents).</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </article>
+
+          <article class="v-card">
+            <div class="site-card-head">
+              <h2 class="trust-sub-heading" data-i18n="sec.priv.title">Minimization &amp; incident procedure (&lt; 24h)</h2>
+              <span class="v-badge v-badge--critical" data-i18n="sec.priv.badge">GDPR &amp; §5</span>
+            </div>
+            <ul class="site-feature-list trust-inline-list">
+              <li><strong data-i18n="sec.priv.l1t">Never transmitted:</strong> <span data-i18n="sec.priv.l1d">local gRPC passphrase, client_id, UEC balance, crime_stat, raw OCR lines.</span></li>
+              <li><strong data-i18n="sec.priv.l2t">API headers:</strong> <span class="font-mono">nosniff</span>, <span class="font-mono">no-referrer</span>, <span class="font-mono">X-Frame-Options: DENY</span>.</li>
+              <li><strong data-i18n="sec.priv.l3t">GDPR metrics &amp; logs:</strong> <span data-i18n="sec.priv.l3d">anonymous aggregate counters only — zero IP access logs, zero IPs stored in database or RAM (ephemeral HMAC-SHA256 over /64 IPv6 for rate limiting, transient proxy routing header only; app logs capped at Warning and IPs/queries filtered in Caddy).</span></li>
+            </ul>
+            <ol class="site-feature-list trust-inline-list trust-incident-steps">
+              <li><strong data-i18n="sec.inc.s1t">Report:</strong> <span class="font-mono">contact@apsil.eu</span> (<span class="font-mono">[INCIDENT-SEC]</span>).</li>
+              <li><strong data-i18n="sec.inc.s2t">Containment (&lt; 2h):</strong> <span data-i18n="sec.inc.s2d">revoke affected tokens/devices and rotate keys.</span></li>
+              <li><strong data-i18n="sec.inc.s3t">Notification (&lt; 24h):</strong> <span data-i18n="sec.inc.s3d">factual report to RSI/CIG and notice to users (GDPR Art. 33/34).</span></li>
+            </ol>
+          </article>
+        </div>
+      </section>
+
+      <!-- GDPR ART. 13 NOTICE (OPTIONAL PORTAL) -->
+      <section class="site-section" id="rgpd-art13" aria-labelledby="sec-gdpr-title">
+        <article class="v-card">
+          <div class="site-card-head">
+            <h2 id="sec-gdpr-title" class="trust-sub-heading" data-i18n="sec.gdpr.title">GDPR Art. 13 Notice — Optional Portal</h2>
+            <span class="v-badge v-badge--info" data-i18n="sec.gdpr.badge">GDPR Art. 13</span>
+          </div>
+          <ul class="site-feature-list trust-inline-list">
+            <li><strong data-i18n="sec.gdpr.c1t">Data controller:</strong> <span data-i18n="sec.gdpr.c1d">skollatine (independent community project, France) — contact@apsil.eu. No account required for Apsil Agent or Apsil Replay.</span></li>
+            <li><strong data-i18n="sec.gdpr.c2t">Legal basis &amp; purpose:</strong> <span data-i18n="sec.gdpr.c2d">performance of the requested service (Art. 6(1)(b): authentication and RFC 8628 pairing) and legitimate security interest (Art. 6(1)(f): abuse prevention and IP-free audit logging).</span></li>
+            <li><strong data-i18n="sec.gdpr.c3t">Data &amp; retention:</strong> <span data-i18n="sec.gdpr.c3d">discord_id, display name, paired devices and WebAuthn public keys retained until deletion (DELETE /me). Web sessions: 7d; refresh tokens: 30d; IP-free audit log automatically purged at 180d; encrypted PG backups: 14d VPS (30d off-site).</span></li>
+            <li><strong data-i18n="sec.gdpr.c4t">Non-EU transfers:</strong> <span data-i18n="sec.gdpr.c4d">one-time transfer to Discord Inc. (United States) only if you choose optional EU-hosted Portal OAuth2 sign-in (identify scope only). Zero non-EU transfer for the static site, local viewer or public-local Agent.</span></li>
+            <li><strong data-i18n="sec.gdpr.c5t">Rights &amp; complaints:</strong> <span data-i18n="sec.gdpr.c5d">JSON export (POST /me/export) and immediate cascading deletion (DELETE /me) in the portal or via contact@apsil.eu. Right to lodge a complaint with the CNIL (cnil.fr) or your EU supervisory authority.</span></li>
+          </ul>
+        </article>
+      </section>
+
+      <!-- CANONICAL LEGAL NOTICES (FR & EN PRESERVED) -->
+      <section class="site-section" aria-labelledby="mentions-canon-title">
+        <div class="site-section__head">
+          <h2 id="mentions-canon-title" data-i18n="sec.legal.title">Canonical legal notices (FR &amp; EN)</h2>
+          <span class="text-secondary font-mono s-text-sm">AGPL-3.0 / MIT — Copyright (c) 2026 skollatine &amp; Apsil Contributors</span>
+        </div>
+
+        <div class="site-grid-2">
+          <article class="v-card">
+            <div class="site-card-head">
+              <h3>Version française (FR)</h3>
+              <button class="v-btn v-btn--ghost" type="button" data-copy-target="legal-fr-box" data-copy-label="French notice" data-i18n-copy-label="copy.legalFr" data-i18n="sec.legal.copyFr">Copy FR</button>
+            </div>
+            <div class="legal-copy-box" id="legal-fr-box">
+              <p><strong>Indépendance :</strong> Apsil est un outil communautaire indépendant, gratuit, 100 % autofinancé (aucune collecte de dons active ni prévue) et open-source (AGPL-3.0 pour l'Agent et le Web ; MIT pour les contrats et les 5 archétypes génériques), ni affilié, ni approuvé, ni sponsorisé, ni supporté par Roberts Space Industries (RSI) ou Cloud Imperium Games (CIG).</p>
+              <p><strong>Compatibilité :</strong> Compatible avec Star Citizen 5.0+ (Telemetry SDK <span class="font-mono" data-apsil-ver="sdk"></span>, commit <span class="font-mono" data-apsil-ver="sdk-commit"></span>) par lecture passive des flux autorisés sur le poste de l'utilisateur.</p>
+              <p><strong>Intégrité des fichiers du jeu :</strong> Apsil n'extrait ni n'embarque aucun fichier issu des archives du jeu (<span class="font-mono">.p4k</span>), aucun modèle 3D et aucun logo ou icône appartenant à CIG ou RSI. Aucune injection DLL ni aucune action de jeu n'est déclenchée.</p>
+              <p><strong>Vie privée, RGPD &amp; Sécurité :</strong> En mode local (<span class="font-mono">file://</span>) et en mode lecteur web (<span class="font-mono">CSP connect-src 'none'</span>), aucune donnée ne quitte votre appareil. Contact support, vie privée &amp; incident 24 h : <span class="font-mono">contact@apsil.eu</span>.</p>
+            </div>
+          </article>
+
+          <article class="v-card">
+            <div class="site-card-head">
+              <h3>English Version (EN)</h3>
+              <button class="v-btn v-btn--ghost" type="button" data-copy-target="legal-en-box" data-copy-label="English notice" data-i18n-copy-label="copy.legalEn" data-i18n="sec.legal.copyEn">Copy EN</button>
+            </div>
+            <div class="legal-copy-box" id="legal-en-box">
+              <p><strong>Independence:</strong> Apsil is an independent, free, 100% self-funded (no active or planned donation collection) and open-source (AGPL-3.0 for Agent and Web; MIT for contracts and the 5 generic archetypes) community tool, neither affiliated with, endorsed by, sponsored by, nor supported by Roberts Space Industries (RSI) or Cloud Imperium Games (CIG).</p>
+              <p><strong>Compatibility:</strong> Compatible with Star Citizen 5.0+ (Telemetry SDK <span class="font-mono" data-apsil-ver="sdk"></span>, commit <span class="font-mono" data-apsil-ver="sdk-commit"></span>) through passive reading of permitted telemetry on the user's local device.</p>
+              <p><strong>Game Asset Integrity:</strong> Apsil does not extract, distribute, or use any game archive files (<span class="font-mono">.p4k</span>), 3D models, icons, or logos owned by CIG or RSI. No graphics DLLs are injected and no gameplay actions are triggered.</p>
+              <p><strong>Privacy, GDPR &amp; Security:</strong> In local mode (<span class="font-mono">file://</span>) and browser-only reader mode (<span class="font-mono">CSP connect-src 'none'</span>), no telemetry leaves your device. Support, privacy &amp; 24h incident contact: <span class="font-mono">contact@apsil.eu</span>.</p>
+            </div>
+          </article>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <div class="site-toast" id="site-toast" role="status" aria-live="polite" hidden></div>
+
+  <footer class="v-legal-footer">
+    <div class="site-footer-grid">
+      <div>
+        <strong class="s-text-primary">Apsil — Trust Center (<span class="font-mono">apsil.eu</span>) · <span data-apsil-ver="web"></span></strong>
+        <p class="s-footer-copy">
+          <span data-i18n="footer.legal1">Apsil is an independent, free and open-source (AGPL-3.0; contracts and 5 archetypes MIT) community tool, neither affiliated with, endorsed by, nor supported by Roberts Space Industries (RSI) or Cloud Imperium Games (CIG). Compatible with Star Citizen 5.0+ (SDK </span><span data-apsil-ver="sdk"></span><span data-i18n="footer.legal2">). Zero .p4k assets extracted.</span>
+        </p>
+        <div class="site-footer-links">
+          <a href="index.html" data-i18n="nav.replay">Replay</a>
+          <a href="index.html#telechargements" data-i18n="nav.downloads">Downloads</a>
+          <a href="packs.html" data-i18n="nav.packs">Packs</a>
+          <a href="security.html" data-i18n="nav.securityFull">Security &amp; Transparency</a>
+          <a href="../portal/index.html" data-i18n="footer.portalOptional">Portal (optional)</a>
+          <a href="https://discord.gg/XgQJ6UKEfp" target="_blank" rel="noopener noreferrer">Discord</a>
+          <a href="https://github.com/apsil-eu" target="_blank" rel="noopener noreferrer">GitHub</a>
+          <a href="https://github.com/apsil-eu/apsil-web" target="_blank" rel="noopener noreferrer" data-i18n="footer.source">Source code (AGPL-3.0 §13)</a>
+        </div>
+      </div>
+      <div>
+        <strong class="s-text-primary" data-i18n="footer.rightTitle">AGPL-3.0 · Compliance Notice</strong>
+        <p class="s-footer-copy" data-i18n="footer.legalSecondary">
+          100% self-funded, no active or planned donation collection, zero ads, zero paywalls, zero telemetry sent by default. Contact: contact@apsil.eu.
+        </p>
+      </div>
+    </div>
+  </footer>
+
+  <script defer src="release-info.js"></script>
+  <script defer src="site.js"></script>
+</body>
+</html>

@@ -1,0 +1,55 @@
+name: Feature Request
+description: Suggest an improvement for Apsil Replay Viewer, static site, or optional Portal/API
+title: "[Feature]: "
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        > [!NOTE]
+        > **Scope & Non-Goals Reminder**
+        > Apsil is a solo-maintained, **100% self-funded, offline-first** community tool. Proposals are **out of scope** if they require:
+        > - Uploading user replays to a server or relaxing `CSP connect-src 'none'` on `apps/site/` or `packages/replay-core/`
+        > - External CDNs, third-party analytics/trackers, ads, sponsors, paywalls, or donations
+        > - Mandatory user accounts to view local replays
+        > - `.p4k` extraction or copyrighted CIG game assets inside this repository
+        > - Automated gameplay, memory reading, or bypassing the `DebriefShare` lock (`PINNED_ROOT_KEYS = []`) prior to written RSI agreement
+
+  - type: dropdown
+    id: component
+    attributes:
+      label: Target area
+      options:
+        - 3D/2D Replay Viewer (packages/replay-core)
+        - Computed Metrics & Debrief Analysis
+        - Local Video Sync (OBS / MP4 / MKV)
+        - Accessibility / Colorblind / i18n
+        - Static Site & Trust Center (apps/site)
+        - Optional Portal / API (apps/portal, apps/api)
+        - Other
+    validations:
+      required: true
+
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem or debrief workflow
+      description: What flight-review or usability problem does this solve?
+    validations:
+      required: true
+
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed solution
+      description: Describe the desired behavior while keeping the viewer offline-first and CSP-strict.
+    validations:
+      required: true
+
+  - type: checkboxes
+    id: scope_check
+    attributes:
+      label: Boundary confirmation
+      options:
+        - label: This request respects Apsil's offline-first CSP boundary, read-only telemetry scope, and zero-.p4k / zero-monetization policy.
+          required: true

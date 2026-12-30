@@ -1,0 +1,33 @@
+{
+  "schema": "apsil_release_manifest/1",
+  "updated_utc": "2026-12-30T13:34:29Z",
+  "contracts": "0.9.0",
+  "agent": "0.9.0",
+  "web": "0.9.0",
+  "sdk": {
+    "tag": "sc-5.0.4",
+    "commit": "6142464dc436238ea2b69ba714de5605272742ea",
+    "commit_short": "6142464d",
+    "repo_url": "https://github.com/cig-oss/starcitizen-sdk"
+  },
+  "agent_zip_name": "ApsilAgent_v0.9.0.zip",
+  "agent_zip_sha256": "d4c177a7b81beeee773548ba3d1dc9f20c58aeb7b779cd114364e9b9249d2ac7",
+  "agent_release_url": "https://github.com/apsil-eu/apsil-agent/releases/tag/v0.9.0",
+  "agent_download_url": "https://github.com/apsil-eu/apsil-agent/releases/download/v0.9.0/ApsilAgent_v0.9.0.zip",
+  "contracts_release_url": "https://github.com/apsil-eu/apsil-contracts/releases/tag/v0.9.0",
+  "web_release_url": "https://github.com/apsil-eu/apsil-web/releases/tag/v0.9.0",
+  "replay_live_url": "https://replay.apsil.eu/",
+  "fanmade_pack_sha256": "33d4a58f8208b4dd8964d378a5d62d291a249aa1a93855dfec408dcec68554be",
+  "fanmade_pack_license_url": "https://replay.apsil.eu/packs/LICENSE_FANMADE_PACK.txt",
+  "fanmade_pack_stats": {
+    "status": "wip",
+    "ships_crafted": 9,
+    "ships_preview": 5,
+    "ships_inherited": 8,
+    "ships_covered_families": 22,
+    "ships_total_families": 170,
+    "interiors_mapped": 5,
+    "maps_25d": 1,
+    "tracks_3d": 4
+  }
+}

@@ -1,0 +1,128 @@
+name: CI Public Check (apsil-web)
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  verify-public:
+    if: startsWith(github.repository, 'apsil-eu/')
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-dotnet@67a3573c9a986a3f9c594539f4ab511d57bb3ce9 # v4
+        with:
+          dotnet-version: '10.0.x'
+      - name: Verify CSP, clean layout, design tokens, and versions
+        shell: pwsh
+        run: |
+          $errors = New-Object System.Collections.Generic.List[string]
+          if (Test-Path "restricted") {
+            $errors.Add("UNEXPECTED_DIR: restricted/")
+          }
+          function Strip-CodeComments {
+            param([string]$Text, [string]$Extension)
+            if ($Extension -eq ".html") {
+              return [regex]::Replace($Text, '<!--[\s\S]*?-->', '')
+            }
+            elseif ($Extension -eq ".js") {
+              $noBlock = [regex]::Replace($Text, '/\*[\s\S]*?\*/', '')
+              $lines = $noBlock -split "`r?`n"
+              $cleaned = New-Object System.Collections.Generic.List[string]
+              foreach ($ln in $lines) {
+                if ($ln -match '^\s*//') {
+                  $cleaned.Add("")
+                }
+                else {
+                  $cleaned.Add([regex]::Replace($ln, '(?<!:)//.*$', ''))
+                }
+              }
+              return ($cleaned -join "`n")
+            }
+            return $Text
+          }
+          foreach ($dir in @("apps/site", "apps/portal", "packages/replay-core")) {
+            if (Test-Path $dir) {
+              $files = Get-ChildItem -Path $dir -Recurse -File | Where-Object { $_.Extension -in @(".html",".css",".js",".mjs",".json",".md",".svg") }
+              foreach ($f in $files) {
+                if ($f.Extension -in @(".html",".js")) {
+                  $raw = [System.IO.File]::ReadAllText($f.FullName, [System.Text.Encoding]::UTF8)
+                  $clean = Strip-CodeComments -Text $raw -Extension $f.Extension
+                  if ($f.Extension -eq ".html" -and $clean -match '\bstyle\s*=\s*["'']') {
+                    $errors.Add("CSP_STYLE_ATTR: $($f.FullName)")
+                  }
+                  if ($f.Extension -eq ".js" -and $clean -match '(?<!fill|stroke)\.style\.') {
+                    $errors.Add("CSP_JS_STYLE: $($f.FullName)")
+                  }
+                }
+              }
+            }
+          }
+          if (Test-Path "apps/site") {
+            $legacyLinks = Select-String -Path "apps/site/*.html" -Pattern 'portal/index\.html#replay' -ErrorAction SilentlyContinue
+            foreach ($lh in $legacyLinks) { $errors.Add("LEGACY_REPLAY_LINK: $($lh.Path):$($lh.LineNumber)") }
+          }
+          if (Test-Path "apps/portal") {
+            $nativePopups = Select-String -Path "apps/portal/*.js" -Pattern '\bwindow\.(confirm|prompt)\s*\(' -ErrorAction SilentlyContinue
+            foreach ($nh in $nativePopups) { $errors.Add("NATIVE_POPUP: $($nh.Path):$($nh.LineNumber)") }
+          }
+          if ($errors.Count -gt 0) {
+            $errors | ForEach-Object { Write-Host "  - $_" }
+            exit 1
+          }
+          pwsh -NoProfile -File scripts/sync-design-tokens.ps1 -Check
+          if ($LASTEXITCODE -ne 0) { exit 1 }
+          pwsh -NoProfile -File scripts/Sync-Versions.ps1 -Check
+          if ($LASTEXITCODE -ne 0) { exit 1 }
+          node -e "
+            const fs = require('fs');
+            const m = JSON.parse(fs.readFileSync('release-manifest.json', 'utf8'));
+            if (m.schema !== 'apsil_release_manifest/1') throw new Error('Invalid manifest schema');
+            if ('replay_zip_name' in m || 'ops' in m) throw new Error('Forbidden field in release-manifest.json');
+          "
+          if ($LASTEXITCODE -ne 0) { exit 1 }
+          Write-Host "CI Public Check (apsil-web): PASS"
+      - name: Run DebriefShare offline crypto unit tests
+        run: node packages/replay-core/tests/test-debrief-share.mjs
+      - name: Run pack signature offline crypto unit tests
+        run: node packages/replay-core/tests/test-pack-signature.mjs
+      - name: Build Apsil.Api (public-local)
+        run: dotnet build apps/api/Apsil.Api.csproj -c Release -p:BuildProfile=public-local
+      - name: Smoke-test Apsil.Api (public-local, InMemoryAuthStore)
+        shell: pwsh
+        run: pwsh -NoProfile -File tests/smoke_api_public_local.ps1 -NoRestore
+
+  test-postgres-auth-store:
+    if: startsWith(github.repository, 'apsil-eu/')
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:17-alpine
+        env:
+          POSTGRES_DB: apsil_test
+          POSTGRES_USER: apsil_app
+          POSTGRES_PASSWORD: apsil_test_pw
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U apsil_app -d apsil_test"
+          --health-interval 5s
+          --health-timeout 3s
+          --health-retries 10
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: actions/setup-dotnet@67a3573c9a986a3f9c594539f4ab511d57bb3ce9 # v4
+        with:
+          dotnet-version: '10.0.x'
+      - name: Run xUnit PostgresAuthStore integration tests
+        env:
+          APSIL_TEST_PG_CONN: "Host=127.0.0.1;Port=5432;Database=apsil_test;Username=apsil_app;Password=apsil_test_pw"
+          APSIL_REQUIRE_PG_TESTS: "1"
+        run: dotnet test apps/api.tests/Apsil.Api.Tests.csproj -c Release

@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'none'; img-src 'self' data:; media-src 'self' blob:; font-src 'self'; style-src 'self'; script-src 'self';">
+  <title>Apsil Replay — Local Video Pop-out</title>
+  <link rel="icon" type="image/svg+xml" href="assets/logo-mark-16.svg">
+  <link rel="stylesheet" href="assets/tokens.css">
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="video-popout.js"></script>
+</head>
+<body class="popout-body">
+  <div id="popoutRoot" class="popout-shell" data-video-crop="fit">
+    <header class="popout-header">
+      <div class="popout-title-grp">
+        <span class="video-local-badge" id="popoutLocalBadge">Local &middot; 0 B net</span>
+        <span id="popoutTrackLabel" class="popout-track-lbl">Awaiting sync&hellip;</span>
+      </div>
+      <div class="popout-actions">
+        <button type="button" id="btnPopoutCrop" class="mini-btn" title="Toggle Fit / Focus Centre 16:9">Fit</button>
+        <button type="button" id="btnPopoutMute" class="mini-btn" title="Mute / Unmute">Mute</button>
+        <button type="button" id="btnPopoutDock" class="mini-btn" title="Return video to main window">Dock</button>
+      </div>
+    </header>
+    <main class="popout-stage">
+      <div class="video-frame-wrap">
+        <video id="popoutVideo" class="local-video-el" playsinline preload="metadata"></video>
+      </div>
+      <div id="popoutHud" class="video-hud-overlay hidden"></div>
+      <div id="popoutEmpty" class="popout-empty">Waiting for main Apsil Replay window&hellip;</div>
+    </main>
+  </div>
+</body>
+</html>

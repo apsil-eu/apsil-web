@@ -1,0 +1,6 @@
+<Project>
+  <!-- Profil de build : public-local (defaut) -->
+  <PropertyGroup>
+    <BuildProfile Condition="'$(BuildProfile)' == ''">public-local</BuildProfile>
+  </PropertyGroup>
+</Project>

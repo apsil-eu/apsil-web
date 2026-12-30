@@ -1,0 +1,17 @@
+node_modules/
+dist/
+bin/
+obj/
+.env
+*.env
+*.local
+*.key
+*.age
+*.pem
+*.secret
+*.log
+*.tmp
+captures/
+*.jsonl
+*.apreplay
+*.apsil-session.json

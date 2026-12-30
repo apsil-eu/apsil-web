@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="32" height="32" role="img" aria-label="Apsil">
+  <title>Apsil</title>
+  <!-- Monochrome clair : Overlay Mode A / fonds sombres variables -->
+  <path d="M 9 25 L 27 13" fill="none" stroke="#F9F8F5" stroke-width="2.0" stroke-linecap="round" stroke-opacity="0.55"/>
+  <path d="M 4 25 Q 11 11.5 27 6" fill="none" stroke="#F9F8F5" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 22.8 4.2 L 27.6 5.9 L 24.0 9.6" fill="none" stroke="#F9F8F5" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 14 13 L 18 19" fill="none" stroke="#F9F8F5" stroke-width="1.8" stroke-linecap="round" stroke-opacity="0.8"/>
+  <circle cx="14" cy="13" r="2.8" fill="#F9F8F5"/>
+</svg>

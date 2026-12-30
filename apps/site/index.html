@@ -1,0 +1,616 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'none'; img-src 'self' data:; font-src 'self'; style-src 'self'; script-src 'self';">
+  <meta name="theme-color" content="#F59E0B">
+  <meta name="description" content="Apsil — Free Tacview-style 3D dogfight &amp; MoTeC racing replays for Star Citizen 5.0+. OBS Auto-Sync video split, Telestrator chalk, optional passive SoloHud overlay — 100% local, no account.">
+  <meta property="og:site_name" content="Apsil">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://apsil.eu/">
+  <meta property="og:title" content="Apsil — 3D Dogfight &amp; Racing Replays for Star Citizen 5.0+">
+  <meta property="og:description" content="Tacview-style 3D dogfight &amp; MoTeC racing replays for Star Citizen 5.0+. OBS Auto-Sync video split, Telestrator chalk annotations, optional passive SoloHud overlay — free &amp; 100% local.">
+  <meta property="og:image" content="https://apsil.eu/assets/og-preview-1200x630.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Apsil — 3D Dogfight &amp; Racing Replays for Star Citizen 5.0+">
+  <meta name="twitter:description" content="Tacview-style 3D dogfight &amp; MoTeC racing replays for Star Citizen 5.0+. OBS Auto-Sync, Telestrator, SoloHud — free &amp; 100% local.">
+  <meta name="twitter:image" content="https://apsil.eu/assets/og-preview-1200x630.png">
+  <title>Apsil — 3D Dogfight &amp; Racing Replays for Star Citizen 5.0+</title>
+  <link rel="icon" type="image/svg+xml" href="assets/logo-mark-16.svg">
+  <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png">
+  <link rel="stylesheet" href="tokens.css">
+  <link rel="stylesheet" href="site.css">
+</head>
+<body class="site-body surface-portal">
+
+  <header class="site-header">
+    <div class="site-container">
+      <div class="site-header__bar">
+        <div class="site-brand-wrap">
+          <a class="site-brand" href="index.html">
+            <img src="assets/logo-mark.svg" width="22" height="22" alt="Apsil logo">
+            <span class="site-brand__wordmark">APSIL</span>
+          </a>
+        </div>
+
+        <nav class="site-nav site-nav--compact" id="site-nav-panel" aria-label="Main navigation" data-i18n-aria="nav.aria">
+          <a class="site-nav__link" href="#apercu" aria-current="page" data-i18n="nav.replay">Replay</a>
+          <a class="site-nav__link" href="#telechargements" data-i18n="nav.downloads">Downloads</a>
+          <a class="site-nav__link" href="packs.html" data-i18n="nav.packs">Packs</a>
+          <a class="site-nav__link" href="security.html" data-i18n="nav.security">Security</a>
+          <a class="v-btn v-btn--primary site-nav__cta-mobile" href="https://replay.apsil.eu/" data-apsil-href="replay_live_url" rel="noopener noreferrer" data-i18n="nav.openReplay">Open Replay</a>
+        </nav>
+
+        <div class="site-header__actions">
+          <button type="button" id="btn-toggle-lang" class="site-lang-btn font-mono" aria-pressed="true" aria-label="Switch to French"><span class="site-lang-btn__opt" data-lang-opt="fr">fr</span><span class="site-lang-btn__sep" aria-hidden="true">/</span><span class="site-lang-btn__opt is-active" data-lang-opt="en">EN</span></button>
+          <button type="button" id="btn-toggle-colorblind" class="v-btn v-btn--colorblind site-cb-btn" aria-pressed="false" aria-label="Enable Okabe-Ito colorblind mode" title="Okabe-Ito colorblind palette" data-i18n-aria="nav.colorblindAria" data-i18n-title="nav.colorblindTitle">
+            <span class="v-icon v-icon--sm" data-icon="icon-eye" aria-hidden="true"></span>
+            <span class="site-cb-btn__label" data-i18n="nav.colorblind">Colorblind</span>
+          </button>
+          <a class="v-btn v-btn--primary site-header__cta" href="https://replay.apsil.eu/" data-apsil-href="replay_live_url" rel="noopener noreferrer">
+            <span data-i18n="nav.openReplay">Open Replay</span>
+            <span class="v-icon v-icon--sm" data-icon="icon-chevron-right" aria-hidden="true"></span>
+          </a>
+          <button type="button" id="btn-nav-toggle" class="site-menu-btn" aria-expanded="false" aria-controls="site-nav-panel" aria-label="Open menu" data-i18n-aria="nav.menuAria">
+            <span class="v-icon v-icon--sm" data-icon="icon-menu" aria-hidden="true"></span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="site-main site-main--landing">
+
+    <!-- HERO ASYMETRIQUE PRODUIT -->
+    <section class="site-hero-band" aria-labelledby="hero-title">
+      <div class="site-container">
+        <div class="site-hero-grid">
+
+          <!-- Colonne gauche : promesse pilote & 4 piliers -->
+          <div class="site-hero-copy">
+            <div class="site-hero-eyebrow font-mono" data-i18n="hero.pill">STAR CITIZEN 5.0+ · FREE · 100% LOCAL · NO ACCOUNT</div>
+            <h1 id="hero-title" class="site-hero-title">
+              <span data-i18n="hero.title1">3D Dogfight &amp; Racing</span>
+              <span class="site-accent-text" data-i18n="hero.titleHighlight1">Replays.</span><br>
+              <span data-i18n="hero.title2">Debrief every flight,</span>
+              <span class="site-accent-text" data-i18n="hero.titleHighlight2">fly sharper.</span>
+            </h1>
+            <p class="site-hero-desc" data-i18n="hero.lead">
+              Tacview-style 3D dogfight and MoTeC-inspired racing replays for Star Citizen 5.0+. Pair 30 Hz telemetry with OBS Auto-Sync video split, Telestrator chalk annotations, and an optional passive SoloHud avionics overlay — free, 100% local, and no account required.
+            </p>
+
+            <div class="site-hero-ctas">
+              <a class="v-btn v-btn--primary site-cta-lg" href="#telechargements">
+                <span class="v-icon v-icon--sm" data-icon="icon-download" aria-hidden="true"></span>
+                <span class="site-cta-stack">
+                  <span class="site-cta-stack__main" data-i18n="hero.ctaAgent">Download Apsil Agent</span>
+                  <span class="site-cta-stack__sub font-mono"><span data-apsil-ver="agent"></span> · Windows x64 · .NET 10</span>
+                </span>
+              </a>
+              <a class="v-btn site-cta-lg site-cta-outline" href="https://replay.apsil.eu/" data-apsil-href="replay_live_url" rel="noopener noreferrer">
+                <span class="v-icon v-icon--sm" data-icon="icon-play" aria-hidden="true"></span>
+                <span data-i18n="hero.ctaViewer">Launch Viewer</span>
+              </a>
+            </div>
+            <p class="site-hero-footnote font-mono">
+              <span data-i18n="hero.footnotePrefix">Free &amp; 100% local</span> ·
+              <a href="security.html" data-i18n="hero.trustLink">Security &amp; Trust Center →</a> ·
+              <a href="https://github.com/cig-oss/starcitizen-sdk" data-apsil-href="sdk_repo_url" target="_blank" rel="noopener noreferrer" data-i18n="hero.sdkLink">CIG SDK ↗</a> ·
+              <a href="https://discord.gg/XgQJ6UKEfp" target="_blank" rel="noopener noreferrer">Discord ↗</a> ·
+              <a href="https://github.com/apsil-eu" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+            </p>
+
+            <div class="site-pillars" role="list" aria-label="Key features" data-i18n-aria="hero.pillarsAria">
+              <div class="site-pillar" role="listitem">
+                <span class="site-pillar__icon v-icon v-icon--sm" data-icon="icon-pulse" aria-hidden="true"></span>
+                <strong class="site-pillar__title font-mono" data-i18n="pillar.1.title">30 Hz 3D Replays</strong>
+                <span class="site-pillar__sub" data-i18n="pillar.1.sub">Tacview-style combat &amp; MoTeC laps</span>
+              </div>
+              <div class="site-pillar" role="listitem">
+                <span class="site-pillar__icon v-icon v-icon--sm" data-icon="icon-play" aria-hidden="true"></span>
+                <strong class="site-pillar__title font-mono" data-i18n="pillar.2.title">OBS Auto-Sync &amp; Chalk</strong>
+                <span class="site-pillar__sub" data-i18n="pillar.2.sub">Synced POV video &amp; Telestrator</span>
+              </div>
+              <div class="site-pillar" role="listitem">
+                <span class="site-pillar__icon v-icon v-icon--sm" data-icon="icon-eye" aria-hidden="true"></span>
+                <strong class="site-pillar__title font-mono" data-i18n="pillar.3.title">Optional SoloHud V3</strong>
+                <span class="site-pillar__sub" data-i18n="pillar.3.sub">Passive avionics &amp; Perf Diagnostic</span>
+              </div>
+              <div class="site-pillar" role="listitem">
+                <span class="site-pillar__icon v-icon v-icon--sm" data-icon="icon-shield" aria-hidden="true"></span>
+                <strong class="site-pillar__title font-mono" data-i18n="pillar.4.title">100% Local · No Account</strong>
+                <span class="site-pillar__sub" data-i18n="pillar.4.sub">Free, offline-ready, auditable</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Colonne droite : vitrine interactive 3D/2.5D (0 donnee de jeu) -->
+          <div class="site-preview-col" id="apercu">
+            <div class="app-frame sc-replay-app" id="sc-replay-app" data-mode="dogfight" data-exp="debrief" data-video="off" data-chalk="off">
+              <div class="app-frame__chrome sc-chrome">
+                <div class="sc-avionics-dots" aria-hidden="true">
+                  <span class="sc-av-dot sc-av-dot--amber"></span>
+                  <span class="sc-av-dot"></span>
+                  <span class="sc-av-dot"></span>
+                </div>
+                <span class="app-frame__title font-mono" id="preview-window-title">Apsil Replay <span data-apsil-ver="web"></span></span>
+                <span class="sc-compliance-pill font-mono" data-i18n="sc.compliance">SYNTHETIC DEMO · 0 GAME BYTES</span>
+                <span class="app-frame__status font-mono">
+                  <span class="app-status-dot" aria-hidden="true"></span>
+                  <span id="preview-mode-chip">DOGFIGHT 6DOF</span>
+                </span>
+              </div>
+
+              <!-- Barre modes Watch / Debrief / Lab & outils -->
+              <div class="sc-toolbar">
+                <div class="sc-seg-group" role="group" aria-label="Analysis level" data-i18n-aria="sc.aria.exp">
+                  <button type="button" class="sc-tool-btn" data-exp-btn="watch" aria-pressed="false" data-i18n="sc.exp.watch">Watch</button>
+                  <button type="button" class="sc-tool-btn is-active" data-exp-btn="debrief" aria-pressed="true" data-i18n="sc.exp.debrief">Debrief</button>
+                  <button type="button" class="sc-tool-btn" data-exp-btn="lab" aria-pressed="false" data-i18n="sc.exp.lab">Lab</button>
+                </div>
+                <div class="sc-tool-right">
+                  <button type="button" class="sc-tool-btn sc-fps-only" id="sc-btn-squad" aria-pressed="false" data-i18n="sc.fps.solo">Solo</button>
+                  <div class="sc-seg-group sc-interior-only" role="group" aria-label="Deck Slicer" data-i18n-aria="sc.aria.deck">
+                    <button type="button" class="sc-tool-btn is-active" data-deck-btn="all" data-i18n="sc.deck.all">All</button>
+                    <button type="button" class="sc-tool-btn" data-deck-btn="0">D1</button>
+                    <button type="button" class="sc-tool-btn" data-deck-btn="1">D2</button>
+                    <button type="button" class="sc-tool-btn" data-deck-btn="2">D3</button>
+                  </div>
+                  <button type="button" class="sc-tool-btn" id="sc-btn-video" aria-pressed="false" data-i18n="sc.tool.video">Video Split</button>
+                  <button type="button" class="sc-tool-btn" id="sc-btn-chalk" aria-pressed="false" data-i18n="sc.tool.chalk">Chalk</button>
+                  <button type="button" class="sc-tool-btn" id="sc-btn-chalk-clear" hidden data-i18n="sc.tool.clear">Clear</button>
+                </div>
+              </div>
+
+              <!-- Stage principal 3D + 2D + Craie + Video Split -->
+              <div class="sc-stage-grid">
+                <div class="sc-viewport" id="sc-viewport">
+                  <canvas id="sc-gl-canvas" class="sc-layer-canvas"></canvas>
+                  <canvas id="sc-2d-canvas" class="sc-layer-canvas"></canvas>
+                  <canvas id="sc-chalk-canvas" class="sc-layer-canvas sc-chalk-layer"></canvas>
+                  <div class="mode-hud-overlay mode-hud-overlay--tl font-mono" id="sc-hud-tl"></div>
+                  <div class="mode-hud-overlay mode-hud-overlay--tr font-mono" id="sc-hud-tr"></div>
+                  <div class="sc-cam-btns" role="group" aria-label="3D camera controls" data-i18n-aria="sc.aria.cam">
+                    <button type="button" class="sc-cam-btn font-mono" id="sc-cam-in" aria-label="Zoom in" data-i18n-aria="sc.aria.zoomIn">+</button>
+                    <button type="button" class="sc-cam-btn font-mono" id="sc-cam-out" aria-label="Zoom out" data-i18n-aria="sc.aria.zoomOut">−</button>
+                    <button type="button" class="sc-cam-btn font-mono" id="sc-cam-reset" aria-label="Reset camera" data-i18n-aria="sc.aria.camReset">↺</button>
+                  </div>
+                  <div class="sc-stage-hint font-mono" data-i18n="sc.hint">Drag: 3D orbit · Chalk V1</div>
+                  <div class="sc-stage-toast font-mono" id="sc-stage-toast" role="status" hidden></div>
+                </div>
+                <div class="sc-video-pane" id="sc-video-pane">
+                  <canvas id="sc-video-canvas" class="sc-video-canvas"></canvas>
+                </div>
+              </div>
+
+              <!-- Barre lecture & timeline -->
+              <div class="sc-playback">
+                <button type="button" class="sc-play-btn font-mono" id="sc-btn-play" aria-pressed="true" aria-label="Play / Pause" data-i18n-aria="sc.aria.playPause">❚❚</button>
+                <input type="range" class="sc-scrub" id="sc-scrub" min="0" max="22" step="0.1" value="6.2" aria-label="Timeline position" data-i18n-aria="sc.aria.scrub">
+                <span class="sc-clock font-mono" id="sc-clock">6.2s / 22s</span>
+              </div>
+
+              <!-- Phase Ribbon (visible en Debrief & Lab) -->
+              <div class="sc-ribbon-wrap" id="sc-ribbon-wrap">
+                <div class="sc-phase-ribbon" id="sc-phase-ribbon"></div>
+              </div>
+
+              <!-- Banc analytique Lab (visible en Lab) -->
+              <div class="sc-lab-bench" id="sc-lab-bench">
+                <div class="sc-lab-head">
+                  <strong class="font-mono" data-i18n="sc.lab.title">Synchronized telemetry bench</strong>
+                  <span class="sc-ab-summary font-mono" id="sc-ab-summary"></span>
+                </div>
+                <canvas id="sc-lab-charts" class="sc-lab-charts"></canvas>
+                <div class="sc-event-list" id="sc-event-list"></div>
+              </div>
+            </div>
+
+            <!-- Barre d'onglets 4 scenes synthetiques -->
+            <div class="mode-tabs" role="tablist" aria-label="Apsil Replay viewer modes" data-i18n-aria="modes.aria">
+              <button type="button" class="mode-tab is-active" id="tab-mode-dogfight" role="tab" aria-selected="true" data-mode="dogfight" data-i18n="mode.tab.dogfight">[ Dogfight 6DOF ]</button>
+              <button type="button" class="mode-tab" id="tab-mode-fps" role="tab" aria-selected="false" data-mode="fps" tabindex="-1" data-i18n="mode.tab.fps">[ Star Marine 2.5D ]</button>
+              <button type="button" class="mode-tab" id="tab-mode-race" role="tab" aria-selected="false" data-mode="race" tabindex="-1" data-i18n="mode.tab.race">[ Racing 3D ]</button>
+              <button type="button" class="mode-tab" id="tab-mode-interior" role="tab" aria-selected="false" data-mode="interior" tabindex="-1" data-i18n="mode.tab.interior">[ Corvette 3 Decks ]</button>
+            </div>
+            <p class="mode-caption font-mono" id="preview-mode-caption" data-i18n="mode.dogfight.caption">
+              Decoupled 6DOF merge (TVI ≠ Nose), 8.6 G reversal, 3D corkscrew helix and [A–B] window.
+            </p>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- BLOC 2 : EN VOL (SOLOHUD V3 & DIAGNOSTIC PERF LOCAL) -->
+    <section class="site-section sc-band" id="en-vol" aria-labelledby="env-title">
+      <div class="site-container">
+        <div class="site-section__head">
+          <div>
+            <div class="sc-eyebrow font-mono" data-i18n="sc.env.eyebrow">IN-FLIGHT · PASSIVE OVERLAY · OPT-IN</div>
+            <h2 id="env-title" class="sc-h2" data-i18n="sc.env.heading">Passive avionics cockpit &amp; readable Perf Diagnostics</h2>
+          </div>
+          <span class="v-badge v-badge--ok font-mono" data-apsil-ver="agent"></span>
+        </div>
+        <p class="sc-lead" data-i18n="sc.env.lead">
+          SoloHud V3 displays critical cues and optional local audio alerts passively (off by default, zero injection). Local Perf Diagnostic condenses r_DisplayInfo into live FPS, GPU/CPU bottleneck, VRAM, server health and 30K alerts.
+        </p>
+
+        <div class="sc-cockpit-controls" data-hud-ctx="combat">
+          <div class="sc-ctrl-group">
+            <span class="sc-ctrl-label font-mono" data-i18n="sc.env.lblCtx">Context</span>
+            <div class="sc-seg-group" role="group" aria-label="SoloHud context" data-i18n-aria="sc.aria.hudCtx">
+              <button type="button" class="sc-tool-btn is-active" data-hud-ctx="combat" data-i18n="sc.env.ctxCombat">6DOF Combat</button>
+              <button type="button" class="sc-tool-btn" data-hud-ctx="fps" data-i18n="sc.env.ctxFps">FPS / PU</button>
+              <button type="button" class="sc-tool-btn" data-hud-ctx="racing" data-i18n="sc.env.ctxRacing">Racing</button>
+            </div>
+          </div>
+          <div class="sc-ctrl-group">
+            <span class="sc-ctrl-label font-mono" data-i18n="sc.env.lblDiag">Diagnostic</span>
+            <div class="sc-seg-group" role="group" aria-label="Local diagnostic mode" data-i18n-aria="sc.env.diagGroupAria">
+              <button type="button" class="sc-tool-btn" data-diag-mode="raw" data-i18n="sc.env.diagRaw">r_DisplayInfo=3 (raw)</button>
+              <button type="button" class="sc-tool-btn" data-diag-mode="compact" data-i18n="sc.env.diagCompact">Compact Strip</button>
+              <button type="button" class="sc-tool-btn is-active" data-diag-mode="diag" data-i18n="sc.env.diagFull">Perf Diagnostic</button>
+            </div>
+          </div>
+          <div class="sc-ctrl-group sc-combat-only">
+            <span class="sc-ctrl-label font-mono" data-i18n="sc.env.lblArmor">G-TOL Armor</span>
+            <div class="sc-seg-group" role="group" aria-label="G-TOL armor profile" data-i18n-aria="sc.aria.armor">
+              <button type="button" class="sc-tool-btn is-active" data-armor-btn="1.0">1.0×</button>
+              <button type="button" class="sc-tool-btn" data-armor-btn="0.85">0.85×</button>
+              <button type="button" class="sc-tool-btn" data-armor-btn="0.70">0.70×</button>
+            </div>
+          </div>
+          <button type="button" class="sc-tool-btn" id="sc-btn-hud-unlock" aria-pressed="false" data-i18n="sc.env.unlock">Unlock HUD</button>
+        </div>
+
+        <div class="app-frame sc-cockpit-frame">
+          <canvas id="sc-cockpit-canvas" class="sc-cockpit-canvas"></canvas>
+        </div>
+      </div>
+    </section>
+
+    <!-- BLOC 3 : PARCOURS AGENT -> REPLAY 1-DROP -->
+    <section class="site-section sc-band" id="parcours" aria-labelledby="flow-title">
+      <div class="site-container">
+        <div class="site-section__head">
+          <div>
+            <div class="sc-eyebrow font-mono" data-i18n="sc.flow.eyebrow">READY IN 2 MINUTES · ZERO FRICTION</div>
+            <h2 id="flow-title" class="sc-h2" data-i18n="sc.flow.heading">From Agent to Debrief in a single drop</h2>
+          </div>
+          <span class="v-badge v-badge--info font-mono">CSP connect-src 'none'</span>
+        </div>
+
+        <div class="sc-flow-grid">
+          <!-- Colonne Agent -->
+          <div class="app-frame sc-agent-card" id="sc-agent-card" data-state="warn">
+            <div class="app-frame__chrome">
+              <span class="app-frame__title font-mono">Apsil Agent <span data-apsil-ver="agent"></span></span>
+              <span class="sc-rack-status font-mono" id="sc-rack-status">USER.cfg required · 2/3</span>
+            </div>
+            <div class="sc-agent-body">
+              <div class="sc-rack" id="sc-rack" data-state="warn">
+                <div class="sc-led"><span class="sc-led-dot sc-led-dot--ok"></span><span class="font-mono">gRPC Local</span></div>
+                <div class="sc-led sc-led--cfg"><span class="sc-led-dot"></span><span class="font-mono">USER.cfg</span></div>
+                <div class="sc-led"><span class="sc-led-dot sc-led-dot--ok"></span><span class="font-mono">OCR Mini-CRNN</span></div>
+                <button type="button" class="v-btn v-btn--secondary sc-cfg-btn" id="sc-btn-usercfg" data-i18n="sc.flow.cfgBtn">Enable USER.cfg (1-click)</button>
+              </div>
+              <p class="sc-cfg-hint font-mono" data-i18n="sc.flow.cfgHint">Automatic USER.cfg backup before enabling r_DisplayInfo=3 (fully reversible in 1 click).</p>
+
+              <div class="sc-session-list">
+                <div class="sc-session-card" draggable="true" data-session="dogfight">
+                  <div class="sc-session-top">
+                    <span class="sc-drag-handle font-mono" aria-hidden="true">⋮⋮</span>
+                    <strong class="font-mono" data-i18n="sc.flow.s1Title">Dogfight 6DOF · 30 Hz</strong>
+                    <span class="v-badge v-badge--ok font-mono" data-i18n="sc.flow.s1Badge">Synced video</span>
+                  </div>
+                  <canvas class="sc-sparkbar" data-kind="dogfight" data-series="0.3,0.4,0.6,0.9,0.7,0.8,0.6,0.95,0.8,0.5,0.7,0.85"></canvas>
+                  <div class="sc-session-foot">
+                    <span class="font-mono text-muted">.apreplay v6 · 22 s</span>
+                    <button type="button" class="sc-tool-btn sc-load-session-btn" data-session="dogfight" data-i18n="sc.flow.openBtn">Open →</button>
+                  </div>
+                </div>
+
+                <div class="sc-session-card" draggable="true" data-session="fps">
+                  <div class="sc-session-top">
+                    <span class="sc-drag-handle font-mono" aria-hidden="true">⋮⋮</span>
+                    <strong class="font-mono" data-i18n="sc.flow.s2Title">Star Marine 2.5D · 30 Hz</strong>
+                    <span class="v-badge v-badge--info font-mono" data-i18n="sc.flow.s2Badge">OCR only</span>
+                  </div>
+                  <canvas class="sc-sparkbar" data-kind="fps" data-series="0.7,0.85,0.6,0.3,0.25,0.5,0.75,0.65,0.4,0.55,0.45,0.35"></canvas>
+                  <div class="sc-session-foot">
+                    <span class="font-mono text-muted">.share.apreplay · 0 B gRPC</span>
+                    <button type="button" class="sc-tool-btn sc-load-session-btn" data-session="fps" data-i18n="sc.flow.openBtn">Open →</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Colonne Dropzone Replay -->
+          <div class="app-frame sc-dropzone" id="sc-dropzone">
+            <div class="app-frame__chrome">
+              <span class="app-frame__title font-mono">replay.apsil.eu · file://</span>
+              <span class="font-mono sc-drop-tag">0 UPLOAD</span>
+            </div>
+            <div class="sc-dropzone-body">
+              <div class="sc-dropzone-inner">
+                <p class="sc-drop-title font-display" data-i18n="sc.flow.dropTitle">Drop a session here</p>
+                <p class="sc-drop-result font-mono" id="sc-drop-result" data-i18n="sc.flow.dropHint">
+                  100% browser-side decoding (drag &amp; drop or click Open →).
+                </p>
+                <button type="button" class="v-btn v-btn--primary" id="sc-drop-jump" hidden data-i18n="sc.flow.jumpBtn">View scene in Hero</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONCEPTION RESPECTUEUSE DU JEU (EAC & CIG DEVELOPER TERMS) -->
+    <section class="site-section sc-band" id="conception" aria-labelledby="trust-grid-title">
+      <div class="site-container">
+        <div class="site-section__head">
+          <div>
+            <div class="sc-eyebrow font-mono" data-i18n="trust.eyebrow">READ-ONLY ARCHITECTURE · AUDITABLE SOURCE</div>
+            <h2 id="trust-grid-title" class="sc-h2" data-i18n="trust.heading">Built to never touch the game (EAC &amp; CIG Developer Terms)</h2>
+          </div>
+          <a class="v-btn v-btn--ghost" href="security.html" data-i18n="trust.moreLink">Trust Center →</a>
+        </div>
+
+        <div class="sc-trust-grid">
+          <article class="v-card sc-trust-card">
+            <span class="v-icon v-icon--md sc-trust-icon" data-icon="icon-pulse" aria-hidden="true"></span>
+            <h3 class="sc-trust-card__title" data-i18n="trust.c1.title">Official CIG gRPC SDK</h3>
+            <p class="sc-trust-card__desc" data-i18n="trust.c1.desc">Strict read-only allowlist (TelemetryStream &amp; ListTriggerableActions). Zero TriggerGameAction calls.</p>
+            <a class="site-inline-link font-mono sc-trust-card__link" href="https://github.com/cig-oss/starcitizen-sdk" data-apsil-href="sdk_repo_url" target="_blank" rel="noopener noreferrer">cig-oss/starcitizen-sdk ↗</a>
+          </article>
+
+          <article class="v-card sc-trust-card">
+            <span class="v-icon v-icon--md sc-trust-icon" data-icon="icon-shield" aria-hidden="true"></span>
+            <h3 class="sc-trust-card__title" data-i18n="trust.c2.title">Passive HUD &amp; Overlay</h3>
+            <p class="sc-trust-card__desc" data-i18n="trust.c2.desc">Borderless capture solely for 3D coordinates. Zero memory reading, zero DLL hook, zero simulated input. SoloHud off by default.</p>
+          </article>
+
+          <article class="v-card sc-trust-card">
+            <span class="v-icon v-icon--md sc-trust-icon" data-icon="icon-lock" aria-hidden="true"></span>
+            <h3 class="sc-trust-card__title" data-i18n="trust.c3.title">Squad Merge (.share.apreplay)</h3>
+            <p class="sc-trust-card__desc" data-i18n="trust.c3.desc">OCR-only tracks (0 gRPC bytes, 0 identifiers) for manual squad debriefs merged locally in your browser.</p>
+          </article>
+
+          <article class="v-card sc-trust-card">
+            <span class="v-icon v-icon--md sc-trust-icon" data-icon="icon-globe" aria-hidden="true"></span>
+            <h3 class="sc-trust-card__title" data-i18n="trust.c4.title">3D Ships &amp; Maps Packs</h3>
+            <p class="sc-trust-card__desc" data-i18n="trust.c4.desc">Ships with 5 generic MIT archetypes. Optional fan-made pack and custom format documented separately (zero .p4k).</p>
+            <a class="site-inline-link font-mono sc-trust-card__link" href="packs.html" data-i18n="trust.c4.link">Explore Data Packs →</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- TELECHARGEMENTS LOCAUX -->
+    <section class="site-section site-section--downloads" id="telechargements" aria-labelledby="downloads-title">
+      <div class="site-container">
+        <div class="downloads-layout">
+          <div class="downloads-intro">
+            <h2 id="downloads-title" class="downloads-title" data-i18n="dl.heading">Local downloads</h2>
+            <p class="downloads-subtitle" data-i18n="dl.subtitle">
+              Standalone, lightweight and verifiable tools.
+            </p>
+            <div class="site-banner site-banner--info downloads-notice" role="region" aria-label="Privacy &amp; verification notice" data-i18n-aria="dl.noticeAria">
+              <span class="v-icon v-icon--md" data-icon="icon-lock" aria-hidden="true"></span>
+              <div>
+                <p class="site-banner__title" data-i18n="dl.noticeTitle">Local-first by design</p>
+                <p class="site-banner__text">
+                  <span data-i18n="dl.noticeBody1">All recordings</span>
+                  (<span class="font-mono">.apreplay</span> / <span class="font-mono">.jsonl</span>)
+                  <span data-i18n="dl.noticeBody2">stay on your disk. No account, no DLL injection, no game archive</span>
+                  (<span class="font-mono">.p4k</span>).
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div class="site-grid-2 downloads-cards">
+            <article class="v-card dl-card">
+              <div>
+                <div class="site-card-head">
+                  <div>
+                    <h3 class="dl-card__title">Apsil Agent <span class="font-mono dl-card__ver" data-apsil-ver="agent"></span></h3>
+                    <span class="dl-card__platform font-mono" data-i18n="dl.agent.platform">Windows x64 · .NET 10 LTS</span>
+                  </div>
+                  <span class="v-badge v-badge--ok" data-i18n="badge.zeroAdmin">0 Admin</span>
+                </div>
+                <p class="text-secondary dl-card__desc" data-i18n="dl.agent.desc">
+                  Runs in the background without admin rights. Records 30 Hz flight logs via the read-only CIG gRPC SDK and passive OCR Mini-CRNN, with optional SoloHud, local audio alerts and OCR-only squad exports.
+                </p>
+
+                <div class="sha-box">
+                  <div class="sha-box__meta">
+                    <span class="sha-box__label font-mono">SHA-256:</span>
+                    <span class="sha-box__hash" id="sha-agent" data-apsil-release="agent_zip_sha256"></span>
+                  </div>
+                  <div class="sha-box__actions">
+                    <a class="v-btn v-btn--ghost sha-vt-link font-mono" id="card-agent-vt-link" target="_blank" rel="noopener noreferrer" aria-label="Check SHA-256 hash on VirusTotal (new tab)" data-i18n-aria="modal.vtAria" hidden>
+                      <span data-i18n="modal.vtLink">VirusTotal ↗</span>
+                    </a>
+                    <button class="v-btn v-btn--ghost sha-copy-btn" type="button" data-copy-target="sha-agent" data-copy-label="SHA-256 Apsil Agent" aria-label="Copy Apsil Agent SHA-256 checksum" data-i18n-aria="dl.agent.copyAria">
+                      <span class="v-icon v-icon--sm" data-icon="icon-copy" aria-hidden="true"></span>
+                      <span class="v-sr-only" data-i18n="action.copy">Copy</span>
+                    </button>
+                  </div>
+                </div>
+
+                <div class="dl-meta">
+                  <span class="v-badge v-badge--info">AGPL-3.0</span>
+                  <span class="v-badge font-mono">.NET 10 LTS</span>
+                  <span class="v-badge font-mono" data-apsil-release="agent_zip_name"></span>
+                </div>
+              </div>
+
+              <div>
+                <div class="dl-card__actions">
+                  <button class="v-btn v-btn--primary dl-card__btn" type="button" data-open-dl-modal="agent">
+                    <span class="v-icon v-icon--sm" data-icon="icon-download" aria-hidden="true"></span>
+                    <span data-i18n="dl.agent.btn">Download Agent (.zip)</span>
+                  </button>
+                  <a class="v-btn v-btn--ghost dl-card__aux" href="https://github.com/apsil-eu/apsil-agent/releases" data-apsil-href="agent_release_url" target="_blank" rel="noopener noreferrer" data-i18n="dl.githubRelease">GitHub Release</a>
+                </div>
+                <p class="dl-prereq font-mono">
+                  <span data-i18n="dl.agent.prereq1">Requires</span>
+                  <a class="site-inline-link" href="https://dotnet.microsoft.com/en-us/download/dotnet/10.0" target="_blank" rel="noopener noreferrer">.NET 10 Desktop Runtime ↗</a> ·
+                  <span data-i18n="dl.agent.prereq2">Unsigned beta zip: SmartScreen may show a warning (More info → Run anyway).</span>
+                </p>
+              </div>
+            </article>
+
+            <article class="v-card dl-card">
+              <div>
+                <div class="site-card-head">
+                  <div>
+                    <h3 class="dl-card__title">Apsil Replay <span class="font-mono dl-card__ver" data-apsil-ver="web"></span></h3>
+                    <span class="dl-card__platform font-mono" data-i18n="dl.replay.platform">Web Viewer · file://</span>
+                  </div>
+                  <span class="v-badge v-badge--ok">CSP none</span>
+                </div>
+                <p class="text-secondary dl-card__desc" data-i18n="dl.replay.desc">
+                  Standalone 3D/2D viewer running entirely inside your browser with zero uploads. Includes 5 generic ship silhouettes, synced video playback, colorblind palette and .apreplay v1..v6 support.
+                </p>
+
+                <div class="dl-meta">
+                  <span class="v-badge v-badge--info">AGPL-3.0 + MIT</span>
+                  <span class="v-badge font-mono">HTML5 · CSP none</span>
+                  <span class="v-badge font-mono" data-i18n="dl.replay.nodep">0 Dependencies</span>
+                </div>
+              </div>
+
+              <div>
+                <div class="dl-card__actions">
+                  <a class="v-btn site-cta-outline dl-card__btn" href="https://replay.apsil.eu/" data-apsil-href="replay_live_url" rel="noopener noreferrer">
+                    <span class="v-icon v-icon--sm" data-icon="icon-play" aria-hidden="true"></span>
+                    <span data-i18n="dl.replay.btn">Open replay.apsil.eu</span>
+                  </a>
+                  <a class="v-btn v-btn--ghost dl-card__aux" href="https://github.com/apsil-eu/apsil-web/releases" data-apsil-href="web_release_url" target="_blank" rel="noopener noreferrer" data-i18n="dl.githubReleases">GitHub Releases</a>
+                </div>
+                <p class="dl-prereq font-mono" data-i18n="dl.replay.note">
+                  Works on Chrome, Edge &amp; Firefox — also runs offline directly from index.html (file://).
+                </p>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- MODELE AUTOFINANCE & IDENTITE -->
+    <section class="site-section" id="transparence" aria-labelledby="support-title">
+      <div class="site-container">
+        <div class="site-section__head">
+          <h2 id="support-title" data-i18n="support.heading">Self-funded model &amp; transparency</h2>
+          <span class="v-badge v-badge--info" data-i18n="support.badge">100% Self-funded</span>
+        </div>
+
+        <div class="site-grid-2">
+          <article class="v-card">
+            <div class="site-card-head">
+              <h3 data-i18n="support.card1.title">Built by pilots, zero monetization</h3>
+              <span class="v-badge v-badge--ok" data-i18n="support.card1.badge">Self-funded</span>
+            </div>
+            <p class="text-secondary s-text-sm" data-i18n="support.card1.p1">
+              No ads, no sponsors, no subscriptions, no paywalls and no donations collected. Apsil is independently funded, free and open-source (AGPL-3.0 for Agent and Web; MIT for contracts and the 5 generic archetypes).
+            </p>
+            <p class="text-secondary s-text-sm" data-i18n="support.card1.p2">
+              Everything is auditable in public on GitHub. Join the Discord to report bugs, share custom packs or follow beta releases.
+            </p>
+            <div class="site-card-actions">
+              <a class="v-btn v-btn--ghost" href="security.html" data-i18n="support.card1.link">Open Trust Center</a>
+              <a class="v-btn v-btn--ghost" href="https://discord.gg/XgQJ6UKEfp" target="_blank" rel="noopener noreferrer">Discord ↗</a>
+              <a class="v-btn v-btn--ghost" href="https://github.com/apsil-eu" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+            </div>
+          </article>
+
+          <article class="v-card">
+            <div class="site-card-head">
+              <h3 data-i18n="support.card2.title">Editorial identity &amp; contact</h3>
+              <span class="v-badge">EU · GDPR</span>
+            </div>
+            <ul class="site-feature-list">
+              <li><strong data-i18n="support.id.domain">Canonical domain:</strong> <span class="font-mono">apsil.eu</span></li>
+              <li><strong data-i18n="support.id.maintainer">Maintainer:</strong> <span data-i18n="support.id.maintainerVal">skollatine — independent community project (AGPL-3.0 / MIT, France)</span></li>
+              <li><strong data-i18n="support.id.contact">Support, GDPR &amp; 24h incident:</strong> <span class="font-mono">contact@apsil.eu</span></li>
+              <li><strong data-i18n="support.id.hosting">EU hosting:</strong> <span data-i18n="support.id.hostingVal">Hetzner Cloud (DE) · OVHcloud DNS &amp; mail (FR)</span></li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- MODALE VERIFICATION & PREREQUIS AVANT TELECHARGEMENT -->
+  <div class="site-modal-backdrop" id="dl-modal-backdrop" hidden role="dialog" aria-modal="true" aria-labelledby="dl-modal-title">
+    <div class="site-modal">
+      <div class="site-modal__head">
+        <h3 id="dl-modal-title" data-i18n="modal.title">Verification &amp; Prerequisites — Apsil Agent</h3>
+        <button class="v-btn v-btn--ghost" id="btn-close-dl-modal" type="button" aria-label="Close" data-i18n="modal.close" data-i18n-aria="modal.close">Close</button>
+      </div>
+      <p class="text-secondary s-text-sm" id="dl-modal-desc" data-i18n="modal.desc">
+        Quick check before opening the GitHub release package.
+      </p>
+      <ul class="site-feature-list">
+        <li><strong data-i18n="modal.li1.label">100% local by default (GDPR):</strong> <span data-i18n="modal.li1.text">your 30 Hz logs (.apreplay / .jsonl) stay on your PC. Contact: contact@apsil.eu (EU).</span></li>
+        <li><strong data-i18n="modal.li2.label">Read-only CIG gRPC SDK &amp; passive HUD:</strong> <span data-i18n="modal.li2.text">zero memory reading, zero DLL injection, zero .p4k game archive extraction.</span></li>
+        <li><strong data-i18n="modal.li3.label">.NET 10 Desktop Runtime &amp; SmartScreen:</strong> <span data-i18n="modal.li3.text">install .NET 10 Desktop Runtime (x64) first. On unsigned beta zips, click More info → Run anyway.</span></li>
+      </ul>
+      <div class="sha-box">
+        <div class="sha-box__meta">
+          <span class="sha-box__label font-mono" data-i18n="modal.shaLabel">SHA-256 checksum:</span>
+          <span class="sha-box__hash" id="dl-modal-sha">--</span>
+        </div>
+        <a class="v-btn v-btn--ghost sha-vt-link font-mono" id="dl-modal-vt-link" data-apsil-href="agent_virustotal_url" target="_blank" rel="noopener noreferrer" aria-label="Check SHA-256 hash on VirusTotal (new tab)" data-i18n-aria="modal.vtAria" hidden>
+          <span data-i18n="modal.vtLink">VirusTotal ↗</span>
+        </a>
+      </div>
+      <div class="site-form-row">
+        <button class="v-btn v-btn--primary" id="btn-confirm-dl" type="button" data-i18n="modal.confirm">Download from GitHub</button>
+        <button class="v-btn v-btn--ghost" id="btn-cancel-dl" type="button" data-i18n="modal.cancel">Cancel</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="site-toast" id="site-toast" role="status" aria-live="polite" hidden></div>
+
+  <footer class="v-legal-footer">
+    <div class="site-footer-grid">
+      <div>
+        <strong class="s-text-primary">Apsil (<span class="font-mono">apsil.eu</span>) · <span data-apsil-ver="web"></span></strong>
+        <p class="s-footer-copy">
+          <span data-i18n="footer.legal1">Apsil is an independent, free and open-source (AGPL-3.0; contracts and 5 archetypes MIT) community tool, neither affiliated with, endorsed by, nor supported by Roberts Space Industries (RSI) or Cloud Imperium Games (CIG). Compatible with Star Citizen 5.0+ (SDK </span><span data-apsil-ver="sdk"></span><span data-i18n="footer.legal2">). Zero .p4k assets extracted.</span>
+        </p>
+        <div class="site-footer-links">
+          <a href="index.html" data-i18n="nav.replay">Replay</a>
+          <a href="#telechargements" data-i18n="nav.downloads">Downloads</a>
+          <a href="packs.html" data-i18n="nav.packs">Packs</a>
+          <a href="security.html" data-i18n="nav.securityFull">Security &amp; Transparency</a>
+          <a href="../portal/index.html" data-i18n="footer.portalOptional">Portal (optional)</a>
+          <a href="https://discord.gg/XgQJ6UKEfp" target="_blank" rel="noopener noreferrer">Discord</a>
+          <a href="https://github.com/apsil-eu" target="_blank" rel="noopener noreferrer">GitHub</a>
+          <a href="https://github.com/apsil-eu/apsil-web" target="_blank" rel="noopener noreferrer" data-i18n="footer.source">Source code (AGPL-3.0 §13)</a>
+        </div>
+      </div>
+      <div>
+        <strong class="s-text-primary" data-i18n="footer.rightTitle">AGPL-3.0 · Compliance Notice</strong>
+        <p class="s-footer-copy" data-i18n="footer.legalSecondary">
+          100% self-funded, no active or planned donation collection, zero ads, zero paywalls, zero telemetry sent by default. Contact: contact@apsil.eu.
+        </p>
+      </div>
+    </div>
+  </footer>
+
+  <script defer src="release-info.js"></script>
+  <script defer src="showcase-models.js"></script>
+  <script defer src="site.js"></script>
+  <script defer src="showcase.js"></script>
+</body>
+</html>

@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'none'; img-src 'self' data:; font-src 'self'; style-src 'self'; script-src 'self';">
+  <meta name="theme-color" content="#F59E0B">
+  <meta name="description" content="Apsil Data Packs — Built-in MIT pack (5 APSIL Aerospace archetypes), optional WIP Apsil Fan-Made Pack (All Rights Reserved, outside AGPL-3.0 / MIT, zero cookies) and apsil_unified_pack/1 format documentation.">
+  <meta property="og:site_name" content="Apsil">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://apsil.eu/packs.html">
+  <meta property="og:title" content="Apsil — Data Packs &amp; Community Format">
+  <meta property="og:description" content="Download the optional fan-made pack for your local viewer or build your own apsil_unified_pack/1 pack with 0..8 material zones and 2.5D interiors.">
+  <meta property="og:image" content="https://apsil.eu/assets/og-preview-1200x630.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://apsil.eu/assets/og-preview-1200x630.png">
+  <title>Apsil — Data Packs &amp; Community Format</title>
+  <link rel="icon" type="image/svg+xml" href="assets/logo-mark-16.svg">
+  <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png">
+  <link rel="stylesheet" href="tokens.css">
+  <link rel="stylesheet" href="site.css">
+</head>
+<body class="site-body surface-portal" data-page="packs">
+
+  <header class="site-header">
+    <div class="site-container">
+      <div class="site-header__bar">
+        <div class="site-brand-wrap">
+          <a class="site-brand" href="index.html">
+            <img src="assets/logo-mark.svg" width="22" height="22" alt="Apsil logo">
+            <span class="site-brand__wordmark">APSIL</span>
+          </a>
+        </div>
+
+        <nav class="site-nav site-nav--compact" id="site-nav-panel" aria-label="Main navigation" data-i18n-aria="nav.aria">
+          <a class="site-nav__link" href="index.html#apercu" data-i18n="nav.replay">Replay</a>
+          <a class="site-nav__link" href="index.html#telechargements" data-i18n="nav.downloads">Downloads</a>
+          <a class="site-nav__link" href="packs.html" aria-current="page" data-i18n="nav.packs">Packs</a>
+          <a class="site-nav__link" href="security.html" data-i18n="nav.security">Security</a>
+          <a class="v-btn v-btn--primary site-nav__cta-mobile" href="https://replay.apsil.eu/" data-apsil-href="replay_live_url" rel="noopener noreferrer" data-i18n="nav.openReplay">Open Replay</a>
+        </nav>
+
+        <div class="site-header__actions">
+          <button type="button" id="btn-toggle-lang" class="site-lang-btn font-mono" aria-pressed="true" aria-label="Switch to French"><span class="site-lang-btn__opt" data-lang-opt="fr">fr</span><span class="site-lang-btn__sep" aria-hidden="true">/</span><span class="site-lang-btn__opt is-active" data-lang-opt="en">EN</span></button>
+          <button type="button" id="btn-toggle-colorblind" class="v-btn v-btn--colorblind site-cb-btn" aria-pressed="false" aria-label="Enable Okabe-Ito colorblind mode" title="Okabe-Ito colorblind palette" data-i18n-aria="nav.colorblindAria" data-i18n-title="nav.colorblindTitle">
+            <span class="v-icon v-icon--sm" data-icon="icon-eye" aria-hidden="true"></span>
+            <span class="site-cb-btn__label" data-i18n="nav.colorblind">Colorblind</span>
+          </button>
+          <a class="v-btn v-btn--primary site-header__cta" href="https://replay.apsil.eu/" data-apsil-href="replay_live_url" rel="noopener noreferrer">
+            <span data-i18n="nav.openReplay">Open Replay</span>
+            <span class="v-icon v-icon--sm" data-icon="icon-chevron-right" aria-hidden="true"></span>
+          </a>
+          <button type="button" id="btn-nav-toggle" class="site-menu-btn" aria-expanded="false" aria-controls="site-nav-panel" aria-label="Open menu" data-i18n-aria="nav.menuAria">
+            <span class="v-icon v-icon--sm" data-icon="icon-menu" aria-hidden="true"></span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="site-main site-main--landing">
+
+    <section class="trust-hero-band" aria-labelledby="packs-title">
+      <div class="site-container">
+        <div class="trust-hero">
+          <div class="trust-eyebrow font-mono">
+            <span class="trust-dot" aria-hidden="true"></span>
+            <span data-i18n="packs.hero.pill">PUBLIC MIT · OPT-IN ALL RIGHTS RESERVED · OPEN FORMAT</span>
+          </div>
+          <h1 id="packs-title" class="trust-hero__title" data-i18n="packs.hero.title">
+            3D/2.5D Data Packs &amp; community format
+          </h1>
+          <p class="trust-hero__lead" data-i18n="packs.hero.lead">
+            Apsil Replay always boots with 5 MIT procedural archetypes (zero network requests, zero cookies). Optionally load the separate fan-made pack for your session, or import your own apsil_unified_pack/1 file.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <div class="site-container">
+
+      <!-- 2 MAIN PACKS -->
+      <section class="site-section" aria-label="Available packs" data-i18n-aria="packs.listAria">
+        <div class="site-grid-2 packs-grid">
+
+          <article class="v-card dl-card">
+            <div>
+              <div class="site-card-head">
+                <div>
+                  <h2 class="dl-card__title" data-i18n="packs.pub.title">Public Pack (MIT — Built-in)</h2>
+                  <span class="dl-card__platform font-mono" data-i18n="packs.pub.meta">5 APSIL archetypes · 0 CIG data · Offline</span>
+                </div>
+                <span class="v-badge v-badge--ok" data-i18n="packs.pub.badge">Built-in</span>
+              </div>
+              <p class="dl-card__desc" data-i18n="packs.pub.desc">
+                Embedded directly in Apsil Replay (default-pack.public.js): 5 original procedural silhouettes (APS-11 Vector, APS-32 Parallax, APS-54 Meridian, APS-G6 Azimuth, APS-V1 Strider) rendered in Black Box &amp; Amber, 9 GPU material zones with zero UV bytes and frozen synthetic class envelopes. Zero CIG ship names or manufacturer codes.
+              </p>
+              <ul class="site-feature-list">
+                <li data-i18n="packs.pub.li1">Zero network requests at startup (CSP connect-src 'none').</li>
+                <li data-i18n="packs.pub.li2">Zero cookies, zero trackers, pure MIT license.</li>
+                <li data-i18n="packs.pub.li3">Also acts as instant fallback after clicking Purge.</li>
+              </ul>
+            </div>
+            <div class="dl-card__actions">
+              <a class="v-btn site-cta-outline dl-card__btn" href="https://replay.apsil.eu/" data-apsil-href="replay_live_url" rel="noopener noreferrer">
+                <span class="v-icon v-icon--sm" data-icon="icon-play" aria-hidden="true"></span>
+                <span data-i18n="packs.pub.btn">Launch with MIT Pack</span>
+              </a>
+            </div>
+          </article>
+
+          <article class="v-card dl-card packs-card--amber packs-card--wip">
+            <div>
+              <div class="packs-wip-strip" aria-hidden="true"></div>
+              <div class="site-card-head">
+                <div>
+                  <h2 class="dl-card__title" data-i18n="packs.fan.title">Apsil Fan-Made Pack (Optional)</h2>
+                  <span class="dl-card__platform font-mono" data-i18n="packs.fan.meta">All Rights Reserved · Outside AGPL-3.0 / MIT · Never auto-loaded</span>
+                </div>
+                <div class="packs-card-badges">
+                  <span class="v-badge v-badge--warn packs-wip-badge">
+                    <svg class="packs-wip-cone" viewBox="0 0 20 20" width="14" height="14" aria-hidden="true">
+                      <polygon class="packs-cone-body" points="10,2 14.5,16 5.5,16"></polygon>
+                      <rect class="packs-cone-stripe" x="7.8" y="6.8" width="4.4" height="2" rx="0.5"></rect>
+                      <rect class="packs-cone-stripe" x="6.9" y="11.2" width="6.2" height="2" rx="0.5"></rect>
+                      <rect class="packs-cone-base" x="3" y="16" width="14" height="2.2" rx="1"></rect>
+                    </svg>
+                    <span data-i18n="packs.wip.badge">WIP · Ongoing</span>
+                  </span>
+                  <span class="v-badge v-badge--info" data-i18n="packs.fan.badge">Opt-in</span>
+                </div>
+              </div>
+              <p class="dl-card__desc" data-i18n="packs.fan.desc">
+                Original fan-made procedural ship models, 2.5D interiors, solo-surveyed tactical maps and 3D racing tracks with manually observed baseline specs. Offline ES256 integrity verification via WebCrypto shows the Official Apsil ✓ or Community Pack badge.
+              </p>
+
+              <!-- Brique A: Neutral WIP coverage panel -->
+              <div class="packs-wip-panel" role="region" aria-label="Fan-made pack progress" data-i18n-aria="packs.wip.aria">
+                <div class="packs-wip-panel__head">
+                  <span class="packs-wip-panel__title font-mono">
+                    <svg class="packs-wip-cone" viewBox="0 0 20 20" width="14" height="14" aria-hidden="true">
+                      <polygon class="packs-cone-body" points="10,2 14.5,16 5.5,16"></polygon>
+                      <rect class="packs-cone-stripe" x="7.8" y="6.8" width="4.4" height="2" rx="0.5"></rect>
+                      <rect class="packs-cone-stripe" x="6.9" y="11.2" width="6.2" height="2" rx="0.5"></rect>
+                      <rect class="packs-cone-base" x="3" y="16" width="14" height="2.2" rx="1"></rect>
+                    </svg>
+                    <span data-i18n="packs.wip.heading">Work in Progress · Continuously Growing</span>
+                  </span>
+                  <span class="packs-wip-panel__pct font-mono"><span data-apsil-release="fanmade_pack_stats.coverage_pct">13</span>%</span>
+                </div>
+
+                <div class="packs-wip-ships">
+                  <div class="packs-wip-ships__row">
+                    <span class="packs-wip-ships__label" data-i18n="packs.wip.shipsLabel">3D Ship Models</span>
+                    <span class="packs-wip-ships__counts font-mono">
+                      <strong data-apsil-release="fanmade_pack_stats.ships_covered_families">22</strong> / <span data-apsil-release="fanmade_pack_stats.ships_total_families">170</span> <span data-i18n="packs.wip.familiesUnit">families</span>
+                    </span>
+                  </div>
+                  <progress class="packs-wip-progress" id="fanmade-pack-progress" max="170" value="22" data-apsil-progress-max="fanmade_pack_stats.ships_total_families" data-apsil-progress-value="fanmade_pack_stats.ships_covered_families"></progress>
+                  <p class="packs-wip-ships__sub font-mono">
+                    <span data-apsil-release="fanmade_pack_stats.ships_crafted">9</span> <span data-i18n="packs.wip.crafted">crafted</span> +
+                    <span data-apsil-release="fanmade_pack_stats.ships_preview">5</span> <span data-i18n="packs.wip.preview">preview</span>
+                    (+ <span data-apsil-release="fanmade_pack_stats.ships_inherited">8</span> <span data-i18n="packs.wip.inherited">variants</span>)
+                  </p>
+                </div>
+
+                <div class="packs-wip-metrics">
+                  <div class="packs-wip-metric">
+                    <strong class="packs-wip-metric__val font-mono" data-apsil-release="fanmade_pack_stats.interiors_mapped">5</strong>
+                    <span class="packs-wip-metric__lbl" data-i18n="packs.wip.interiors">2.5D Interiors</span>
+                  </div>
+                  <div class="packs-wip-metric">
+                    <strong class="packs-wip-metric__val font-mono" data-apsil-release="fanmade_pack_stats.maps_25d">1</strong>
+                    <span class="packs-wip-metric__lbl" data-i18n="packs.wip.maps">2.5D Tactical Maps</span>
+                  </div>
+                  <div class="packs-wip-metric">
+                    <strong class="packs-wip-metric__val font-mono" data-apsil-release="fanmade_pack_stats.tracks_3d">4</strong>
+                    <span class="packs-wip-metric__lbl" data-i18n="packs.wip.tracks">3D Racing Tracks &amp; Scenes</span>
+                  </div>
+                </div>
+
+                <p class="packs-wip-note" data-i18n="packs.wip.note">
+                  Unmodeled ships automatically fall back to the built-in Tier 1 procedural archetypes. New ship models, interiors, tactical maps and 3D racing tracks are added continuously.
+                </p>
+              </div>
+
+              <div class="packs-legal-note font-mono">
+                <p data-i18n="packs.fan.legalNote">
+                  Zero .p4k archives, zero automated scraping. Not affiliated with RSI/CIG: Star Citizen®, Squadron 42® and related marks/names belong to Cloud Imperium Rights LLC / Ltd. (excluded from copyright). All Rights Reserved (outside AGPL-3.0 / MIT) applies to original meshes, schematics and compilation only; free personal use limited to Apsil Replay; prompt removal on CIG request.
+                </p>
+              </div>
+              <div class="sha-box packs-sha-box">
+                <div class="sha-box__meta">
+                  <span class="sha-box__label font-mono">SHA-256 (.json.gz)</span>
+                  <span class="sha-box__hash" id="sha-fanmade-pack" data-apsil-release="fanmade_pack_sha256"></span>
+                </div>
+                <div class="sha-box__actions">
+                  <button type="button" class="v-btn v-btn--ghost sha-copy-btn" data-copy-target="sha-fanmade-pack" data-copy-label="Fan-made SHA-256" data-i18n-copy-label="copy.fanmadeSha" aria-label="Copy fan-made pack SHA-256 checksum" data-i18n-aria="packs.fan.copyAria" data-i18n="action.copy">Copy</button>
+                </div>
+              </div>
+              <p class="text-secondary s-text-sm packs-license-link">
+                <a href="https://replay.apsil.eu/packs/LICENSE_FANMADE_PACK.txt" data-apsil-href="fanmade_pack_license_url" target="_blank" rel="noopener noreferrer" data-i18n="packs.fan.licenseLink">Read LICENSE_FANMADE_PACK.txt (All Rights Reserved)</a>
+              </p>
+            </div>
+            <div class="packs-dl-stack">
+              <a class="v-btn v-btn--primary dl-card__btn" href="https://replay.apsil.eu/packs/apsil_unified_pack_v2_fanmade.json.gz" download="apsil_unified_pack_v2_fanmade.json.gz">
+                <span class="v-icon v-icon--sm" data-icon="icon-download" aria-hidden="true"></span>
+                <span data-i18n="packs.fan.btnGz">Download .json.gz (Load Pack / Drag &amp; Drop)</span>
+              </a>
+              <div class="dl-card__actions">
+                <a class="v-btn site-cta-outline dl-card__btn" href="https://replay.apsil.eu/packs/apsil-base-pack.js?download=1" download="pack.js">
+                  <span data-i18n="packs.fan.btnJs">Download custom-pack/pack.js wrapper</span>
+                </a>
+                <a class="v-btn v-btn--ghost dl-card__aux" href="https://replay.apsil.eu/packs/apsil_unified_pack_v2_fanmade.sha256?download=1" download="apsil_unified_pack_v2_fanmade.sha256">
+                  .sha256
+                </a>
+              </div>
+            </div>
+          </article>
+
+        </div>
+      </section>
+
+      <!-- QUICK LOCAL INSTALL -->
+      <section class="site-section" aria-labelledby="install-title">
+        <div class="site-section__head">
+          <h2 id="install-title" data-i18n="packs.install.title">Frictionless local auto-load (custom-pack/pack.js)</h2>
+          <span class="font-mono text-muted s-text-sm" data-i18n="packs.install.sub">Offline file:// viewer &amp; self-hosted instances</span>
+        </div>
+        <div class="site-grid-2">
+          <article class="v-card">
+            <h3 class="s-mb-2" data-i18n="packs.install.h1">3 steps for the local viewer</h3>
+            <ol class="site-feature-list">
+              <li data-i18n="packs.install.s1">Download apsil-base-pack.js (served with Content-Disposition: attachment — rename it to pack.js if your browser keeps the original filename).</li>
+              <li data-i18n="packs.install.s2">Place it at packages/replay-core/custom-pack/pack.js (next to index.html). For .json.gz (Content-Type: application/gzip), keep the compressed archive intact without extracting before Load Pack or drag-and-drop.</li>
+              <li data-i18n="packs.install.s3">Open index.html: the pack auto-loads with zero popup and zero cookies.</li>
+            </ol>
+          </article>
+          <article class="v-card">
+            <div class="site-card-head">
+              <h3 data-i18n="packs.install.h2">SHA-256 verification (PowerShell)</h3>
+              <button type="button" class="v-btn v-btn--ghost" data-copy-target="ps-verify-fanmade" data-copy-label="PowerShell command" data-i18n-copy-label="copy.psCmd" data-i18n="action.copy">Copy</button>
+            </div>
+            <pre class="ps-terminal__code font-mono" id="ps-verify-fanmade">Get-FileHash .\apsil_unified_pack_v2_fanmade.json.gz -Algorithm SHA256</pre>
+          </article>
+        </div>
+      </section>
+
+      <!-- OPEN COMMUNITY FORMAT DOCUMENTATION -->
+      <section class="site-section" id="format" aria-labelledby="format-title">
+        <div class="site-section__head">
+          <h2 id="format-title" data-i18n="packs.format.title">Open community format (apsil_unified_pack/1)</h2>
+          <span class="font-mono text-muted s-text-sm">pack_format 2.1 · 0 UV bytes</span>
+        </div>
+        <p class="dl-card__desc" data-i18n="packs.format.lead">
+          Any community group can build its own JSON pack (plain or .json.gz) — ships, 2.5D interiors, 2.5D tactical maps, or 3D racing tracks — and import it cumulatively via drag-and-drop, Load Pack, or by placing a wrapper in custom-pack/pack.js.
+        </p>
+
+        <details class="packs-format-details">
+          <summary class="packs-format-summary">
+            <span class="packs-format-summary__title" data-i18n="packs.format.toggle">Show developer schema, 9 GPU material zones &amp; minimal JSON example</span>
+            <span class="packs-format-summary__meta font-mono">apsil_unified_pack/1 · pack_format 2.1</span>
+          </summary>
+
+          <div class="packs-format-details__body">
+            <div class="site-grid-2 packs-format-grid">
+              <article class="v-card">
+                <h3 class="s-mb-2" data-i18n="packs.format.topTitle">Root JSON keys</h3>
+                <ul class="site-feature-list">
+                  <li><code class="font-mono">meta</code> — <span data-i18n="packs.format.kMeta">schema: "apsil_unified_pack/1", pack_format: "2.1", profile, generated_utc.</span></li>
+                  <li><code class="font-mono">fps_physics</code> — <span data-i18n="packs.format.kFps">optional locomotion_mps speeds (walk, sprint, crouch).</span></li>
+                  <li><code class="font-mono">ships[]</code> — <span data-i18n="packs.format.kShips">id, class_name, class_aliases[], name, size, flight, model { key, scale_x, scale_z }, interior { key }. Optional for map/track-only add-on packs.</span></li>
+                  <li><code class="font-mono">models_3d{}</code> — <span data-i18n="packs.format.kModels">verts[], tris[], mats[], zones[] (0..8). Zero UV bytes required (GPU triplanar).</span></li>
+                  <li><code class="font-mono">interiors_25d{}</code> — <span data-i18n="packs.format.kInt">decks[]: z_norm/z_m, wall_h, floors[], walls[] (solid/window/railing), obstacles[] (low_cover/high_cover/pillar/crate), portals[] (incl. stairs/ladder/ramp), stations[], callouts[].</span></li>
+                  <li><code class="font-mono">maps_25d{}</code> — <span data-i18n="packs.format.kMaps">multi-level 2.5D tactical maps (Star Marine / outposts / stations) in native world coordinates + match{} rules and objectives[].</span></li>
+                  <li><code class="font-mono">tracks_3d{}</code> — <span data-i18n="packs.format.kTracks">3D racing tracks: centerline[], checkpoints[] (start/sector/gate/finish + radius_m), obstacles[] and optional 0-UV mesh_3d.</span></li>
+                </ul>
+              </article>
+
+              <article class="v-card">
+                <h3 class="s-mb-2" data-i18n="packs.format.zonesTitle">9 GPU material zones (zones[])</h3>
+                <div class="table-scroll">
+                  <table class="v-table packs-zones-table">
+                    <thead>
+                      <tr>
+                        <th>ID</th>
+                        <th data-i18n="packs.format.thRole">Role</th>
+                        <th data-i18n="packs.format.thUse">Triplanar shading</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr><td class="font-mono">0</td><td>primary</td><td data-i18n="packs.format.z0">Primary hull + stencils</td></tr>
+                      <tr><td class="font-mono">1</td><td>canopy</td><td data-i18n="packs.format.z1">Dark Fresnel canopy</td></tr>
+                      <tr><td class="font-mono">2</td><td>engine</td><td data-i18n="packs.format.z2">Emissive engine nozzle (boost)</td></tr>
+                      <tr><td class="font-mono">3</td><td>secondary</td><td data-i18n="packs.format.z3">Matte secondary panels</td></tr>
+                      <tr><td class="font-mono">4</td><td>accent</td><td data-i18n="packs.format.z4">IFF / livery accent strips</td></tr>
+                      <tr><td class="font-mono">5</td><td>gunmetal</td><td data-i18n="packs.format.z5">Gunmetal frame &amp; structure</td></tr>
+                      <tr><td class="font-mono">6</td><td>turret</td><td data-i18n="packs.format.z6">Turrets &amp; weapon mounts</td></tr>
+                      <tr><td class="font-mono">7</td><td>bay</td><td data-i18n="packs.format.z7">Bays, ramps &amp; hangars</td></tr>
+                      <tr><td class="font-mono">8</td><td>titanium</td><td data-i18n="packs.format.z8">Titanium edges &amp; trims</td></tr>
+                    </tbody>
+                  </table>
+                </div>
+              </article>
+            </div>
+
+            <article class="v-card packs-code-card">
+              <div class="site-card-head">
+                <h3 data-i18n="packs.format.sampleTitle">Minimal JSON &amp; custom-pack/pack.js wrapper example</h3>
+                <button type="button" class="v-btn v-btn--ghost" data-copy-target="sample-pack-json" data-copy-label="JSON example" data-i18n-copy-label="copy.jsonSample" data-i18n="action.copy">Copy</button>
+              </div>
+              <pre class="ps-terminal__code font-mono" id="sample-pack-json">{
+  "meta": { "schema": "apsil_unified_pack/1", "pack_format": "2.1", "profile": "community" },
+  "ships": [{
+    "id": "demo_corvette",
+    "class_name": "DEMO_Corvette",
+    "class_aliases": ["DEMO_Corvette_Alt"],
+    "name": "Demo Corvette",
+    "size": { "length_m": 60, "width_m": 28, "height_m": 12 },
+    "model": { "key": "craft:demo_corvette", "scale_x": 1, "scale_z": 1 },
+    "interior": { "has_walkable_interior": true, "key": "int:demo_corvette", "status": "mapped" }
+  }],
+  "models_3d": {
+    "craft:demo_corvette": {
+      "key": "craft:demo_corvette", "crafted": true, "default_length_m": 60,
+      "verts": [/* x,y,z flat */], "tris": [/* i0,i1,i2 */], "mats": [/* 0..3 */], "zones": [/* 0..8 */]
+    }
+  },
+  "interiors_25d": {
+    "int:demo_corvette": {
+      "key": "int:demo_corvette", "status": "mapped",
+      "decks": [{ "id": "deck_1", "z_norm": 0, "wall_h": 0.02, "floors": [], "walls": [{ "points": [[-0.1,0],[0.1,0]], "kind": "window", "sill_h_m": 1.0 }], "obstacles": [{ "kind": "low_cover", "x": 0, "y": 0.1, "w": 0.03, "d": 0.02, "h_m": 1.1 }], "portals": [{ "type": "stairs", "x": 0, "y": -0.1 }], "stations": [], "callouts": [{ "label": "BRIDGE", "x": 0, "y": 0.35 }] }]
+    }
+  },
+  "maps_25d": { /* optional: apsil_map_25d/1 (coord_unit, origin_m, match, decks[]) */ },
+  "tracks_3d": { /* optional: apsil_track_3d/1 (centerline[], checkpoints[], obstacles[]) */ }
+}
+
+/* custom-pack/pack.js wrapper (base64-encoded gzip payload): */
+window.__APSIL_CUSTOM_PACK_GZ_B64__ = "&lt;BASE64_GZIP_JSON&gt;";</pre>
+            </article>
+          </div>
+        </details>
+      </section>
+
+    </div>
+  </main>
+
+  <div class="site-toast" id="site-toast" role="status" aria-live="polite" hidden></div>
+
+  <footer class="v-legal-footer">
+    <div class="site-footer-grid">
+      <div>
+        <strong class="s-text-primary">Apsil — Data Packs (<span class="font-mono">apsil.eu</span>) · <span data-apsil-ver="web"></span></strong>
+        <p class="s-footer-copy">
+          <span data-i18n="footer.legal1">Apsil is an independent, free and open-source (AGPL-3.0; contracts and 5 archetypes MIT) community tool, neither affiliated with, endorsed by, nor supported by Roberts Space Industries (RSI) or Cloud Imperium Games (CIG). Compatible with Star Citizen 5.0+ (SDK </span><span data-apsil-ver="sdk"></span><span data-i18n="footer.legal2">). Zero .p4k assets extracted.</span>
+        </p>
+        <div class="site-footer-links">
+          <a href="index.html" data-i18n="nav.replay">Replay</a>
+          <a href="index.html#telechargements" data-i18n="nav.downloads">Downloads</a>
+          <a href="packs.html" data-i18n="nav.packs">Packs</a>
+          <a href="security.html" data-i18n="nav.securityFull">Security &amp; Transparency</a>
+          <a href="../portal/index.html" data-i18n="footer.portalOptional">Portal (optional)</a>
+          <a href="https://discord.gg/XgQJ6UKEfp" target="_blank" rel="noopener noreferrer">Discord</a>
+          <a href="https://github.com/apsil-eu" target="_blank" rel="noopener noreferrer">GitHub</a>
+          <a href="https://github.com/apsil-eu/apsil-web" target="_blank" rel="noopener noreferrer" data-i18n="footer.source">Source code (AGPL-3.0 §13)</a>
+        </div>
+      </div>
+      <div>
+        <strong class="s-text-primary" data-i18n="footer.rightTitle">AGPL-3.0 · Compliance Notice</strong>
+        <p class="s-footer-copy" data-i18n="footer.legalSecondary">
+          100% self-funded, no active or planned donation collection, zero ads, zero paywalls, zero telemetry sent by default. Contact: contact@apsil.eu.
+        </p>
+      </div>
+    </div>
+  </footer>
+
+  <script defer src="release-info.js"></script>
+  <script defer src="site.js"></script>
+</body>
+</html>

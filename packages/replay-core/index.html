@@ -1,0 +1,1122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'none'; img-src 'self' data:; media-src 'self' blob:; font-src 'self'; style-src 'self'; script-src 'self';">
+  <meta name="theme-color" content="#F59E0B">
+  <meta name="description" content="Apsil Replay — Free offline 3D/2D dogfight, Star Marine &amp; racing replay viewer for Star Citizen 5.0+. Try 2 built-in 1-click demos or drop your .apreplay + OBS video — 100% browser-side, zero uploads.">
+  <meta property="og:site_name" content="Apsil">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://replay.apsil.eu/">
+  <meta property="og:title" content="Apsil Replay — Free 3D/2D Star Citizen Replay Viewer">
+  <meta property="og:description" content="Try 2 built-in 1-click dogfight demos in your browser or drop your own .apreplay + OBS video. 100% local (CSP connect-src 'none'), zero uploads, no account.">
+  <meta property="og:image" content="https://apsil.eu/assets/og-preview-1200x630.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Apsil Replay — Free 3D/2D Star Citizen Replay Viewer">
+  <meta name="twitter:description" content="Try 2 built-in 1-click dogfight demos in your browser or drop your own .apreplay + OBS video. 100% local, zero uploads, no account.">
+  <meta name="twitter:image" content="https://apsil.eu/assets/og-preview-1200x630.png">
+  <title>Apsil Replay — Offline 3D/2D Viewer</title>
+  <link rel="icon" type="image/svg+xml" href="assets/logo-mark-16.svg">
+  <link rel="stylesheet" href="assets/tokens.css">
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="version.js"></script>
+  <script defer src="screplay.js"></script>
+  <script defer src="default-pack.public.js"></script>
+  <script defer src="custom-pack/pack.js"></script>
+  <script defer src="ship-skins.js"></script>
+  <script defer src="shipdb.js"></script>
+  <script defer src="shipmodels.js"></script>
+  <script defer src="parser/core.js"></script>
+  <script defer src="parser/racing.js"></script>
+  <script defer src="parser/chapters.js"></script>
+  <script defer src="parser/smoothing.js"></script>
+  <script defer src="parser/look.js"></script>
+  <script defer src="parser/spatial.js"></script>
+  <script defer src="parser/trajectory.js"></script>
+  <script defer src="parser/multiplayer.js"></script>
+  <script defer src="parser/analytics.js"></script>
+  <script defer src="parser/ingest.js"></script>
+  <script defer src="parser.js"></script>
+  <script defer src="env-catalog.js"></script>
+  <script defer src="renderer3d-math.js"></script>
+  <script defer src="renderer3d.js"></script>
+  <script defer src="renderer2d.js"></script>
+  <script defer src="charts.js"></script>
+  <script defer src="demo-replays.js"></script>
+  <script defer src="app/context.js"></script>
+  <script defer src="app/debrief-pack.js"></script>
+  <script defer src="app/debrief-share.js"></script>
+  <script defer src="app/roster.js"></script>
+  <script defer src="app/pack-signature.js"></script>
+  <script defer src="app/ship-panel.js"></script>
+  <script defer src="app/hud-events.js"></script>
+  <script defer src="app/timeline.js"></script>
+  <script defer src="app/controls.js"></script>
+  <script defer src="app/video-autosync.js"></script>
+  <script defer src="app/video-sync.js"></script>
+  <script defer src="app/telestrator.js"></script>
+  <script defer src="app/io-sessions.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <div id="appShell" class="app-shell mode-user mode-standard" data-experience="watch" data-left-w="collapsed" data-right-w="collapsed" data-dock-h="collapsed">
+    <header class="topbar">
+      <div class="topbar-left">
+        <div class="brand-group">
+          <img src="assets/logo-mark.svg" alt="Apsil" width="18" height="18" class="brand-logo">
+          <span class="brand-title">Apsil Replay</span>
+        </div>
+        <nav id="topBreadcrumb" class="top-breadcrumb" aria-label="Session context">
+          <button type="button" id="crumbSession" class="crumb-btn has-sessions" aria-haspopup="menu" aria-expanded="false" title="Switch session, import or add replay">Sessions / Import</button>
+          <span id="crumbSepChapter" class="crumb-sep hidden" aria-hidden="true">&#9656;</span>
+          <button type="button" id="crumbChapter" class="crumb-btn crumb-chapter hidden" title="Active PU chapter"></button>
+          <span id="crumbSepLife" class="crumb-sep hidden" aria-hidden="true">&#9656;</span>
+          <button type="button" id="crumbLife" class="crumb-btn crumb-life hidden" title="Active life / sortie"></button>
+          <span class="crumb-sep" aria-hidden="true">&#9656;</span>
+          <button type="button" id="crumbFrame" class="crumb-btn crumb-frame" title="Click to cycle coordinate frame (AUTO / PLANET_FIXED / SOLAR_SYSTEM / SHIP_LOCAL)">AUTO</button>
+        </nav>
+        <span id="fileMetaBadge" class="file-meta" title="Loaded file status" data-i18n-fr="Hors-ligne · Déposez .jsonl / .apreplay ou choisissez un fichier" data-i18n-en="Offline · Drop .jsonl / .apreplay or choose file" data-i18n-title-fr="Statut du fichier chargé" data-i18n-title-en="Loaded file status">Offline &middot; Drop .jsonl / .apreplay or choose file</span>
+        <input type="file" id="fileInput" class="sr-only-input" accept=".jsonl,.apreplay,.apdebrief,.json,.gz,.txt,.mp4,.webm,.mov,.mkv" multiple>
+        <input type="file" id="addPlayerInput" class="sr-only-input" accept=".jsonl,.apreplay,.apdebrief,.json,.gz,.txt,.mp4,.webm,.mov,.mkv" multiple>
+        <input type="file" id="folderInput" class="sr-only-input" webkitdirectory multiple>
+        <input type="file" id="videoFileInput" class="sr-only-input" accept="video/mp4,video/webm,video/quicktime,.mp4,.webm,.mov,.mkv,.m4v" multiple>
+      </div>
+
+      <div class="topbar-center">
+        <div class="experience-bar" id="experienceBar" role="group" aria-label="Experience Mode" data-i18n-aria-fr="Mode d'expérience" data-i18n-aria-en="Experience Mode">
+          <button type="button" class="exp-btn active" data-exp="watch" aria-pressed="true" title="Watch: Cinema viewport + key moments timeline" data-i18n-title-fr="Watch : Vue cinéma + timeline des moments clés" data-i18n-title-en="Watch: Cinema viewport + key moments timeline">
+            <svg class="ui-icon exp-icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 3l8 5-8 5V3z" fill="currentColor"/></svg>
+            <span data-i18n-fr="Watch" data-i18n-en="Watch">Watch</span>
+          </button>
+          <button type="button" class="exp-btn" data-exp="debrief" aria-pressed="false" title="Debrief: Contextual right panel + phase coaching" data-i18n-title-fr="Debrief : Panneau contextuel + coaching de phases" data-i18n-title-en="Debrief: Contextual right panel + phase coaching">
+            <svg class="ui-icon exp-icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2a6 6 0 100 12A6 6 0 008 2zm0 3a3 3 0 110 6 3 3 0 010-6z" fill="none" stroke="currentColor" stroke-width="1.4"/></svg>
+            <span data-i18n-fr="Débrief" data-i18n-en="Debrief">Debrief</span>
+          </button>
+          <button type="button" class="exp-btn" data-exp="lab" aria-pressed="false" title="Lab: Full analyst workspace, charts &amp; debug tools" data-i18n-title-fr="Lab : Espace analyste complet, graphiques &amp; outils debug" data-i18n-title-en="Lab: Full analyst workspace, charts &amp; debug tools">
+            <svg class="ui-icon exp-icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 4h12M2 8h12M2 12h12M5 2v4M11 6v4M7 10v4" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
+            <span>Lab</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="topbar-right">
+        <div class="popover-anchor">
+          <button type="button" id="btnLensMenu" class="lens-menu-btn" aria-haspopup="menu" aria-expanded="false" title="Select replay context mode (0-5)" data-i18n-title-fr="Choisir le contexte de vue (0-5)" data-i18n-title-en="Select replay context mode (0-5)">
+            <span class="lens-menu-dot" aria-hidden="true"></span>
+            <span id="lensMenuLabel">Auto</span>
+            <span class="lens-menu-caret" aria-hidden="true">&#9662;</span>
+          </button>
+          <div id="lensPopover" class="popover-panel lens-popover hidden" role="menu" aria-label="View Mode">
+            <div class="popover-title" data-i18n-fr="Contexte (0&ndash;5)" data-i18n-en="Context (0&ndash;5)">Context (0&ndash;5)</div>
+            <div id="lensBar" class="lens-bar" role="group" aria-label="View Lens">
+              <button type="button" id="btnLensAuto" class="lens-btn active" data-lens="auto" title="Auto-detect lens from replay context (0)" data-i18n-title-fr="D&eacute;tection auto du contexte (0)" data-i18n-title-en="Auto-detect lens from replay context (0)"><span class="lens-btn-lbl">Auto</span><kbd class="lens-kbd">0</kbd></button>
+              <button type="button" class="lens-btn" data-lens="dogfight" title="Dogfight / Duel lens (1)" data-i18n-title-fr="Contexte Dogfight / Duel (1)" data-i18n-title-en="Dogfight / Duel lens (1)"><span class="lens-btn-lbl">Dogfight</span><kbd class="lens-kbd">1</kbd></button>
+              <button type="button" class="lens-btn" data-lens="race" title="Race / MoTeC lens (2)" data-i18n-title-fr="Contexte Course / MoTeC (2)" data-i18n-title-en="Race / MoTeC lens (2)"><span class="lens-btn-lbl" data-i18n-fr="Course / MoTeC" data-i18n-en="Race / MoTeC">Race / MoTeC</span><kbd class="lens-kbd">2</kbd></button>
+              <button type="button" class="lens-btn" data-lens="fps" title="FPS Tactical lens (3)" data-i18n-title-fr="Contexte FPS Tactique (3)" data-i18n-title-en="FPS Tactical lens (3)"><span class="lens-btn-lbl" data-i18n-fr="FPS Tactique" data-i18n-en="FPS Tactical">FPS Tactical</span><kbd class="lens-kbd">3</kbd></button>
+              <button type="button" class="lens-btn" data-lens="ship_interior" title="Ship Interior (SHIP_LOCAL) lens (4)" data-i18n-title-fr="Contexte Int&eacute;rieur (SHIP_LOCAL) (4)" data-i18n-title-en="Ship Interior (SHIP_LOCAL) lens (4)"><span class="lens-btn-lbl" data-i18n-fr="Int&eacute;rieur" data-i18n-en="Ship Interior">Ship Interior</span><kbd class="lens-kbd">4</kbd></button>
+              <button type="button" class="lens-btn" data-lens="pu_hybrid" title="PU Multi-Phase Hybrid lens (5)" data-i18n-title-fr="Contexte PU Hybride (5)" data-i18n-title-en="PU Multi-Phase Hybrid lens (5)"><span class="lens-btn-lbl" data-i18n-fr="PU Hybride" data-i18n-en="PU Hybrid">PU Hybrid</span><kbd class="lens-kbd">5</kbd></button>
+            </div>
+          </div>
+        </div>
+
+        <div class="popover-anchor">
+          <button type="button" id="btnDataPackPill" class="datapack-pill" aria-expanded="false" title="Local Data Pack diagnostics &amp; loader (100% offline)">
+            <span class="datapack-dot" aria-hidden="true"></span>
+            <span id="dataPackPillLabel">Pack: Generic</span>
+          </button>
+          <div id="dataPackPopover" class="popover-panel datapack-popover hidden" role="menu">
+            <div class="popover-title" data-i18n-fr="Data Pack &amp; Modèles 3D" data-i18n-en="Data Pack &amp; 3D Models">Data Pack &amp; 3D Models</div>
+            <div id="dataPackDiag" class="datapack-diag">
+              <div class="datapack-diag-row"><span data-i18n-fr="Statut" data-i18n-en="Status">Status</span><strong id="dpDiagStatus">Generic</strong></div>
+              <div class="datapack-diag-row"><span data-i18n-fr="Signature" data-i18n-en="Signature">Signature</span><strong id="dpDiagSignature" class="dp-sig-badge">MIT Built-in</strong></div>
+              <div class="datapack-diag-row"><span data-i18n-fr="Modèles" data-i18n-en="Models">Models</span><strong id="dpDiagModelSrc">builtin-fallback</strong></div>
+              <div class="datapack-diag-row"><span data-i18n-fr="Physique" data-i18n-en="Physics">Physics</span><strong id="dpDiagPhysics">generic</strong></div>
+              <div class="datapack-diag-row"><span data-i18n-fr="Chargé" data-i18n-en="Loaded">Loaded</span><strong id="dpDiagCounts">0 ships &middot; 5 arch</strong></div>
+            </div>
+            <div class="popover-divider"></div>
+            <div class="popover-shipdb-row">
+              <label class="file-btn secondary mini" for="unifiedPackInput" title="Load local unified Data Pack (.json / .json.gz) or legacy ShipDB / ShipModels JSON (100% offline)">
+                <span data-i18n-fr="Charger Pack" data-i18n-en="Load Pack">Load Pack</span>
+                <input type="file" id="unifiedPackInput" accept=".json,.gz,application/json,application/gzip">
+              </label>
+              <button type="button" id="btnClearPack" class="mini-btn hidden" title="Unload Data Pack (ShipDB + 3D Models)" data-i18n-fr="Retirer" data-i18n-en="Purge">Purge</button>
+            </div>
+            <label class="popover-row" title="Keep already loaded packs when importing an additional map, track, or community pack">
+              <input type="checkbox" id="chkPackMergeMode" checked>
+              <span data-i18n-fr="Cumulatif (conserver charg&eacute;s)" data-i18n-en="Cumulative (keep loaded)">Cumulative (keep loaded)</span>
+            </label>
+            <div class="popover-pack-actions">
+              <button type="button" id="btnOpenPackChoice" class="mini-btn popover-full-btn" data-i18n-fr="Options Data Pack&hellip;" data-i18n-en="Data Pack Options&hellip;">Data Pack Options&hellip;</button>
+              <button type="button" id="btnLoadOptinPackPopover" class="mini-btn popover-full-btn hidden" title="Session-only opt-in load of hosted Apsil Fan-Made pack (zero cookie)" data-i18n-fr="Charger Apsil Fan-Made (session)" data-i18n-en="Load Apsil Fan-Made (Session)">Load Apsil Fan-Made (Session)</button>
+              <a id="linkDownloadPackPopover" class="mini-btn popover-full-btn datapack-link-btn hidden" href="https://apsil.eu/packs.html" target="_blank" rel="noopener noreferrer" data-i18n-fr="T&eacute;l&eacute;charger Pack (apsil.eu)" data-i18n-en="Download Apsil Pack (apsil.eu)">Download Apsil Pack (apsil.eu)</a>
+            </div>
+            <span id="shipDbBadge" class="shipdb-badge" title="Optional local Data Pack / ShipDB status">ShipDB: Off</span>
+            <label class="popover-field" title="Toggle 3D ship models (On = built-in generic archetypes or external pack, Off = default 3D delta arrow)">
+              <span data-i18n-fr="Mod&egrave;les 3D" data-i18n-en="3D Models">3D Models</span>
+              <select id="shipModelsModeSelect">
+                <option value="on" selected>On (3D)</option>
+                <option value="off">Off (Delta)</option>
+              </select>
+            </label>
+            <label class="popover-field" title="3D ship hull visual style preset">
+              <span data-i18n-fr="Style vaisseau" data-i18n-en="Ship Style">Ship Style</span>
+              <select id="shipStylePresetSelect">
+                <option value="apsil_signature" selected>Apsil Signature</option>
+                <option value="tactical_iff">Tactical IFF</option>
+                <option value="fleet_livery">Fleet Livery</option>
+              </select>
+            </label>
+            <label class="popover-field" id="shipFinishRow" title="Apsil Signature procedural surface finish">
+              <span data-i18n-fr="Finition" data-i18n-en="Finish">Finish</span>
+              <select id="shipSignatureFinishSelect">
+                <option value="apsil_blackbox_amber" selected>B &middot; Bo&icirc;te Noire</option>
+                <option value="apsil_carbon_weave">A &middot; Carbone</option>
+                <option value="apsil_stealth_hex">C &middot; Furtif Hex</option>
+                <option value="apsil_brushed_titanium">D &middot; Titane</option>
+              </select>
+            </label>
+            <span id="shipModelsBadge" class="shipdb-badge" title="Built-in generic 3D archetypes (or optional external 3D Models pack)">Models: 5 arch</span>
+            <label class="popover-field" title="Select active 2.5D tactical map (Star Marine / Outpost / Station)">
+              <span data-i18n-fr="Map 2.5D" data-i18n-en="Map 2.5D">Map 2.5D</span>
+              <select id="map25dSelect">
+                <option value="auto" selected>Auto</option>
+                <option value="off">Off</option>
+              </select>
+            </label>
+            <label class="popover-field" title="Select active 3D racing track (gates &amp; sectors)">
+              <span data-i18n-fr="Circuit 3D" data-i18n-en="Track 3D">Track 3D</span>
+              <select id="track3dSelect">
+                <option value="auto" selected>Auto</option>
+                <option value="off">Off</option>
+              </select>
+            </label>
+            <div class="popover-divider"></div>
+            <div class="popover-title" data-i18n-fr="Plan 2D (SVG/JSON local)" data-i18n-en="2D Floorplan (Local SVG/JSON)">2D Floorplan (Local SVG/JSON)</div>
+            <div class="popover-shipdb-row">
+              <label class="file-btn secondary mini" for="floorplanInput" title="Load local calibrated 2D floorplan (.json apsil_floorplan/1 or .svg, 100% offline)">
+                <span data-i18n-fr="Charger Plan" data-i18n-en="Load Plan">Load Plan</span>
+                <input type="file" id="floorplanInput" accept=".json,.svg,application/json,image/svg+xml">
+              </label>
+              <button type="button" id="btnClearFloorplan" class="mini-btn hidden" title="Clear active 2D floorplan overlay" data-i18n-fr="Effacer" data-i18n-en="Clear">Clear</button>
+            </div>
+            <span id="floorplanBadge" class="shipdb-badge" title="Optional local 2D floorplan overlay">Floorplan: Off</span>
+          </div>
+        </div>
+
+        <button type="button" id="btnExpertMode" class="mini-btn mode-toggle-btn hidden" aria-pressed="false" title="Toggle Standard / Expert controls">Standard</button>
+
+        <div class="topbar-clock-group" title="Playback clock &amp; speed">
+          <span id="topClockReadout" class="topbar-clock">00:00.0</span>
+          <button type="button" id="topRatePill" class="topbar-rate-pill" title="Cycle playback rate (0.25x - 10x)">1x</button>
+        </div>
+
+        <div class="topbar-icons">
+          <button type="button" id="btnCmdPalette" class="mini-btn cmd-k-btn" title="Command Palette (Ctrl+K)" data-i18n-title-fr="Palette de commandes (Ctrl+K)" data-i18n-title-en="Command Palette (Ctrl+K)">Ctrl+K</button>
+          <button type="button" id="btnLangToggle" class="mini-btn lang-toggle-btn" title="Switch language FR / EN" data-i18n-title-fr="Changer la langue FR / EN" data-i18n-title-en="Switch language FR / EN">EN</button>
+          <button type="button" id="btnToggleTheme" class="mini-btn icon-ctrl-btn theme-toggle-btn" aria-pressed="false" title="Okabe-Ito Colorblind Palette" data-i18n-title-fr="Palette daltonien Okabe-Ito" data-i18n-title-en="Okabe-Ito Colorblind Palette">
+            <svg class="ui-icon" viewBox="0 0 16 16" aria-hidden="true"><circle cx="6" cy="8" r="4" fill="none" stroke="currentColor" stroke-width="1.4"/><circle cx="10" cy="8" r="4" fill="currentColor" fill-opacity="0.35" stroke="currentColor" stroke-width="1.4"/></svg>
+            <span class="oi-badge-txt">OI</span>
+          </button>
+          <button type="button" id="btnToggleDebugMode" class="debug-toggle-btn lab-only" title="Toggle Admin / Debug mode (Ctrl+Shift+D)" data-i18n-title-fr="Mode Admin / Debug (Ctrl+Shift+D)" data-i18n-title-en="Toggle Admin / Debug mode (Ctrl+Shift+D)">Debug</button>
+          <button type="button" id="btnHelpModal" class="mini-btn icon-ctrl-btn help-btn" title="Shortcuts &amp; Legal Notice (?)" data-i18n-title-fr="Raccourcis &amp; Mentions l&eacute;gales (?)" data-i18n-title-en="Shortcuts &amp; Legal Notice (?)">?</button>
+        </div>
+      </div>
+    </header>
+
+    <main class="workspace">
+      <aside id="hudInspector" class="hud-inspector">
+        <div class="hud-inspector-header">
+          <span class="hud-section-title" data-i18n-fr="Inspecteur télémétrie" data-i18n-en="Telemetry Inspector">Telemetry Inspector</span>
+          <div class="inspector-header-btns">
+            <button type="button" id="btnLeftWidthCycle" class="inspector-collapse-btn tier-btn" title="Toggle compact / default left inspector width">&harr;</button>
+            <button type="button" id="btnCollapseLeftInspector" class="inspector-collapse-btn" title="Collapse left inspector" aria-label="Collapse left inspector">&lsaquo;</button>
+          </div>
+        </div>
+        <div id="hudContent" class="hud-grid">
+          <div class="hud-empty" data-i18n-fr="Chargez une capture (.jsonl / .apreplay) pour inspecter les frames." data-i18n-en="Load a capture (.jsonl / .apreplay) to inspect frames.">Load a capture (.jsonl / .apreplay) to inspect frames.</div>
+        </div>
+      </aside>
+
+      <div id="leftExpandRail" class="workspace-expand-rail workspace-expand-rail--left">
+        <button type="button" id="btnExpandLeftInspector" class="inspector-expand-btn" title="Expand telemetry inspector" data-i18n-title-fr="Ouvrir l'inspecteur t&eacute;l&eacute;m&eacute;trie" data-i18n-title-en="Expand telemetry inspector" aria-label="Expand telemetry inspector">&rsaquo;</button>
+      </div>
+
+      <section id="viewportContainer" class="viewport-container">
+        <div id="viewportStage" class="viewport-stage" data-video-active="0" data-video-layout="split" data-video-split-ratio="55-45" data-video-popout-ok="0" data-video-pip-corner="br" data-video-pip-size="sm" data-video-crop="fit" data-video-hud="0" data-video-eco="0" data-video-sync-open="0" data-tele-active="0">
+          <div id="spatialViewportPane" class="spatial-viewport-pane">
+            <div class="spatial-top-dock">
+              <div id="floatingCamBar" class="floating-cam-bar" role="toolbar" aria-label="Viewport Camera Controls">
+                <div class="cam-bar-main">
+                  <div class="cam-bar-scroll">
+                    <div class="segmented" role="group" aria-label="View Mode">
+                      <button type="button" id="btnView3d" class="seg-btn active" data-view="3d">3D</button>
+                      <button type="button" id="btnView2d" class="seg-btn" data-view="2d">2D</button>
+                    </div>
+
+                    <div id="camPillBar" class="segmented cam-pill-bar" role="group" aria-label="Camera Mode" data-i18n-aria-fr="Mode cam&eacute;ra" data-i18n-aria-en="Camera Mode">
+                      <button type="button" class="seg-btn cam-pill-btn active" data-cam="orbit" title="Orbit camera (C)" data-i18n-title-fr="Cam&eacute;ra Orbite (C)" data-i18n-title-en="Orbit camera (C)" data-i18n-fr="Orbite" data-i18n-en="Orbit">Orbit</button>
+                      <button type="button" class="seg-btn cam-pill-btn" data-cam="iso" title="2.5D Isometric camera (6)" data-i18n-title-fr="Cam&eacute;ra Isom&eacute;trique 2.5D (6)" data-i18n-title-en="2.5D Isometric camera (6)">2.5D</button>
+                      <button type="button" class="seg-btn cam-pill-btn" data-cam="chase" title="Chase camera (C)" data-i18n-title-fr="Cam&eacute;ra Poursuite (C)" data-i18n-title-en="Chase camera (C)" data-i18n-fr="Poursuite" data-i18n-en="Chase">Chase</button>
+                      <button type="button" class="seg-btn cam-pill-btn cam-extra" data-cam="duel" title="Duel 1v1 camera (C)" data-i18n-title-fr="Cam&eacute;ra Duel 1v1 (C)" data-i18n-title-en="Duel 1v1 camera (C)">Duel</button>
+                      <button type="button" class="seg-btn cam-pill-btn cam-extra" data-cam="padlock" title="Padlock camera (C)" data-i18n-title-fr="Cam&eacute;ra Padlock (C)" data-i18n-title-en="Padlock camera (C)">Padlock</button>
+                      <button type="button" class="seg-btn cam-pill-btn cam-extra" data-cam="top" title="Top camera (C)" data-i18n-title-fr="Cam&eacute;ra Dessus (C)" data-i18n-title-en="Top camera (C)" data-i18n-fr="Dessus" data-i18n-en="Top">Top</button>
+                    </div>
+
+                    <div id="planePillBar" class="segmented plane-pill-bar" role="group" aria-label="2D Projection Plane" data-i18n-aria-fr="Plan de projection 2D" data-i18n-aria-en="2D Projection Plane">
+                      <button type="button" class="seg-btn plane-pill-btn active" data-plane="xy" title="XY Top Plane" data-i18n-title-fr="Plan XY (Dessus)" data-i18n-title-en="XY Top Plane">XY</button>
+                      <button type="button" class="seg-btn plane-pill-btn" data-plane="xz" title="XZ Side Plane" data-i18n-title-fr="Plan XZ (Profil)" data-i18n-title-en="XZ Side Plane">XZ</button>
+                      <button type="button" class="seg-btn plane-pill-btn" data-plane="yz" title="YZ Front Plane" data-i18n-title-fr="Plan YZ (Face)" data-i18n-title-en="YZ Front Plane">YZ</button>
+                    </div>
+
+                    <select id="camModeSelect" class="sr-select" aria-label="3D Camera Mode">
+                      <option value="orbit" selected>Orbit</option>
+                      <option value="iso">2.5D (Iso)</option>
+                      <option value="chase">Chase</option>
+                      <option value="top">Top</option>
+                      <option value="duel">Duel (1v1)</option>
+                      <option value="padlock">Padlock</option>
+                    </select>
+
+                    <button type="button" id="btnFollowQuick" class="action-btn follow-quick-btn active" title="Follow Camera (F)" data-i18n-fr="Suivre" data-i18n-en="Follow" data-i18n-title-fr="Suivi cam&eacute;ra (F)" data-i18n-title-en="Follow Camera (F)">Follow</button>
+                    <button type="button" id="btnFitCamera" class="action-btn watch-hide" title="Fit trajectory in view" data-i18n-fr="Cadrer" data-i18n-en="Fit View" data-i18n-title-fr="Cadrer la trajectoire dans la vue" data-i18n-title-en="Fit trajectory in view">Fit View</button>
+                    <button type="button" id="btnResetViewQuick" class="action-btn" title="Reset camera view (R)" data-i18n-fr="Reset" data-i18n-en="Reset" data-i18n-title-fr="R&eacute;initialiser la cam&eacute;ra (R)" data-i18n-title-en="Reset camera view (R)">Reset</button>
+                    <button type="button" id="btnAttachVideoQuick" class="action-btn" title="Attach local video (.mp4 / .webm, 0 bytes network)" data-i18n-fr="+ Vid&eacute;o" data-i18n-en="+ Video" data-i18n-title-fr="Attacher une vid&eacute;o locale (.mp4 / .webm, 0 octet r&eacute;seau)" data-i18n-title-en="Attach local video (.mp4 / .webm, 0 bytes network)">+ Video</button>
+                    <button type="button" id="btnTelestratorToggle" class="action-btn watch-hide" aria-pressed="false" title="Toggle Telestrator Live Chalk (D)" data-i18n-fr="Craie" data-i18n-en="Chalk" data-i18n-title-fr="Activer / masquer la Craie Live (D)" data-i18n-title-en="Toggle Telestrator Live Chalk (D)">Chalk</button>
+                  </div>
+
+                  <div class="popover-anchor">
+                    <button type="button" id="btnDisplayMenu" class="action-btn" aria-expanded="false" title="Display layers, trail &amp; scale" data-i18n-fr="Affichage &#9662;" data-i18n-en="Display &#9662;" data-i18n-title-fr="Calques, tra&icirc;n&eacute;es, profils &amp; &eacute;chelle" data-i18n-title-en="Display layers, trail, presets &amp; scale">Display &#9662;</button>
+                    <div id="displayPopover" class="popover-panel hidden" role="menu">
+                      <label class="popover-field" title="Quick Layout Preset" data-i18n-title-fr="Profil rapide" data-i18n-title-en="Quick Layout Preset">
+                        <span data-i18n-fr="Profil" data-i18n-en="Preset">Preset</span>
+                        <select id="presetSelect">
+                          <option value="auto" selected>Auto</option>
+                          <option value="custom">Custom</option>
+                          <option value="dogfight">Dogfight 1v1</option>
+                          <option value="race">Race / MoTeC</option>
+                          <option value="squad">Squad / Furball</option>
+                          <option value="pro">Analyse Pro</option>
+                          <option value="fps">FPS / Interior</option>
+                          <option value="cinema">Cinema</option>
+                        </select>
+                      </label>
+                      <div class="popover-divider"></div>
+                      <div class="popover-title" data-i18n-fr="Calques 3D / 2D" data-i18n-en="3D / 2D Layers">3D / 2D Layers</div>
+                      <label class="popover-row"><input type="checkbox" id="chkFovCone" checked><span data-i18n-fr="C&ocirc;ne FOV" data-i18n-en="FOV Cone">FOV Cone</span></label>
+                      <label class="popover-field">
+                        <span data-i18n-fr="Port&eacute;e FOV" data-i18n-en="FOV Scope">FOV Scope</span>
+                        <select id="fovScopeSelect">
+                          <option value="all" selected>All</option>
+                          <option value="pov_target">POV + Tgt</option>
+                          <option value="pov">POV Only</option>
+                          <option value="off">Off</option>
+                        </select>
+                      </label>
+                      <label class="popover-row"><input type="checkbox" id="chkGVision" checked><span data-i18n-fr="Voile G (Blackout / Redout)" data-i18n-en="G-Vision (Blackout / Redout)">G-Vision (Blackout / Redout)</span></label>
+                      <label class="popover-row"><input type="checkbox" id="chkVelVector" checked><span data-i18n-fr="Vecteur vitesse 3D" data-i18n-en="Vel 3D Vector">Vel 3D Vector</span></label>
+                      <label class="popover-row"><input type="checkbox" id="chkCombatFx" checked><span data-i18n-fr="FX Combat &amp; Boucliers" data-i18n-en="Combat FX &amp; Shields">Combat FX &amp; Shields</span></label>
+                      <label class="popover-row lab-only"><input type="checkbox" id="chkWeaponArcs"><span data-i18n-fr="Arcs de tir armes" data-i18n-en="Weapon Firing Arcs">Weapon Firing Arcs</span></label>
+                      <label class="popover-row"><input type="checkbox" id="chkLabels3d" checked><span data-i18n-fr="Noms joueurs 3D" data-i18n-en="3D Player Labels">3D Player Labels</span></label>
+                      <label class="popover-row"><input type="checkbox" id="chkEventLabels" checked><span data-i18n-fr="&Eacute;v&eacute;nements 3D" data-i18n-en="3D Event Labels">3D Event Labels</span></label>
+                      <label class="popover-row" title="Show automatic PU atmosphere/orbit ambiances, distant horizon ridges and depth rings"><input type="checkbox" id="chkEnvironmentFx" checked><span data-i18n-fr="Ambiance &amp; Rep&egrave;res 3D" data-i18n-en="3D Environment &amp; Cues">Ambiance &amp; Rep&egrave;res 3D</span></label>
+                      <label class="popover-row" title="Show translucent exterior wireframe hull in SHIP_LOCAL (On = Wireframe Hull, Off = Grid Only)"><input type="checkbox" id="chkShipInteriorShell" checked><span data-i18n-fr="Coque SHIP_LOCAL (2A/2B)" data-i18n-en="SHIP_LOCAL Hull (Wireframe)">SHIP_LOCAL Hull (Wireframe)</span></label>
+                      <label class="popover-row" title="Show translucent 3D silhouette of the best lap synchronized at curvilinear distance s (Race, 2+ laps)"><input type="checkbox" id="chkBestLapGhost" checked><span data-i18n-fr="Fant&ocirc;me meilleur tour" data-i18n-en="Best Lap Ghost (Race)">Best Lap Ghost (Race)</span></label>
+                      <label class="popover-row hidden"><input type="checkbox" id="chkFollowTarget" checked><span data-i18n-fr="Suivi cam&eacute;ra (F)" data-i18n-en="Follow Camera (F)">Follow Camera (F)</span></label>
+                      <div class="popover-divider"></div>
+                      <label class="popover-field lab-only">
+                        <span data-i18n-fr="Fant&ocirc;mes" data-i18n-en="Ghosts">Ghosts</span>
+                        <select id="ghostIntervalSelect">
+                          <option value="0" selected>Off</option>
+                          <option value="2">2s</option>
+                          <option value="5">5s</option>
+                          <option value="10">10s</option>
+                        </select>
+                      </label>
+                      <label class="popover-field">
+                        <span data-i18n-fr="Port&eacute;e tra&icirc;n&eacute;e" data-i18n-en="Trail Scope">Trail Scope</span>
+                        <select id="trailScopeSelect">
+                          <option value="all" selected>All Players</option>
+                          <option value="pov_target">POV + Tgt</option>
+                        </select>
+                      </label>
+                      <label class="popover-field">
+                        <span data-i18n-fr="Couleur" data-i18n-en="Color">Color</span>
+                        <select id="colorModeSelect">
+                          <option value="speed">Speed (m/s)</option>
+                          <option value="delta">Race Delta (s)</option>
+                          <option value="sector">Race Sectors (S1/S2/S3)</option>
+                          <option value="accel">Accel / Brake (G)</option>
+                          <option value="gload">G-Load Stress</option>
+                          <option value="master_mode">Master Mode</option>
+                          <option value="team">Team / Player</option>
+                        </select>
+                      </label>
+                      <label class="popover-field">
+                        <span data-i18n-fr="Tra&icirc;n&eacute;e" data-i18n-en="Trail">Trail</span>
+                        <select id="trailWindowSelect">
+                          <option value="0" selected>Full</option>
+                          <option value="60">60s</option>
+                          <option value="30">30s</option>
+                          <option value="20">20s</option>
+                          <option value="15">15s</option>
+                          <option value="12">12s</option>
+                          <option value="10">10s</option>
+                          <option value="8">8s</option>
+                        </select>
+                      </label>
+                      <label class="popover-field">
+                        <span data-i18n-fr="Style" data-i18n-en="Trail Style">Trail Style</span>
+                        <select id="trailStyleSelect">
+                          <option value="ribbon" selected>Ribbon</option>
+                          <option value="line">Line</option>
+                          <option value="curtain">Curtain</option>
+                        </select>
+                      </label>
+                      <label class="popover-field">
+                        <span data-i18n-fr="&Eacute;chelle" data-i18n-en="Scale">Scale</span>
+                        <select id="shipScaleSelect">
+                          <option value="auto" selected>Auto</option>
+                          <option value="true">1:1</option>
+                        </select>
+                      </label>
+                      <label class="popover-field" id="planeWrap" title="2D Orthographic Projection Plane">
+                        <span data-i18n-fr="Plan (2D)" data-i18n-en="Plane (2D)">Plane (2D)</span>
+                        <select id="planeSelect">
+                          <option value="xy" selected>XY (Top)</option>
+                          <option value="xz">XZ (Side)</option>
+                          <option value="yz">YZ (Front)</option>
+                        </select>
+                      </label>
+                    </div>
+                  </div>
+
+                  <div class="popover-anchor lab-only">
+                    <button type="button" id="btnHudMenu" class="action-btn" aria-expanded="false" title="Customize visible HUD blocks &amp; panels" data-i18n-fr="Panneaux &#9662;" data-i18n-en="Panels &#9662;" data-i18n-title-fr="Personnaliser les blocs inspecteur et panneaux" data-i18n-title-en="Customize visible inspector blocks &amp; panels">Panels &#9662;</button>
+                    <div id="hudPopover" class="popover-panel hidden" role="menu">
+                      <div class="popover-title" data-i18n-fr="Blocs Inspecteur" data-i18n-en="HUD Inspector">HUD Inspector</div>
+                      <label class="popover-row"><input type="checkbox" id="chkHudVisible" checked><span data-i18n-fr="Afficher l'inspecteur" data-i18n-en="Show HUD">Show HUD</span></label>
+                      <label class="popover-row"><input type="checkbox" id="chkHudFlight" checked><span data-i18n-fr="Vol &amp; Facteur G" data-i18n-en="Flight &amp; G-Load">Flight &amp; G-Load</span></label>
+                      <label class="popover-row"><input type="checkbox" id="chkHudAnalytics" checked><span data-i18n-fr="Analyse Dogfight" data-i18n-en="Dogfight Analytics">Dogfight Analytics</span></label>
+                      <label class="popover-row"><input type="checkbox" id="chkHudVehicle" checked><span data-i18n-fr="Vaisseau / Coque / Boucliers" data-i18n-en="Vehicle / Hull / Shields">Vehicle / Hull / Shields</span></label>
+                      <label class="popover-row"><input type="checkbox" id="chkHudCombat" checked><span data-i18n-fr="Combat &amp; Contre-mesures" data-i18n-en="Combat &amp; Countermeasures">Combat &amp; Countermeasures</span></label>
+                      <label class="popover-row"><input type="checkbox" id="chkHudEngagement" checked><span data-i18n-fr="Engagement (POV&#8596;Cible)" data-i18n-en="Engagement (POV&#8596;Tgt)">Engagement (POV&#8596;Tgt)</span></label>
+                      <label class="popover-row"><input type="checkbox" id="chkHudEnv" checked><span data-i18n-fr="Environnement / FPS (g, atm, O2)" data-i18n-en="Environment / FPS (g, atm, O2)">Environment / FPS (g, atm, O2)</span></label>
+                      <label class="popover-row"><input type="checkbox" id="chkHudPosition"><span data-i18n-fr="Position / Altitude" data-i18n-en="Position / Altitude">Position / Altitude</span></label>
+                      <div class="popover-divider"></div>
+                      <div class="popover-title" data-i18n-fr="Panneaux de travail" data-i18n-en="Workspace Panels">Workspace Panels</div>
+                      <label class="popover-row"><input type="checkbox" id="chkPanelSidebar" checked><span data-i18n-fr="Panneau droit" data-i18n-en="Right Sidebar">Right Sidebar</span></label>
+                      <label class="popover-row"><input type="checkbox" id="chkPanelCharts" checked><span data-i18n-fr="Graphiques bas" data-i18n-en="Bottom Telemetry Charts">Bottom Telemetry Charts</span></label>
+                      <button type="button" id="btnCinemaMode" class="action-btn popover-full-btn" title="Toggle Cinema Mode (H)" data-i18n-fr="Mode Cin&eacute;ma (H)" data-i18n-en="Cinema Mode (H)">Cinema Mode (H)</button>
+                      <button type="button" id="btnResetUiPrefs" class="mini-btn popover-full-btn" title="Reset UI preferences to defaults" data-i18n-fr="R&eacute;initialiser UI" data-i18n-en="Reset UI">Reset UI</button>
+                    </div>
+                  </div>
+                  <span id="perfGuardPill" class="perf-guard-pill hidden" title="">Auto-LOD</span>
+                </div>
+
+                <div class="cam-bar-sub">
+                  <div class="segmented debug-only" role="group" aria-label="Trajectory Filter Mode" title="Toggle between sanitized/predicted trajectory (Filtered) and uncleaned raw coordinates (Raw)">
+                    <button type="button" id="btnFilterFiltered" class="seg-btn active" data-filter="filtered">Filtered</button>
+                    <button type="button" id="btnFilterRaw" class="seg-btn" data-filter="raw">Raw</button>
+                  </div>
+                  <span id="filterStatsBadge" class="filter-stats-badge debug-only" title="Trajectory sanitization statistics for active coordinate frame">Repaired: 0 &middot; Pred: 0 &middot; Rej: 0</span>
+                  <label class="ctrl-field debug-only" title="Coordinate Frame">
+                    <span>Frame</span>
+                    <select id="frameSelect">
+                      <option value="AUTO" selected>AUTO (Status)</option>
+                      <option value="PLANET_FIXED">PLANET_FIXED</option>
+                      <option value="SOLAR_SYSTEM">SOLAR_SYSTEM</option>
+                      <option value="SHIP_LOCAL">SHIP_LOCAL</option>
+                    </select>
+                  </label>
+                  <span id="autoFramePill" class="auto-frame-pill debug-only hidden" title="Active coordinate frame resolved automatically from player status">&rarr; PLANET_FIXED</span>
+                  <div id="zFilterGroup" class="z-filter-group hidden" title="SHIP_LOCAL Z-axis deck slice filter (meters)">
+                    <span class="z-label">Z (m):</span>
+                    <input type="number" id="zMinInput" step="0.25" class="z-num" aria-label="Z Min">
+                    <input type="range" id="zMinRange" step="0.1" class="z-slider" aria-label="Z Min Slider">
+                    <input type="range" id="zMaxRange" step="0.1" class="z-slider" aria-label="Z Max Slider">
+                    <input type="number" id="zMaxInput" step="0.25" class="z-num" aria-label="Z Max">
+                    <button type="button" id="zFilterReset" class="mini-btn" title="Reset Z filter">All</button>
+                  </div>
+                  <label class="ctrl-field debug-only" title="CamDir Interpretation">
+                    <span>CamDir</span>
+                    <select id="camConvSelect">
+                      <option value="ang3" selected>Ang3 (P,R,Y)</option>
+                      <option value="ypr">Euler (Y,P,R)</option>
+                      <option value="raw">Unit Vector</option>
+                    </select>
+                  </label>
+                  <button type="button" id="btnFitAll" class="mini-btn debug-only hidden" title="Fit entire trajectory including pre-spawn">All</button>
+                </div>
+              </div>
+
+              <div id="telestratorBar" class="telestrator-bar hidden" role="toolbar" aria-label="Telestrator Tools" data-tele-mode="v1">
+                <div class="segmented tele-mode-seg" role="group" aria-label="Telestrator Mode">
+                  <button type="button" class="seg-btn active" data-tele-mode-btn="v1" aria-pressed="true" title="Live Chalk over 3D/2D + Video (clears on 3D camera orbit)" data-i18n-fr="&Eacute;cran" data-i18n-en="Live" data-i18n-title-fr="Craie &eacute;cran en direct sur 3D/2D et vid&eacute;o (effac&eacute;e si rotation 3D)" data-i18n-title-en="Live Chalk over 3D/2D + Video (clears on 3D camera orbit)">Live</button>
+                  <button type="button" class="seg-btn" data-tele-mode-btn="v2" aria-pressed="false" title="Anchored 2D XY map annotations (switches to 2D XY &amp; saves in active Bookmark)" data-i18n-fr="Ancr&eacute; 2D" data-i18n-en="2D Map" data-i18n-title-fr="Annotations ancr&eacute;es sur le plan 2D XY (bascule en 2D XY et sauvegarde dans le signet actif)" data-i18n-title-en="Anchored 2D XY map annotations (switches to 2D XY &amp; saves in active Bookmark)">2D Map</button>
+                </div>
+                <div class="tele-tool-grp" role="group" aria-label="Drawing Tool">
+                  <button type="button" class="mini-btn active" data-tele-tool="free" aria-pressed="true" title="Freehand (hold Shift for Arrow, Alt for Circle)" data-i18n-fr="Libre" data-i18n-en="Free">Free</button>
+                  <button type="button" class="mini-btn" data-tele-tool="arrow" aria-pressed="false" title="Arrow" data-i18n-fr="Fl&egrave;che" data-i18n-en="Arrow">Arrow</button>
+                  <button type="button" class="mini-btn" data-tele-tool="circle" aria-pressed="false" title="Circle" data-i18n-fr="Cercle" data-i18n-en="Circle">Circle</button>
+                  <button type="button" class="mini-btn hidden" data-tele-tool="note" aria-pressed="false" title="Anchored 2D Note" data-i18n-fr="Note" data-i18n-en="Note">Note</button>
+                </div>
+                <input type="text" id="telestratorNoteInput" class="tele-note-input hidden" maxlength="80" placeholder="Note text&hellip;" data-i18n-placeholder-fr="Texte note&hellip;" data-i18n-placeholder-en="Note text&hellip;" aria-label="2D Note Text">
+                <div class="tele-color-grp" role="group" aria-label="Okabe-Ito Ink Color">
+                  <button type="button" class="tele-swatch tele-swatch--amber active" data-tele-color="#F59E0B" aria-pressed="true" title="Amber (#F59E0B)"></button>
+                  <button type="button" class="tele-swatch tele-swatch--cyan" data-tele-color="#56B4E9" aria-pressed="false" title="Sky Cyan (#56B4E9)"></button>
+                  <button type="button" class="tele-swatch tele-swatch--vermilion" data-tele-color="#D55E00" aria-pressed="false" title="Vermilion (#D55E00)"></button>
+                </div>
+                <button type="button" id="btnTeleUndo" class="mini-btn" title="Undo (Ctrl+Z)" data-i18n-fr="Annuler" data-i18n-en="Undo">Undo</button>
+                <button type="button" id="btnTeleClear" class="mini-btn" title="Clear (Esc)" data-i18n-fr="Effacer" data-i18n-en="Clear">Clear</button>
+                <button type="button" id="btnTeleDrawOn" class="mini-btn tele-close-btn" aria-pressed="false" title="Close Chalk (D)" data-i18n-title-fr="Fermer la Craie (D)" data-i18n-title-en="Close Chalk (D)" aria-label="Close Chalk">&times;</button>
+              </div>
+            </div>
+
+            <div class="spatial-canvas-stage">
+              <canvas id="canvas3d" class="view-canvas"></canvas>
+              <canvas id="canvas3dLabels" class="view-label-canvas"></canvas>
+              <canvas id="canvas2d" class="view-canvas hidden"></canvas>
+
+              <div id="watchMiniHud" class="watch-mini-hud hidden" aria-label="Watch Telemetry"></div>
+
+              <div class="spatial-banners-top">
+                <div id="spatialStatusBadge" class="status-badge hidden"></div>
+                <div id="phaseBanner" class="phase-banner hidden" aria-live="polite"></div>
+                <div id="missingVideoBanner" class="missing-video-banner hidden" role="status" aria-live="polite"></div>
+                <div id="videoPopoutPill" class="video-popout-pill hidden">
+                  <span data-i18n-fr="Vid&eacute;o en fen&ecirc;tre externe (BroadcastChannel)" data-i18n-en="Video in Pop-out Window (BroadcastChannel)">Video in Pop-out Window (BroadcastChannel)</span>
+                  <button type="button" id="btnVideoReturnPopout" class="mini-btn" data-i18n-fr="Ramener" data-i18n-en="Dock">Dock</button>
+                </div>
+                <div id="lensTransitionPill" class="lens-transition-pill hidden" aria-live="polite"></div>
+                <div id="noticeToast" class="notice-toast hidden" role="status" aria-live="polite"></div>
+              </div>
+
+              <div id="killSplashOverlay" class="kill-splash-overlay hidden" aria-live="polite">
+                <div class="kill-splash-card">
+                  <span id="killSplashTag" class="kill-splash-tag">ELIMINATION</span>
+                  <span id="killSplashDetail" class="kill-splash-detail"></span>
+                </div>
+              </div>
+
+              <div id="transitOverlay" class="transit-overlay hidden" aria-live="polite">
+                <div class="transit-card">
+                  <div class="transit-head">
+                    <span id="transitIcon" class="transit-dot" aria-hidden="true"></span>
+                    <span id="transitTitle" class="transit-title">QUANTUM TRAVEL</span>
+                    <span id="transitDuration" class="transit-duration"></span>
+                  </div>
+                  <div id="transitRoute" class="transit-route"></div>
+                  <div id="transitSubtitle" class="transit-sub"></div>
+                  <button type="button" id="btnTransitSkip" class="action-btn transit-skip-btn hidden">Skip Transit</button>
+                </div>
+              </div>
+
+              <aside id="deckSlicerWidget" class="deck-slicer-widget hidden" aria-label="SHIP_LOCAL Deck Slicer">
+                <div class="deck-slicer-head">
+                  <span class="deck-slicer-title" data-i18n-fr="PONTS (Z)" data-i18n-en="DECKS (Z)">DECKS (Z)</span>
+                  <span id="deckSlicerCount" class="count-pill">0</span>
+                </div>
+                <button type="button" id="btnDeckAll" class="deck-btn active" data-i18n-fr="Tous" data-i18n-en="All">All</button>
+                <div id="deckSlicerLevels" class="deck-slicer-levels"></div>
+                <div class="deck-slicer-divider"></div>
+                <button type="button" id="btnDeckZRange" class="deck-range-link" title="Edit exact Z min / Z max bounds">0.0m &rarr; 0.0m</button>
+                <button type="button" id="btnDeckShellToggle" class="deck-shell-btn active" aria-pressed="true" title="Toggle SHIP_LOCAL exterior wireframe hull (2A) vs grid only (2B)">Hull (2A)</button>
+              </aside>
+
+              <div class="spatial-corner-bl">
+                <div id="clockSourceBanner" class="clock-source-banner hidden" role="note" aria-live="polite">
+                  <span id="clockSourceBannerText"></span>
+                  <button type="button" id="btnDismissClockBanner" class="clock-banner-dismiss" aria-label="Dismiss clock notice" title="Dismiss clock notice">&times;</button>
+                </div>
+                <div id="viewportScaleBar" class="viewport-scale-bar" aria-label="Viewport scale and coordinate frame">
+                  <button type="button" id="btnViewportFramePill" class="viewport-frame-pill" title="Click to cycle coordinate frame (AUTO / PLANET_FIXED / SOLAR_SYSTEM / SHIP_LOCAL)">Frame: AUTO &rarr; PLANET_FIXED</button>
+                  <div class="viewport-scale-ruler">
+                    <canvas id="viewportScaleCanvas" class="viewport-scale-canvas" width="140" height="14" aria-hidden="true"></canvas>
+                    <span id="viewportScaleLabel" class="viewport-scale-label">100 m</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="spatial-corner-br">
+                <div id="trailLegend" class="trail-legend"></div>
+              </div>
+            </div>
+          </div>
+
+          <div id="videoPane" class="video-pane hidden" role="region" aria-label="Local Video Sync" data-i18n-aria-fr="Vid&eacute;o locale synchronis&eacute;e" data-i18n-aria-en="Synced Local Video">
+            <div class="video-header">
+              <div class="video-header-left">
+                <span id="videoLocalBadge" class="video-local-badge" title="100% local · 0 bytes network" data-i18n-title-fr="100 % local &middot; 0 octet r&eacute;seau" data-i18n-title-en="100% local &middot; 0 bytes network"><span class="vid-local-dot" aria-hidden="true"></span><span class="vid-local-short">Local</span><span class="vid-local-detail"> &middot; 0 bytes net</span></span>
+                <select id="videoTrackSelect" class="video-track-select" aria-label="Video bound player" title="Bind video to player"></select>
+                <select id="videoClipSelect" class="video-clip-select hidden" aria-label="Active video clip" title="Switch video clip for this POV"></select>
+              </div>
+              <div class="video-header-right">
+                <div class="segmented vid-layout-seg" role="group" aria-label="Video Layout">
+                  <button type="button" class="seg-btn vid-layout-btn active" data-vid-layout="split" aria-pressed="true" title="Split layout">Split</button>
+                  <button type="button" class="seg-btn vid-layout-btn" data-vid-layout="pip" aria-pressed="false" title="Picture-in-Picture overlay">PiP</button>
+                  <button type="button" class="seg-btn vid-layout-btn" data-vid-layout="popout" aria-pressed="false" title="Pop-out second screen (BroadcastChannel)" data-i18n-fr="Fen&ecirc;tre" data-i18n-en="Pop">Pop</button>
+                </div>
+                <div id="videoPipControls" class="vid-pip-ctrls hidden" role="group" aria-label="PiP Position and Size">
+                  <button type="button" class="mini-btn vid-pip-btn" data-pip-corner="tl" title="Top Left" data-i18n-fr="HG" data-i18n-en="TL">TL</button>
+                  <button type="button" class="mini-btn vid-pip-btn" data-pip-corner="tr" title="Top Right" data-i18n-fr="HD" data-i18n-en="TR">TR</button>
+                  <button type="button" class="mini-btn vid-pip-btn" data-pip-corner="bl" title="Bottom Left" data-i18n-fr="BG" data-i18n-en="BL">BL</button>
+                  <button type="button" class="mini-btn vid-pip-btn active" data-pip-corner="br" title="Bottom Right" data-i18n-fr="BD" data-i18n-en="BR">BR</button>
+                  <button type="button" class="mini-btn vid-pip-btn active" data-pip-size="sm" title="Small PiP">S</button>
+                  <button type="button" class="mini-btn vid-pip-btn" data-pip-size="md" title="Medium PiP">M</button>
+                </div>
+                <button type="button" id="btnVideoMute" class="mini-btn vid-ctrl-btn" aria-pressed="false" title="1-click Mute (Discord screen share safe)" data-i18n-title-fr="Couper le son en 1 clic (partage Discord)" data-i18n-title-en="1-click Mute (Discord screen share safe)">Mute</button>
+                <button type="button" id="btnVideoSyncToggle" class="mini-btn vid-ctrl-btn vid-sync-toggle-btn" aria-pressed="false" title="Show / hide video sync bar" data-i18n-title-fr="Afficher / masquer la barre de sync" data-i18n-title-en="Show / hide video sync bar"><span class="vid-sync-dot" aria-hidden="true"></span><span data-i18n-fr="Sync" data-i18n-en="Sync">Sync</span></button>
+                <span id="vidEcoPill" class="vid-eco-pill hidden" data-i18n-fr="&Eacute;CO" data-i18n-en="ECO">ECO</span>
+                <div class="popover-anchor">
+                  <button type="button" id="btnVideoOptionsMenu" class="mini-btn vid-ctrl-btn vid-opts-btn" aria-expanded="false" aria-haspopup="menu" title="Video options" data-i18n-title-fr="Options vid&eacute;o (ratio, clip, cadrage, &eacute;co)" data-i18n-title-en="Video options (ratio, clip, crop, eco)">&#9881;</button>
+                  <div id="videoOptionsPopover" class="popover-panel video-options-popover hidden" role="menu">
+                    <div class="popover-title" data-i18n-fr="Options vid&eacute;o" data-i18n-en="Video Options">Video Options</div>
+                    <div id="videoSplitRatioGroup" class="vid-ratio-row">
+                      <span class="vid-ratio-lbl" data-i18n-fr="Ratio 3D / Vid&eacute;o" data-i18n-en="3D / Video Ratio">3D / Video Ratio</span>
+                      <div class="segmented vid-ratio-seg" role="group" aria-label="Split Ratio">
+                        <button type="button" class="seg-btn vid-ratio-btn active" data-split-ratio="55-45" aria-pressed="true">55/45</button>
+                        <button type="button" class="seg-btn vid-ratio-btn" data-split-ratio="50-50" aria-pressed="false">50/50</button>
+                        <button type="button" class="seg-btn vid-ratio-btn" data-split-ratio="40-60" aria-pressed="false">40/60</button>
+                      </div>
+                    </div>
+                    <div class="popover-divider"></div>
+                    <button type="button" id="btnVideoAddClip" class="mini-btn popover-full-btn" title="Add another video clip to this POV (e.g. after recording split)" data-i18n-title-fr="Ajouter un autre clip vid&eacute;o sur ce POV (ex. coupure OBS)" data-i18n-title-en="Add another video clip to this POV (e.g. after recording split)" data-i18n-fr="+ Ajouter un clip" data-i18n-en="+ Add Clip">+ Add Clip</button>
+                    <button type="button" id="btnVideoPin" class="mini-btn popover-full-btn" aria-pressed="false" title="Pin video to this player across POV switches" data-i18n-fr="&#128204; &Eacute;pingler sur ce joueur" data-i18n-en="&#128204; Pin to Player">&#128204; Pin to Player</button>
+                    <button type="button" id="btnVideoCrop" class="mini-btn popover-full-btn" aria-pressed="false" title="Toggle Full / 16:9 Center Focus (ultrawide)" data-i18n-title-fr="Basculer Complet / Focus Centre 16:9 (ultrawide)" data-i18n-title-en="Toggle Full / 16:9 Center Focus (ultrawide)">Crop: Full</button>
+                    <button type="button" id="btnVideoHudToggle" class="mini-btn popover-full-btn" aria-pressed="false" title="Project live telemetry strip onto video" data-i18n-fr="Bandeau t&eacute;l&eacute;m&eacute;trie" data-i18n-en="Telemetry Strip">Telemetry Strip</button>
+                    <button type="button" id="btnVideoEco" class="mini-btn popover-full-btn" aria-pressed="false" title="Eco / Stream Mode (60 FPS · DPR 1.0 · Scrub Snap)" data-i18n-title-fr="Mode &Eacute;co / Stream (60 FPS &middot; DPR 1.0 &middot; Scrub Snap)" data-i18n-title-en="Eco / Stream Mode (60 FPS · DPR 1.0 · Scrub Snap)">Eco Mode (60 FPS)</button>
+                  </div>
+                </div>
+                <button type="button" id="btnVideoDetach" class="mini-btn vid-ctrl-btn vid-detach-btn" title="Detach video and release ObjectURL memory" data-i18n-title-fr="D&eacute;tacher la vid&eacute;o et lib&eacute;rer la m&eacute;moire" data-i18n-title-en="Detach video and release ObjectURL memory" aria-label="Detach video">&times;</button>
+              </div>
+            </div>
+            <div class="video-frame-wrap">
+              <video id="localVideoPlayer" class="local-video-el" playsinline preload="metadata"></video>
+              <div id="videoHudOverlay" class="video-hud-overlay hidden" aria-live="off"></div>
+              <div id="videoStatusOverlay" class="video-status-overlay hidden" role="status"></div>
+              <div id="videoSyncLoadingOverlay" class="video-sync-loading-overlay hidden" role="status" aria-live="polite">
+                <div class="vsl-card">
+                  <div class="vsl-spinner" aria-hidden="true"></div>
+                  <div id="videoSyncLoadingTitle" class="vsl-title" data-i18n-fr="Synchronisation vid&eacute;o automatique&hellip;" data-i18n-en="Auto-syncing video&hellip;">Auto-syncing video&hellip;</div>
+                  <div id="videoSyncLoadingSub" class="vsl-sub">0%</div>
+                  <progress id="videoSyncLoadingProgress" class="vsl-progress" max="100" value="0"></progress>
+                  <button type="button" id="btnVideoSyncLoadingSkip" class="mini-btn vsl-skip-btn" data-i18n-fr="Passer (manuel)" data-i18n-en="Skip (manual)">Skip (manual)</button>
+                </div>
+              </div>
+            </div>
+            <div id="videoSyncBar" class="video-sync-bar hidden">
+              <div class="video-sync-row video-sync-row--vid">
+                <span id="videoSyncBadge" class="video-sync-badge" data-sync-status="none">--</span>
+                <span class="video-sync-group-label" data-i18n-fr="Vid&eacute;o seule :" data-i18n-en="Video only:">Video only:</span>
+                <button type="button" class="mini-btn vs-step-btn" data-vid-seek-sec="-5" title="Step video only -5s (map stays fixed)">-5s</button>
+                <button type="button" class="mini-btn vs-step-btn" data-vid-seek-sec="-1" title="Step video only -1s (map stays fixed)">-1s</button>
+                <button type="button" class="mini-btn vs-step-btn" data-vid-seek-sec="-0.033" title="Step video only -1 frame">-1f</button>
+                <input type="range" id="videoSyncScrub" class="video-sync-scrub" min="0" max="100" step="0.05" value="0" aria-label="Scrub video only to align with map" title="Scrub video independently without moving the map">
+                <button type="button" class="mini-btn vs-step-btn" data-vid-seek-sec="0.033" title="Step video only +1 frame">+1f</button>
+                <button type="button" class="mini-btn vs-step-btn" data-vid-seek-sec="1" title="Step video only +1s (map stays fixed)">+1s</button>
+                <button type="button" class="mini-btn vs-step-btn" data-vid-seek-sec="5" title="Step video only +5s (map stays fixed)">+5s</button>
+                <span id="videoSyncClockReadout" class="video-clock-readout" title="Video time vs Map time">V 00:00.0 &middot; M 00:00.0</span>
+                <button type="button" id="btnVideoAlignHere" class="mini-btn vid-align-btn" data-i18n-fr="Aligner ici" data-i18n-en="Align Here">Align Here</button>
+              </div>
+              <div class="video-sync-row video-sync-row--off">
+                <div id="videoSyncEventBtns" class="video-sync-ev-btns"></div>
+                <div class="video-sync-nudges">
+                  <span class="video-sync-group-label" data-i18n-fr="D&eacute;calage :" data-i18n-en="Offset:">Offset:</span>
+                  <button type="button" class="mini-btn" data-vid-nudge-ms="-250">-250</button>
+                  <button type="button" class="mini-btn" data-vid-nudge-ms="-50">-50</button>
+                  <button type="button" class="mini-btn" data-vid-nudge-ms="-10">-10</button>
+                  <input type="number" id="videoOffsetMsInput" class="video-offset-input" step="10" value="0" aria-label="Exact video offset in milliseconds" title="Exact video offset (ms) — Enter to apply">
+                  <span class="video-offset-unit">ms</span>
+                  <span id="videoOffsetReadout" class="video-offset-readout sr-only-input">+0 ms</span>
+                  <button type="button" class="mini-btn" data-vid-nudge-ms="10">+10</button>
+                  <button type="button" class="mini-btn" data-vid-nudge-ms="50">+50</button>
+                  <button type="button" class="mini-btn" data-vid-nudge-ms="250">+250</button>
+                  <span id="videoDiagReadout" class="video-diag-readout lab-only">VFR 0 ms</span>
+                  <button type="button" id="btnVideoSaveSync" class="mini-btn vid-save-sync-btn" title="Save lightweight apsil_session/1 manifest (1-2 KB, no video copy)" data-i18n-title-fr="Sauver la synchro dans un manifeste l&eacute;ger apsil_session/1 (1-2 Ko, sans copie vid&eacute;o)" data-i18n-title-en="Save lightweight apsil_session/1 manifest (1-2 KB, no video copy)" data-i18n-fr="Sauver la synchro" data-i18n-en="Save Sync">Save Sync</button>
+                  <button type="button" id="btnVideoSyncDone" class="mini-btn" title="Confirm sync and collapse bar" data-i18n-fr="OK" data-i18n-en="Done">Done</button>
+                </div>
+              </div>
+              <div class="video-sync-row video-sync-row--auto">
+                <button type="button" id="btnVideoAutoSync" class="mini-btn vid-autosync-btn" data-i18n-fr="&#9889; Auto-Sync (&plusmn;30s)" data-i18n-en="&#9889; Auto-Sync (&plusmn;30s)" data-i18n-title-fr="Sync automatique visuelle (CamDir &harr; vid&eacute;o, 100 % local)" data-i18n-title-en="Automatic visual sync (CamDir &harr; video, 100% local)" title="Automatic visual sync (CamDir &harr; video, 100% local)">&#9889; Auto-Sync (&plusmn;30s)</button>
+                <button type="button" id="btnVideoAutoSyncExpand" class="mini-btn vid-autosync-expand hidden" data-i18n-fr="&Eacute;largir &plusmn;2 min" data-i18n-en="Expand &plusmn;2 min">Expand &plusmn;2 min</button>
+                <button type="button" id="btnVideoAutoSyncCancel" class="mini-btn vid-autosync-cancel hidden" data-i18n-fr="Annuler" data-i18n-en="Cancel">Cancel</button>
+                <span id="videoAutoSyncStatus" class="video-autosync-status hidden" role="status" aria-live="polite"></span>
+              </div>
+            </div>
+            <video id="autoSyncProbeVideo" class="autosync-probe-video" muted playsinline preload="auto" aria-hidden="true"></video>
+          </div>
+
+          <canvas id="telestratorCanvas" class="telestrator-canvas" aria-hidden="true"></canvas>
+        </div>
+
+        <div id="dropOverlay" class="drop-overlay is-empty">
+          <div class="drop-zones-grid">
+            <div id="dropZoneReplace" class="drop-zone-card">
+              <div class="drop-title" id="dropTitleReplace">Drop replay, session or Data Pack</div>
+              <div class="drop-sub" id="dropSubReplace" data-i18n-fr="100 % hors-ligne &middot; .jsonl, .apreplay, .apsil-session.json, Data Pack (.json/.gz) ou vid&eacute;o (.mp4/.webm)" data-i18n-en="100% offline &middot; .jsonl, .apreplay, .apsil-session.json, Data Pack (.json/.gz) or video (.mp4/.webm)">100% offline &middot; .jsonl, .apreplay, .apsil-session.json, Data Pack (.json/.gz) or video (.mp4/.webm)</div>
+              <div class="drop-zone-actions">
+                <button type="button" id="btnDropOpenFolder" class="mini-btn drop-folder-btn" data-i18n-fr="Ouvrir un dossier session" data-i18n-en="Open Session Folder" title="Open a local session folder (.apsil-session.json + .apreplay + videos — works in file://)">Open Session Folder</button>
+                <button type="button" id="btnDropDemo1v1" class="mini-btn drop-demo-btn drop-demo-btn--primary" data-i18n-fr="&#9654; D&eacute;mo 1v1 Knife Fight" data-i18n-en="&#9654; Demo: 1v1 Knife Fight" data-i18n-title-fr="Charger le replay synth&eacute;tique MIT 1v1 Knife Fight (32 s, 100 % hors-ligne)" data-i18n-title-en="Load procedural MIT 1v1 Knife Fight demo replay (32s, 100% offline)" title="Load procedural MIT 1v1 Knife Fight demo replay (32s, 100% offline)">&#9654; Demo: 1v1 Knife Fight</button>
+                <button type="button" id="btnDropDemo3v2" class="mini-btn drop-demo-btn" data-i18n-fr="&#9654; D&eacute;mo Escadrille 3v2" data-i18n-en="&#9654; Demo: 3v2 Squad" data-i18n-title-fr="Charger le replay synth&eacute;tique MIT Escadrille 3v2 asym&eacute;trique (35 s, 3 l&eacute;gers vs lourd 4 faces + escorte)" data-i18n-title-en="Load procedural MIT 3v2 Asymmetric Squad demo replay (35s, 3 lights vs 4-face heavy + escort)" title="Load procedural MIT 3v2 Asymmetric Squad demo replay (35s, 3 lights vs 4-face heavy + escort)">&#9654; Demo: 3v2 Squad</button>
+              </div>
+            </div>
+            <div id="dropZoneAppend" class="drop-zone-card drop-zone-append-wrap">
+              <div class="drop-title" id="dropTitleAppend">+ Add player</div>
+              <div class="drop-sub" id="dropSubAppend">Keep current replay and append to multi-replay</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <div id="rightExpandRail" class="workspace-expand-rail workspace-expand-rail--right">
+        <button type="button" id="btnExpandRightSidebar" class="sidebar-expand-btn" title="Expand right sidebar" data-i18n-title-fr="Ouvrir le panneau droit" data-i18n-title-en="Expand right sidebar" aria-label="Expand right sidebar">&lsaquo;</button>
+      </div>
+
+      <aside id="eventSidebar" class="event-sidebar">
+        <div class="sidebar-tier-bar">
+          <span class="sidebar-tier-title" data-i18n-fr="INSPECTION &amp; ANALYSE" data-i18n-en="INSPECTION &amp; ANALYTICS">INSPECTION &amp; ANALYTICS</span>
+          <div class="inspector-header-btns">
+            <button type="button" id="btnRightWidthCycle" class="inspector-collapse-btn tier-btn" title="Toggle default / wide right sidebar width">&harr;</button>
+            <button type="button" id="btnRightCollapse" class="inspector-collapse-btn" title="Collapse right sidebar" aria-label="Collapse right sidebar">&rsaquo;</button>
+          </div>
+        </div>
+        <div id="puSidebarSection" class="pu-sidebar-section hidden">
+          <div class="roster-header">
+            <span>PU Chapters</span>
+            <span class="roster-header-right">
+              <span id="puSidebarCountBadge" class="count-pill">0</span>
+            </span>
+          </div>
+          <div id="puSidebarList" class="pu-sidebar-list"></div>
+        </div>
+        <div id="playerRosterSection" class="roster-section">
+          <div class="roster-header">
+            <span>Squad / Players</span>
+            <span class="roster-header-right">
+              <button type="button" id="btnRosterCompact" class="mini-btn" title="Toggle compact raid-frame roster">Compact</button>
+              <span id="rosterMultiTag" class="roster-multi-tag hidden">MULTI</span>
+              <span id="playerCountBadge" class="count-pill">0</span>
+            </span>
+          </div>
+          <div id="rosterActionsBar" class="roster-actions-bar hidden">
+            <button type="button" id="btnAutoSyncCrew" class="mini-btn hidden" title="Auto-align clock offset (same ship_zone or cross-ship combat hits)">Auto-Sync Crew</button>
+            <button type="button" id="btnSuggestCombatOffset" class="mini-btn hidden" title="Suggest clock offset from cross-ship combat hits">Suggest Combat Offset</button>
+            <button type="button" id="btnRosterFilterVideo" class="mini-btn hidden" aria-pressed="false" title="Filter players with local video attached" data-i18n-fr="🎬 Avec vidéo" data-i18n-en="🎬 With Video">&#127916; With Video</button>
+          </div>
+          <div id="playerRosterList" class="roster-list">
+            <div class="roster-empty">No player loaded.</div>
+          </div>
+        </div>
+        <div id="lifeSelectorSection" class="life-section hidden">
+          <div class="life-header">
+            <span>Lives / Sorties</span>
+            <span class="life-header-right">
+              <button type="button" id="btnLifeAll" class="life-all-btn active" title="Show all lives">All</button>
+              <span id="lifeCountBadge" class="count-pill">0</span>
+            </span>
+          </div>
+          <div id="lifeSelectorList" class="life-list"></div>
+        </div>
+        <div class="sidebar-tabs" role="tablist" aria-label="Sidebar Panel">
+          <button type="button" id="tabBattlelog" class="sidebar-tab active" data-tab="battlelog" role="tab" aria-selected="true">
+            Battlelog <span id="eventCountBadge" class="count-pill">0</span>
+          </button>
+          <button type="button" id="tabShipCic" class="sidebar-tab" data-tab="ship" role="tab" aria-selected="false">
+            Ship / CIC <span id="shipTabDot" class="tab-dot hidden"></span>
+          </button>
+          <button type="button" id="tabDebrief" class="sidebar-tab" data-tab="debrief" role="tab" aria-selected="false">
+            Debrief <span id="debriefTabDot" class="tab-dot hidden"></span>
+          </button>
+        </div>
+        <div id="battlelogPanel" class="sidebar-pane">
+          <div id="battlelogSummary" class="battlelog-summary hidden"></div>
+          <div id="eventFilterBar" class="event-filter-bar" role="group" aria-label="Event Filter">
+            <button type="button" class="ev-filter-btn active" data-ev-filter="all" data-i18n-fr="Tous" data-i18n-en="All">All</button>
+            <button type="button" class="ev-filter-btn" data-ev-filter="combat" data-i18n-fr="Combat" data-i18n-en="Combat">Combat</button>
+            <button type="button" class="ev-filter-btn" data-ev-filter="actor" data-i18n-fr="Acteur" data-i18n-en="Actor">Actor</button>
+            <button type="button" id="btnBlGroup" class="ev-opt-btn active" aria-pressed="true" title="Group repeated minor alerts (Proximity / Radar / OpMode)" data-i18n-fr="Grouper" data-i18n-en="Group">Group</button>
+            <button type="button" id="btnBlHideProx" class="ev-opt-btn" aria-pressed="false" title="Hide noisy Proximity Alerts" data-i18n-fr="Sans Prox" data-i18n-en="No Prox">No Prox</button>
+            <button type="button" id="btnBlFollow" class="ev-opt-btn active" aria-pressed="true" title="Auto-scroll Battlelog to active playhead event" data-i18n-fr="Suivi" data-i18n-en="Follow">Follow</button>
+          </div>
+          <div id="battlelogScopeBar" class="event-filter-bar scope-bar hidden" role="group" aria-label="Player Scope Filter">
+            <button type="button" class="ev-scope-btn active" data-ev-scope="all">All</button>
+            <button type="button" class="ev-scope-btn" data-ev-scope="ally">Allies</button>
+            <button type="button" class="ev-scope-btn" data-ev-scope="enemy">Enemies</button>
+            <button type="button" class="ev-scope-btn" data-ev-scope="pov">POV</button>
+          </div>
+          <div id="eventList" class="event-list">
+            <div class="event-empty">No events loaded.</div>
+          </div>
+        </div>
+        <div id="shipCicPanel" class="sidebar-pane hidden">
+          <div id="shipCicContent" class="ship-cic-content">
+            <div class="event-empty">Load a local ShipDB folder to inspect ship specs, weapons &amp; crew seats.</div>
+          </div>
+        </div>
+        <div id="debriefPanel" class="sidebar-pane hidden">
+          <div id="debriefContent" class="debrief-content">
+            <div class="event-empty">Load 2+ players to inspect duel debrief, CPA &amp; comparison.</div>
+          </div>
+        </div>
+        <div class="sidebar-footer">
+          <span class="footer-compact-text"><strong>Apsil Replay <span data-apsil-ver="web"></span></strong> &middot; <a href="https://apsil.eu" rel="noopener noreferrer">apsil.eu</a> &middot; <a href="https://github.com/apsil-eu/apsil-web" target="_blank" rel="noopener noreferrer">AGPL-3.0 &sect;13</a></span>
+        </div>
+      </aside>
+    </main>
+
+    <footer id="bottomDeck" class="bottom-deck">
+      <div id="watchStoryboardBar" class="watch-storyboard-bar hidden" role="region" aria-label="Watch Event Timeline" data-i18n-aria-fr="Moments cl&eacute;s Watch" data-i18n-aria-en="Watch Event Timeline">
+        <span id="watchActiveEventPill" class="watch-active-ev hidden" aria-hidden="true"></span>
+        <div id="watchStoryboardChips" class="watch-sb-chips"></div>
+        <button type="button" id="btnWatchOpenDebrief" class="watch-sb-cta" title="Open Debrief workspace" data-i18n-title-fr="Ouvrir l'espace D&eacute;brief" data-i18n-title-en="Open Debrief workspace">Debrief</button>
+      </div>
+      <div id="puChaptersBar" class="pu-chapters-bar hidden" role="toolbar" aria-label="PU Chapters">
+        <span class="pu-chapters-title" data-i18n-fr="Chapitres PU" data-i18n-en="PU Chapters">PU Chapters</span>
+        <button type="button" id="btnChapterAll" class="chapter-pill active" title="Show full PU session" data-i18n-fr="Tous" data-i18n-en="All">All</button>
+        <div id="puChaptersList" class="pu-chapters-list"></div>
+        <span id="puChaptersTip" class="pu-chapters-tip">Scope a chapter for max FPS</span>
+      </div>
+      <div class="timeline-bar">
+        <div class="transport-btns">
+          <button type="button" id="btnPrevHighlight" class="transport-btn hl-btn" title="Previous highlight ([)" data-i18n-title-fr="Moment cl&eacute; pr&eacute;c&eacute;dent ([)" data-i18n-title-en="Previous highlight ([)">&laquo;</button>
+          <button type="button" id="btnStepBack" class="transport-btn" title="Previous frame" data-i18n-title-fr="Frame pr&eacute;c&eacute;dente" data-i18n-title-en="Previous frame">&lsaquo;</button>
+          <button type="button" id="btnPlayPause" class="transport-btn primary" title="Play / Pause (Space)" data-i18n-title-fr="Lecture / Pause (Espace)" data-i18n-title-en="Play / Pause (Space)">Play</button>
+          <button type="button" id="btnStepFwd" class="transport-btn" title="Next frame" data-i18n-title-fr="Frame suivante" data-i18n-title-en="Next frame">&rsaquo;</button>
+          <button type="button" id="btnNextHighlight" class="transport-btn hl-btn" title="Next highlight (])" data-i18n-title-fr="Moment cl&eacute; suivant (])" data-i18n-title-en="Next highlight (])">&raquo;</button>
+        </div>
+
+        <div class="scrubber-wrap">
+          <div id="timelineTooltip" class="timeline-tooltip hidden" data-tip-align="center"></div>
+          <div id="bookmarkClusterMenu" class="popover-panel bookmark-cluster-menu hidden" role="menu"></div>
+          <canvas id="bookmarkRailCanvas" class="bookmark-rail-canvas" role="img" aria-label="Bookmarks rail" data-i18n-aria-fr="Rail des signets" data-i18n-aria-en="Bookmarks rail" title="Bookmarks rail: click flag to jump, double-click empty space to add bookmark (B)"></canvas>
+          <canvas id="phaseRibbonCanvas" class="phase-ribbon-canvas" role="img" aria-label="Session phase ribbon" title="Phase ribbon: click to seek, double-click to loop and zoom A-B"></canvas>
+          <div id="phaseLifeTicks" class="phase-life-ticks hidden" aria-label="Life separators"></div>
+          <canvas id="timelinePhaseCanvas" class="timeline-phase-canvas" aria-hidden="true"></canvas>
+          <div id="loopRangeBar" class="loop-range-bar hidden"></div>
+          <div id="eventTicksBar" class="event-ticks-bar"></div>
+          <input type="range" id="scrubSlider" min="0" max="0" value="0" step="1" class="scrub-slider" aria-label="Timeline Scrub">
+        </div>
+
+        <div id="timelineBookmarkGroup" class="tl-bookmark-group" role="group" aria-label="Bookmarks" data-i18n-aria-fr="Signets" data-i18n-aria-en="Bookmarks">
+          <button type="button" id="btnTlPrevBookmark" class="mini-btn tl-bm-nav-btn hidden" title="Previous bookmark (Alt+[)" data-i18n-title-fr="Signet pr&eacute;c&eacute;dent (Alt+[)" data-i18n-title-en="Previous bookmark (Alt+[)">&lsaquo;</button>
+          <div class="popover-anchor">
+            <button type="button" id="btnTlBookmarkList" class="mini-btn tl-bm-count-btn hidden" aria-expanded="false" aria-haspopup="menu" title="Manage bookmarks" data-i18n-title-fr="G&eacute;rer les signets" data-i18n-title-en="Manage bookmarks"><svg class="bm-flag-svg" viewBox="0 0 12 14" aria-hidden="true"><path d="M2 1.5h8v11l-4-2.8-4 2.8z" fill="currentColor"/></svg><span id="tlBookmarkCount">0</span></button>
+            <div id="tlBookmarkPopover" class="popover-panel tl-bm-popover hidden" role="menu"></div>
+          </div>
+          <button type="button" id="btnTlNextBookmark" class="mini-btn tl-bm-nav-btn hidden" title="Next bookmark (Alt+])" data-i18n-title-fr="Signet suivant (Alt+])" data-i18n-title-en="Next bookmark (Alt+])">&rsaquo;</button>
+          <button type="button" id="btnTlAddBookmark" class="mini-btn tl-bm-add-btn" title="Add bookmark at current frame (B)" data-i18n-title-fr="Ajouter un signet ici (B)" data-i18n-title-en="Add bookmark at current frame (B)"><span aria-hidden="true">+</span><svg class="bm-flag-svg" viewBox="0 0 12 14" aria-hidden="true"><path d="M2 1.5h8v11l-4-2.8-4 2.8z" fill="currentColor"/></svg></button>
+        </div>
+
+        <div class="loop-btns watch-hide" title="A-B Loop Controls">
+          <button type="button" id="btnSetLoopA" class="mini-btn loop-btn" title="Set loop start A at current frame" data-i18n-fr="D&eacute;f. A" data-i18n-en="Set A">Set A</button>
+          <button type="button" id="btnSetLoopB" class="mini-btn loop-btn" title="Set loop end B at current frame" data-i18n-fr="D&eacute;f. B" data-i18n-en="Set B">Set B</button>
+          <button type="button" id="btnToggleLoop" class="mini-btn loop-btn" title="Enable / Disable A-B loop (L)">A&ndash;B</button>
+          <button type="button" id="btnClearLoop" class="mini-btn loop-btn loop-clear-btn hidden" title="Clear A-B loop">&times;</button>
+        </div>
+
+        <div id="timeReadout" class="time-readout">0 / 0 &middot; 00:00.0</div>
+
+        <label class="ctrl-field rate-field" title="Playback Speed" data-i18n-title-fr="Vitesse de lecture" data-i18n-title-en="Playback Speed">
+          <span class="rate-lbl" data-i18n-fr="Vit." data-i18n-en="Rate">Rate</span>
+          <select id="speedRateSelect" aria-label="Playback Speed">
+            <option value="0.25">0.25x</option>
+            <option value="0.5">0.5x</option>
+            <option value="1" selected>1x</option>
+            <option value="2">2x</option>
+            <option value="5">5x</option>
+            <option value="10">10x</option>
+          </select>
+        </label>
+
+        <button type="button" id="btnToggleChartsDrawer" class="mini-btn charts-drawer-btn" aria-expanded="false" title="Show / Hide telemetry charts">Charts &#9656;</button>
+      </div>
+
+      <div id="timelineLegendBar" class="timeline-legend-bar" aria-label="Timeline color key">
+        <span class="tl-legend-item tl-legend-item--bm"><i class="tl-swatch tl-swatch--bookmark" aria-hidden="true"></i><span data-i18n-fr="Signet (B)" data-i18n-en="Bookmark (B)">Bookmark (B)</span></span>
+        <span class="tl-legend-item"><i class="tl-swatch tl-swatch--key" aria-hidden="true"></i><span data-i18n-fr="CPA / Merge" data-i18n-en="CPA / Merge">CPA / Merge</span></span>
+        <span class="tl-legend-item"><i class="tl-swatch tl-swatch--hit" aria-hidden="true"></i><span data-i18n-fr="Hit / Mort" data-i18n-en="Hit / Death">Hit / Death</span></span>
+        <span class="tl-legend-item"><i class="tl-swatch tl-swatch--flight" aria-hidden="true"></i><span data-i18n-fr="Vol" data-i18n-en="Flight">Flight</span></span>
+        <span class="tl-legend-item"><i class="tl-swatch tl-swatch--fps" aria-hidden="true"></i><span data-i18n-fr="FPS / EVA" data-i18n-en="FPS / EVA">FPS / EVA</span></span>
+        <span class="tl-legend-item"><i class="tl-swatch tl-swatch--ship" aria-hidden="true"></i><span data-i18n-fr="Int&eacute;rieur" data-i18n-en="Ship Int.">Ship Int.</span></span>
+        <span class="tl-legend-item"><i class="tl-swatch tl-swatch--qt" aria-hidden="true"></i><span data-i18n-fr="QT / JP" data-i18n-en="QT / JP">QT / JP</span></span>
+        <span class="tl-legend-item"><i class="tl-swatch tl-swatch--gap" aria-hidden="true"></i><span data-i18n-fr="Gap pos." data-i18n-en="Pos. Gap">Pos. Gap</span></span>
+        <span class="tl-legend-item"><i class="tl-swatch tl-swatch--heat" aria-hidden="true"></i><span data-i18n-fr="Combat / E1..En" data-i18n-en="Combat / E1..En">Combat / E1..En</span></span>
+        <span id="timelineLegendMulti" class="tl-legend-item hidden"><i class="tl-swatch tl-swatch--multi" aria-hidden="true"></i><span data-i18n-fr="Mini-pistes pilotes" data-i18n-en="Multi-pilot strips">Multi-pilot strips</span></span>
+        <button type="button" id="btnTimelineLegendHelp" class="mini-btn tl-legend-help-btn" data-i18n-fr="? L&eacute;gende" data-i18n-en="? Legend">? Legend</button>
+      </div>
+
+      <div id="chartsContainer" class="charts-dock">
+        <div id="chartsTrackBar" class="charts-track-bar" role="toolbar" aria-label="Telemetry chart tracks">
+          <div class="charts-track-chips">
+            <span class="charts-track-label">Tracks</span>
+            <button type="button" id="btnChartTracksAuto" class="chart-track-chip chip-auto active" data-track="auto" title="Follow active lens tracks automatically">Auto</button>
+            <button type="button" class="chart-track-chip" data-track="speed">Speed</button>
+            <button type="button" class="chart-track-chip" data-track="agl">AGL</button>
+            <button type="button" class="chart-track-chip" data-track="range">Range</button>
+            <button type="button" class="chart-track-chip" data-track="gload">G-Load</button>
+            <button type="button" class="chart-track-chip" data-track="turnrate">Turn %</button>
+            <button type="button" class="chart-track-chip" data-track="roll">Roll</button>
+            <button type="button" class="chart-track-chip" data-track="delta">&Delta;t(s)</button>
+            <button type="button" class="chart-track-chip" data-track="vehicle">Vehicle</button>
+            <button type="button" class="chart-track-chip" data-track="env">Env</button>
+            <button type="button" class="chart-track-chip" data-track="actor">Actor</button>
+          </div>
+          <div class="charts-track-right">
+            <span id="chartZoomBadge" class="chart-zoom-badge hidden"></span>
+            <button type="button" id="btnChartLoopZoom" class="chart-zoom-btn" aria-pressed="false" title="Zoom charts to active A-B loop range">Zoom [A&ndash;B]</button>
+            <div id="dockTierGroup" class="dock-tier-group" role="group" aria-label="Charts dock height">
+              <button type="button" class="dock-tier-btn" data-dock-tier="sm" title="Compact charts dock (SM)">S</button>
+              <button type="button" class="dock-tier-btn" data-dock-tier="md" title="Default charts dock (MD)">M</button>
+              <button type="button" class="dock-tier-btn" data-dock-tier="lg" title="Tall charts dock (LG)">L</button>
+              <button type="button" class="dock-tier-btn" data-dock-tier="collapsed" title="Collapse charts dock (G)">&times;</button>
+            </div>
+          </div>
+        </div>
+        <div id="chartsStack" class="charts-stack">
+          <div class="chart-card" data-panel-key="speed">
+            <div class="chart-head">
+              <span class="chart-title-wrap">
+                <span class="chart-title-primary" data-role-title="speed">Speed (m/s)</span>
+                <span class="chart-override-title hidden"></span>
+              </span>
+              <span class="chart-legend-wrap">
+                <span class="chart-legend chart-legend-primary"><i class="dot grpc"></i>gRPC <i class="dot ocr"></i>OCR</span>
+                <span class="chart-legend chart-override-legend hidden"></span>
+              </span>
+            </div>
+            <canvas id="chartSpeed" class="chart-canvas"></canvas>
+          </div>
+          <div class="chart-card" data-panel-key="agl">
+            <div class="chart-head">
+              <span class="chart-title-wrap">
+                <button type="button" id="btnToggleAglMode" class="chart-mode-btn" title="Toggle between AGL (m) and POV-to-Target Range (m)">AGL (m)</button>
+                <span class="chart-override-title hidden"></span>
+              </span>
+              <span class="chart-legend-wrap">
+                <span id="aglChartLegend" class="chart-legend chart-legend-primary"><i class="dot agl"></i>agl_m</span>
+                <span class="chart-legend chart-override-legend hidden"></span>
+              </span>
+            </div>
+            <canvas id="chartAgl" class="chart-canvas"></canvas>
+          </div>
+          <div class="chart-card" data-panel-key="gload">
+            <div class="chart-head">
+              <span class="chart-title-wrap">
+                <button type="button" id="btnToggleGLoadMode" class="chart-mode-btn" title="Toggle between G-Load, Turn Rate (% max ShipDB), Bank/Roll (deg) and &Delta;t(s)">G-Load</button>
+                <span class="chart-override-title hidden"></span>
+              </span>
+              <span class="chart-legend-wrap">
+                <span id="gloadChartLegend" class="chart-legend chart-legend-primary"><i class="dot gload"></i>g_current</span>
+                <span class="chart-legend chart-override-legend hidden"></span>
+              </span>
+            </div>
+            <canvas id="chartGLoad" class="chart-canvas"></canvas>
+          </div>
+          <div class="chart-card" data-panel-key="vehicle">
+            <div class="chart-head">
+              <span class="chart-title-wrap">
+                <button type="button" id="btnToggleVehicleMode" class="chart-mode-btn" title="Toggle between Vehicle (Shield/Hull) and Environment (Gravity g / Pressure atm)">Vehicle</button>
+                <span class="chart-override-title hidden"></span>
+              </span>
+              <span class="chart-legend-wrap">
+                <span id="vehicleChartLegend" class="chart-legend chart-legend-primary"><i class="dot shield"></i>Shield <i class="dot hull"></i>Hull</span>
+                <span class="chart-legend chart-override-legend hidden"></span>
+              </span>
+            </div>
+            <canvas id="chartVehicle" class="chart-canvas"></canvas>
+          </div>
+          <div class="chart-card" data-panel-key="actor">
+            <div class="chart-head">
+              <span class="chart-title-wrap">
+                <span class="chart-title-primary" data-role-title="actor">Actor</span>
+                <span class="chart-override-title hidden"></span>
+              </span>
+              <span class="chart-legend-wrap">
+                <span class="chart-legend chart-legend-primary"><i class="dot health"></i>Health <i class="dot hr"></i>BPM</span>
+                <span class="chart-legend chart-override-legend hidden"></span>
+              </span>
+            </div>
+            <canvas id="chartActor" class="chart-canvas"></canvas>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <div id="sessionSwitcherPopover" class="popover-panel session-switcher-popover hidden" role="menu" aria-label="Session Switcher">
+      <div class="popover-title session-switcher-head">
+        <span id="sessionSwitcherTitle">Sessions</span>
+        <span class="session-switcher-head-right">
+          <span id="sessionSwitcherDedup" class="count-pill dedup-pill hidden"></span>
+          <span id="sessionSwitcherCount" class="count-pill">0</span>
+        </span>
+      </div>
+      <div id="sessionSwitcherList" class="session-switcher-list"></div>
+      <div class="popover-divider"></div>
+      <div class="session-switcher-actions">
+        <button type="button" id="btnSwitcherOpenModal" class="mini-btn hidden">Manage / Gantt</button>
+        <button type="button" id="btnSwitcherImport" class="mini-btn">Import&hellip;</button>
+        <button type="button" id="btnSwitcherOpenFolder" class="mini-btn" title="Open a local session folder (.apsil-session.json + logs + videos)" data-i18n-fr="Ouvrir dossier" data-i18n-en="Open Folder">Open Folder</button>
+        <button type="button" id="btnSwitcherAddPlayer" class="mini-btn">+ Add Player</button>
+        <button type="button" id="btnExportSession" class="mini-btn hidden" title="Export session (.apsil-session.json — Shift+click for lightweight 1-2 KB manifest)" data-i18n-title-fr="Exporter la session (.apsil-session.json — Maj+clic pour manifeste l&eacute;ger 1-2 Ko)" data-i18n-title-en="Export session (.apsil-session.json — Shift+click for lightweight 1-2 KB manifest)" data-i18n-fr="Exporter session" data-i18n-en="Export Session">Export Session</button>
+      </div>
+    </div>
+
+    <div id="sessionModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-label="Session Staging">
+      <div class="modal-card session-modal-card">
+        <div class="modal-header">
+          <div class="modal-header-title-grp">
+            <span>Session Validation &amp; Overlap</span>
+            <span id="sessionModalSummary" class="modal-subtitle"></span>
+          </div>
+          <button type="button" id="btnSessionClose" class="mini-btn" title="Close">&times;</button>
+        </div>
+        <div class="modal-body">
+          <div id="sessionDedupNotice" class="session-pending-banner hidden"></div>
+          <div class="modal-row-split">
+            <div class="modal-sess-list" id="sessionModalList"></div>
+            <div class="modal-sess-detail">
+              <label class="export-name-row">
+                <span>Session Name</span>
+                <input type="text" id="sessionNameInput" placeholder="e.g. Scrim_Yela_R1" maxlength="48">
+              </label>
+              <div id="sessionGantt" class="session-gantt"></div>
+              <div id="sessionPlayerTableWrap" class="session-table-wrap"></div>
+            </div>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" id="btnSessionExport" class="mini-btn" title="Export session (.apsil-session.json — Shift+click for lightweight 1-2 KB manifest)" data-i18n-title-fr="Exporter la session (.apsil-session.json — Maj+clic pour manifeste l&eacute;ger 1-2 Ko)" data-i18n-title-en="Export session (.apsil-session.json — Shift+click for lightweight 1-2 KB manifest)" data-i18n-fr="Exporter session" data-i18n-en="Export Session">Export Session</button>
+          <button type="button" id="btnSessionAutoSync" class="mini-btn">Auto-Sync</button>
+          <button type="button" id="btnSessionApply" class="action-btn">Load Session</button>
+        </div>
+      </div>
+    </div>
+    <dialog id="commandPalette" class="cmd-palette" aria-label="Command Palette" data-i18n-aria-fr="Palette de commandes" data-i18n-aria-en="Command Palette">
+      <div class="cmd-palette-head">
+        <span class="cmd-palette-glyph" aria-hidden="true">&gt;_</span>
+        <input type="search" id="cmdPaletteInput" class="cmd-palette-input" placeholder="Type a command or shortcut..." data-i18n-placeholder-fr="Tapez une commande ou un raccourci..." data-i18n-placeholder-en="Type a command or shortcut..." autocomplete="off" spellcheck="false">
+        <span class="cmd-palette-esc">ESC</span>
+      </div>
+      <div id="cmdPaletteList" class="cmd-palette-list" role="listbox"></div>
+      <div id="cmdPaletteEmpty" class="cmd-palette-empty hidden" data-i18n-fr="Aucune commande correspondante." data-i18n-en="No matching command.">No matching command.</div>
+    </dialog>
+    <div id="packChoiceModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-label="Data Pack Selection">
+      <div class="modal-card pack-choice-modal-card">
+        <div class="modal-header">
+          <div class="modal-header-title-grp">
+            <span data-i18n-fr="Data Pack &amp; Modèles 3D — Choix de session" data-i18n-en="Data Pack &amp; 3D Models — Session Choice">Data Pack &amp; 3D Models &mdash; Session Choice</span>
+            <span class="modal-subtitle" data-i18n-fr="Démarrage 100 % MIT sans requête réseau ni cookie. Le pack fan-made n'est jamais auto-chargé." data-i18n-en="Starts 100% MIT with zero network requests and zero cookies. The fan-made pack is never auto-loaded.">Starts 100% MIT with zero network requests and zero cookies. The fan-made pack is never auto-loaded.</span>
+          </div>
+          <button type="button" id="btnPackChoiceClose" class="mini-btn" title="Close" data-i18n-title-fr="Fermer" data-i18n-title-en="Close">&times;</button>
+        </div>
+        <div class="modal-body pack-choice-body">
+          <div class="pack-choice-grid">
+            <div class="pack-choice-card is-recommended">
+              <div class="pack-choice-badge" data-i18n-fr="MIT · PAR DÉFAUT" data-i18n-en="MIT · DEFAULT">MIT &middot; DEFAULT</div>
+              <h3 class="pack-choice-title" data-i18n-fr="Pack Public (5 archétypes)" data-i18n-en="Public Pack (5 Archetypes)">Public Pack (5 Archetypes)</h3>
+              <p class="pack-choice-desc" data-i18n-fr="5 archétypes procéduraux Tier 1 APSIL Aerospace (Boîte Noire &amp; Ambre) et enveloppes de classe figées. Zéro donnée CIG, zéro réseau, hors-ligne." data-i18n-en="5 generic Tier 1 APSIL Aerospace procedural archetypes (Black Box &amp; Amber) and frozen class envelopes. Zero CIG data, zero network, offline.">5 generic Tier 1 APSIL Aerospace procedural archetypes (Black Box &amp; Amber) and frozen class envelopes. Zero CIG data, zero network, offline.</p>
+              <div class="pack-choice-footer">
+                <button type="button" id="btnPackChoosePublic" class="action-btn pack-choice-cta" data-i18n-fr="Continuer en MIT (par défaut)" data-i18n-en="Continue with MIT (Default)">Continue with MIT (Default)</button>
+                <div class="pack-choice-foot-slot" aria-hidden="true"></div>
+              </div>
+            </div>
+            <div class="pack-choice-card">
+              <div class="pack-choice-badge pack-choice-badge--amber" data-i18n-fr="ALL RIGHTS RESERVED · OPT-IN SESSION" data-i18n-en="ALL RIGHTS RESERVED · SESSION OPT-IN">ALL RIGHTS RESERVED &middot; SESSION OPT-IN</div>
+              <h3 class="pack-choice-title" data-i18n-fr="Pack Apsil Fan-Made" data-i18n-en="Apsil Fan-Made Pack">Apsil Fan-Made Pack</h3>
+              <p class="pack-choice-desc" data-i18n-fr="Modèles procéduraux originaux, intérieurs 2.5D et fiches observées manuellement (zéro .p4k, zéro scraping). Non affilié RSI/CIG ; Star Citizen®, Squadron 42® et noms/marques appartiennent à CIG (exclus du copyright). All Rights Reserved (hors AGPL-3.0 / MIT) sur les maillages et la compilation uniquement ; retrait sur demande CIG ; jamais auto-chargé (0 cookie)." data-i18n-en="Original procedural models, 2.5D interiors and manually observed specs (zero .p4k, zero scraping). Not affiliated with RSI/CIG; Star Citizen®, Squadron 42®, and names/marks belong to CIG (excluded from copyright). All Rights Reserved (outside AGPL-3.0 / MIT) covers original meshes and compilation only; prompt removal on CIG request; never auto-loaded (0 cookies).">Original procedural models, 2.5D interiors and manually observed specs (zero .p4k, zero scraping). Not affiliated with RSI/CIG; Star Citizen®, Squadron 42®, and names/marks belong to CIG (excluded from copyright). All Rights Reserved (outside AGPL-3.0 / MIT) covers original meshes and compilation only; prompt removal on CIG request; never auto-loaded (0 cookies).</p>
+              <div class="pack-choice-footer">
+                <button type="button" id="btnPackChooseOptin" class="action-btn pack-choice-cta hidden" data-i18n-fr="Charger pour cette session" data-i18n-en="Load for this session">Load for this session</button>
+                <a id="linkPackDownloadOffline" class="action-btn pack-choice-cta datapack-link-btn hidden" href="https://apsil.eu/packs.html" target="_blank" rel="noopener noreferrer" data-i18n-fr="Télécharger (apsil.eu/packs.html)" data-i18n-en="Download (apsil.eu/packs.html)">Download (apsil.eu/packs.html)</a>
+                <div class="pack-choice-foot-slot">
+                  <a class="pack-choice-doc-link" href="https://replay.apsil.eu/packs/LICENSE_FANMADE_PACK.txt" data-apsil-href="fanmade_pack_license_url" target="_blank" rel="noopener noreferrer" data-i18n-fr="LICENSE_FANMADE_PACK.txt" data-i18n-en="LICENSE_FANMADE_PACK.txt">LICENSE_FANMADE_PACK.txt</a>
+                </div>
+                <div id="packChoiceOptinStatus" class="pack-choice-status"></div>
+              </div>
+            </div>
+            <div class="pack-choice-card">
+              <div class="pack-choice-badge pack-choice-badge--cyan" data-i18n-fr="LOCAL · COMMUNAUTÉ" data-i18n-en="LOCAL · COMMUNITY">LOCAL &middot; COMMUNITY</div>
+              <h3 class="pack-choice-title" data-i18n-fr="Pack Personnalisé (.json/.gz)" data-i18n-en="Custom Pack (.json/.gz)">Custom Pack (.json/.gz)</h3>
+              <p class="pack-choice-desc" data-i18n-fr="Glissez-déposez n'importe quel pack apsil_unified_pack/1 ou placez un wrapper dans custom-pack/pack.js pour auto-chargement local sans friction." data-i18n-en="Drag and drop any apsil_unified_pack/1 file, or place a wrapper in custom-pack/pack.js for frictionless local auto-load.">Drag and drop any apsil_unified_pack/1 file, or place a wrapper in custom-pack/pack.js for frictionless local auto-load.</p>
+              <div class="pack-choice-footer">
+                <button type="button" id="btnPackChooseLocal" class="mini-btn pack-choice-cta" data-i18n-fr="Importer un fichier local…" data-i18n-en="Import local file…">Import local file&hellip;</button>
+                <div class="pack-choice-foot-slot">
+                  <a id="linkPackFormatDocs" class="pack-choice-doc-link" href="https://apsil.eu/packs.html#format" target="_blank" rel="noopener noreferrer" data-i18n-fr="Format &amp; documentation" data-i18n-en="Format &amp; documentation">Format &amp; documentation</a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div id="helpModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-label="Help and Legal Notice">
+      <div class="modal-card help-modal-card">
+        <div class="modal-header">
+          <span id="helpModalTitle">Apsil Replay <span data-apsil-ver="web"></span> &mdash; Shortcuts &amp; Legal</span>
+          <button type="button" id="btnHelpClose" class="mini-btn" title="Close" data-i18n-title-fr="Fermer" data-i18n-title-en="Close">&times;</button>
+        </div>
+        <div class="modal-body help-modal-body">
+          <div class="help-section-title" id="helpShortcutsTitle" data-i18n-fr="Raccourcis clavier" data-i18n-en="Keyboard Shortcuts">Keyboard Shortcuts</div>
+          <div class="help-grid">
+            <span class="help-k">Ctrl+K</span><span data-i18n-fr="Palette de commandes" data-i18n-en="Command palette">Command palette</span>
+            <span class="help-k">Space</span><span data-i18n-fr="Lecture / Pause" data-i18n-en="Play / Pause">Play / Pause</span>
+            <span class="help-k">J / K</span><span data-i18n-fr="Rembobiner / Pause (Shift+L accélérer)" data-i18n-en="Rewind / Pause (Shift+L speed up)">Rewind / Pause (Shift+L speed up)</span>
+            <span class="help-k">L</span><span data-i18n-fr="Activer / Désactiver la boucle [A–B]" data-i18n-en="Toggle [A–B] loop ON/OFF">Toggle [A–B] loop ON/OFF</span>
+            <span class="help-k">D</span><span data-i18n-fr="Telestrator : Craie Live V1 / Annotations 2D XY V2" data-i18n-en="Telestrator: Live Chalk V1 / Anchored 2D XY V2">Telestrator: Live Chalk V1 / Anchored 2D XY V2</span>
+            <span class="help-k">1 - 5</span><span data-i18n-fr="Vues Dogfight / Race / FPS / Ship / PU (0 = Auto)" data-i18n-en="Dogfight / Race / FPS / Ship / PU lens (0 = Auto)">Dogfight / Race / FPS / Ship / PU lens (0 = Auto)</span>
+            <span class="help-k">V</span><span data-i18n-fr="Basculer vue 3D / 2D" data-i18n-en="Toggle 3D / 2D view">Toggle 3D / 2D view</span>
+            <span class="help-k">C</span><span data-i18n-fr="Changer de mode caméra (6 = Iso 2.5D)" data-i18n-en="Cycle camera mode (6 = 2.5D Iso)">Cycle camera mode (6 = 2.5D Iso)</span>
+            <span class="help-k">Q / E</span><span data-i18n-fr="Pivoter la caméra (-45° / +45°)" data-i18n-en="Rotate camera yaw (-45° / +45°)">Rotate camera yaw (-45° / +45°)</span>
+            <span class="help-k">R</span><span data-i18n-fr="Réinitialiser la caméra" data-i18n-en="Reset camera view">Reset camera view</span>
+            <span class="help-k">F</span><span data-i18n-fr="Activer / Désactiver le suivi caméra" data-i18n-en="Toggle Follow camera">Toggle Follow camera</span>
+            <span class="help-k">G</span><span data-i18n-fr="Afficher / Masquer les graphiques" data-i18n-en="Toggle telemetry charts dock">Toggle telemetry charts dock</span>
+            <span class="help-k">[ / ]</span><span data-i18n-fr="Chapitre, tour, vie ou moment clé préc./suiv." data-i18n-en="Prev / Next chapter, lap, life or highlight">Prev / Next chapter, lap, life or highlight</span>
+            <span class="help-k">B</span><span data-i18n-fr="Ajouter un signet à la frame courante" data-i18n-en="Add bookmark at current frame">Add bookmark at current frame</span>
+            <span class="help-k">Tab</span><span data-i18n-fr="Changer de joueur cible" data-i18n-en="Cycle target player">Cycle target player</span>
+            <span class="help-k">H</span><span data-i18n-fr="Mode cinéma" data-i18n-en="Cinema mode">Cinema mode</span>
+            <span class="help-k">Ctrl+Shift+D</span><span data-i18n-fr="Diagnostics debug" data-i18n-en="Debug diagnostics">Debug diagnostics</span>
+          </div>
+          <div class="help-section-title" id="helpLegendTitle" data-i18n-fr="L&eacute;gende visuelle &amp; guide de lecture" data-i18n-en="Visual Legend &amp; Reading Guide">Visual Legend &amp; Reading Guide</div>
+          <div id="helpLegendSection" class="help-legend-grid">
+            <div class="help-legend-card">
+              <div class="help-legend-card-title" data-i18n-fr="Timeline 4 pistes (haut &rarr; bas)" data-i18n-en="4-Lane Timeline (top &rarr; bottom)">4-Lane Timeline (top &rarr; bottom)</div>
+              <div class="help-legend-row"><i class="tl-swatch tl-swatch--heat" aria-hidden="true"></i><span data-i18n-fr="1. Phases (Vol, FPS, Int&eacute;rieur, QT/JP, Gap) + blocs combat E1..En" data-i18n-en="1. Phases (Flight, FPS, Ship, QT/JP, Gap) + combat blocks E1..En">1. Phases (Flight, FPS, Ship, QT/JP, Gap) + combat blocks E1..En</span></div>
+              <div class="help-legend-row"><i class="tl-swatch tl-swatch--gap" aria-hidden="true"></i><span data-i18n-fr="2. S&eacute;parateurs de vies cliquables (S1, S2...)" data-i18n-en="2. Clickable life separators (S1, S2...)">2. Clickable life separators (S1, S2...)</span></div>
+              <div class="help-legend-row"><i class="tl-swatch tl-swatch--multi" aria-hidden="true"></i><span data-i18n-fr="3. Heatmap, hits, losanges cl&eacute;s &amp; mini-pistes multi-pilotes" data-i18n-en="3. Heatmap, hits, key markers &amp; multi-pilot mini-strips">3. Heatmap, hits, key markers &amp; multi-pilot mini-strips</span></div>
+              <div class="help-legend-row"><i class="tl-swatch tl-swatch--key" aria-hidden="true"></i><span data-i18n-fr="4. Curseur &middot; Clic: seek &middot; Dbl-clic phase/E#: boucle A-B + zoom" data-i18n-en="4. Scrubber &middot; Click: seek &middot; Dbl-click phase/E#: A-B loop + zoom">4. Scrubber &middot; Click: seek &middot; Dbl-click phase/E#: A-B loop + zoom</span></div>
+            </div>
+            <div class="help-legend-card">
+              <div class="help-legend-card-title" data-i18n-fr="Couleurs tactiques 3D/2D &amp; Escadrille" data-i18n-en="3D/2D Tactical Colors &amp; Squad">3D/2D Tactical Colors &amp; Squad</div>
+              <div class="help-legend-row"><i class="hl-dot hl-dot--pov" aria-hidden="true"></i><span data-i18n-fr="POV actif / Cam&eacute;ra courante" data-i18n-en="Active POV / Current player">Active POV / Current player</span></div>
+              <div class="help-legend-row"><i class="hl-dot hl-dot--ally" aria-hidden="true"></i><i class="hl-dot hl-dot--enemy" aria-hidden="true"></i><span data-i18n-fr="Alli&eacute; (vert) / Ennemi (rouge) &mdash; palette Okabe-Ito dispo" data-i18n-en="Ally (green) / Enemy (red) &mdash; Okabe-Ito mode supported">Ally (green) / Enemy (red) &mdash; Okabe-Ito mode supported</span></div>
+              <div class="help-legend-row"><i class="hl-dot hl-dot--zone" aria-hidden="true"></i><span data-i18n-fr="Zone tactique d'escadrille projet&eacute;e au sol" data-i18n-en="Squad tactical zone projected on ground">Squad tactical zone projected on ground</span></div>
+              <div class="help-legend-row"><i class="hl-dot hl-dot--focus" aria-hidden="true"></i><i class="hl-dot hl-dot--crossfire" aria-hidden="true"></i><span data-i18n-fr="Focus Fire / Crossfire (cibles convergentes en combat)" data-i18n-en="Focus Fire / Crossfire (combat-gated converging targets)">Focus Fire / Crossfire (combat-gated converging targets)</span></div>
+              <div class="help-legend-row"><i class="hl-dot hl-dot--bookmark" aria-hidden="true"></i><span data-i18n-fr="Signet manuel (B) &mdash; toujours visible" data-i18n-en="Manual bookmark (B) &mdash; always visible">Manual bookmark (B) &mdash; always visible</span></div>
+            </div>
+            <div class="help-legend-card">
+              <div class="help-legend-card-title" data-i18n-fr="Garde-fous d'&eacute;chelle &amp; mode PU" data-i18n-en="Scale Guardrails &amp; PU Mode">Scale Guardrails &amp; PU Mode</div>
+              <div class="help-legend-row"><i class="hl-dot hl-dot--lod" aria-hidden="true"></i><span data-i18n-fr="Auto-LOD : d&eacute;cime les tra&icirc;n&eacute;es, simplifie les vaisseaux lointains (4+/6+) et limite les labels (16) pour pr&eacute;server les FPS." data-i18n-en="Auto-LOD: decimates long trails, simplifies distant ships (4+/6+) and caps labels (16) to preserve FPS.">Auto-LOD: decimates long trails, simplifies distant ships (4+/6+) and caps labels (16) to preserve FPS.</span></div>
+              <div class="help-legend-row"><i class="tl-swatch tl-swatch--qt" aria-hidden="true"></i><span data-i18n-fr="Sessions PU : isolez un chapitre (barre PU Chapters) et gardez une fen&ecirc;tre tra&icirc;n&eacute;e &le;30s pour 60 FPS." data-i18n-en="PU sessions: scope a chapter (PU Chapters bar) and keep trail window &le;30s for smooth 60 FPS.">PU sessions: scope a chapter (PU Chapters bar) and keep trail window &le;30s for smooth 60 FPS.</span></div>
+            </div>
+          </div>
+          <div class="help-section-title" id="helpLegalTitle" data-i18n-fr="Mentions légales" data-i18n-en="Legal Notice">Legal Notice</div>
+          <div class="legal-modal-box">
+            <p><strong>Apsil Replay <span data-apsil-ver="web"></span></strong> (AGPL-3.0; Tier 1 archetypes MIT) &middot; <a href="https://apsil.eu" rel="noopener noreferrer">apsil.eu</a> &middot; <a href="https://github.com/apsil-eu/apsil-web" target="_blank" rel="noopener noreferrer">AGPL-3.0 &sect;13</a> &middot; <code>contact@apsil.eu</code></p>
+            <p lang="fr">Outil communautaire ind&eacute;pendant, gratuit et open-source, ni affili&eacute;, ni approuv&eacute;, ni support&eacute; par Roberts Space Industries (RSI) ou Cloud Imperium Games (CIG). Z&eacute;ro actif extrait du jeu, z&eacute;ro DLL inject&eacute;e.</p>
+            <p lang="en">Independent, free, open-source community tool. Not affiliated with, endorsed by, or supported by Roberts Space Industries (RSI) or Cloud Imperium Games (CIG). Zero extracted game assets, zero DLL injection.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div id="packLoadBanner" class="pack-load-banner hidden" role="status" aria-live="polite">
+      <div class="pack-load-head">
+        <span id="packLoadLabel" class="pack-load-label">Data Pack</span>
+        <span id="packLoadPct" class="pack-load-pct">0%</span>
+      </div>
+      <div id="packLoadProgress" class="pack-load-track" role="progressbar" aria-label="Data Pack loading progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+        <div id="packLoadFill" class="pack-load-fill u-w-0"></div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

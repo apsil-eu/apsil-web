@@ -1,0 +1,89 @@
+name: Bug Report
+description: Report a bug in Apsil Replay Viewer, landing site, optional Portal, or .NET 10 API
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        > [!CAUTION]
+        > **PRIVACY & IP WARNING — READ BEFORE SUBMITTING**
+        > **NEVER paste or attach:**
+        > - Your Star Citizen **`Client ID`**, **`USER.cfg` secrets**, **gRPC passphrase**, session cookies, or private tokens
+        > - Raw **`.p4k`** game files, Tier 2 pack binaries, or copyrighted CIG assets
+        > - Unredacted replay files containing personal identifiers
+        >
+        > For **security vulnerabilities**, do **not** open a public issue — email `contact@apsil.eu` (`[INCIDENT-SEC]`) or see [apsil.eu/security.html](https://apsil.eu/security.html).
+
+  - type: input
+    id: web_version
+    attributes:
+      label: Apsil Web / Viewer version
+      description: Version shown in the footer or replay viewer (Beta 0.9.x or v0.8.x)
+      placeholder: "e.g. v0.9.0"
+    validations:
+      required: true
+
+  - type: input
+    id: game_version
+    attributes:
+      label: Star Citizen version (if replay-related)
+      description: Game version that produced the replay, or 'Built-in MIT demo' / 'N/A'
+      placeholder: "e.g. Star Citizen 5.0.4 LIVE / Built-in demo"
+    validations:
+      required: true
+
+  - type: dropdown
+    id: component
+    attributes:
+      label: Component
+      options:
+        - 3D/2D Replay Viewer (replay.apsil.eu)
+        - Local Video Sync (OBS / MP4 / MKV)
+        - Static Site / Trust Center (apsil.eu)
+        - Optional Portal (apps/portal)
+        - Optional .NET 10 API (apps/api)
+        - Tier 1 Default Pack (MIT)
+        - Other
+    validations:
+      required: true
+
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      description: Exact steps to reproduce the issue
+      placeholder: |
+        1. Open https://replay.apsil.eu/ (or local packages/replay-core/index.html)
+        2. Load demo / drop .apreplay file
+        3. ...
+    validations:
+      required: true
+
+  - type: textarea
+    id: behavior
+    attributes:
+      label: Expected vs. actual behavior
+      description: What you expected to happen and what happened instead
+    validations:
+      required: true
+
+  - type: textarea
+    id: diagnostic
+    attributes:
+      label: Browser, OS & console log note
+      description: Browser name/version, viewport size, GPU/WebGL info, and any sanitized browser console errors (zero tokens or personal URLs).
+      placeholder: |
+        Browser: Edge / Chrome / Firefox (version)
+        OS & Viewport: Windows 11, 1920x1080
+        Console errors (redacted):
+    validations:
+      required: false
+
+  - type: checkboxes
+    id: privacy_check
+    attributes:
+      label: Privacy & IP checklist
+      options:
+        - label: I confirm this report contains ZERO Star Citizen Client IDs, USER.cfg secrets, private tokens, or .p4k / copyrighted game files.
+          required: true

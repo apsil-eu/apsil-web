@@ -1,0 +1,516 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Portail Apsil : gestion de compte sans mot de passe, appairage Apsil Agent (RFC 8628), Passkeys WebAuthn, confidentialité RGPD et console d'administration.">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self'; img-src 'self' data:; font-src 'self'; style-src 'self'; script-src 'self';">
+  <title>Apsil — Portail Compte, Appareils &amp; Administration</title>
+  <link rel="icon" type="image/svg+xml" href="assets/logo-mark-16.svg">
+  <link rel="stylesheet" href="tokens.css">
+  <link rel="stylesheet" href="portal.css">
+</head>
+<body class="portal-body surface-portal">
+
+  <!-- TOPBAR FINE 44px -->
+  <header class="portal-topbar">
+    <div class="portal-topbar__left">
+      <button type="button" id="btn-sidebar-toggle" class="portal-icon-btn portal-menu-btn" aria-controls="portal-sidebar" aria-expanded="false" aria-label="Ouvrir le menu de navigation" data-i18n-aria="nav.menu.aria">
+        <span class="v-icon v-icon--sm" data-icon="icon-menu" aria-hidden="true"></span>
+      </button>
+
+      <a class="portal-brand" href="index.html">
+        <img src="assets/logo-mark.svg" width="22" height="22" alt="" class="portal-brand__mark">
+        <span class="portal-brand__name" data-i18n="brand.title">Apsil Portail</span>
+      </a>
+
+      <span class="portal-crumb-sep" aria-hidden="true">&rsaquo;</span>
+      <span class="portal-breadcrumb" id="portal-breadcrumb" data-i18n="sb.overview">Vue d'ensemble</span>
+    </div>
+
+    <div class="portal-topbar__right">
+      <a class="portal-topbar-link" href="../../packages/replay-core/index.html" data-i18n-title="nav.replay">
+        <span class="v-icon v-icon--sm" data-icon="icon-external" aria-hidden="true"></span>
+        <span class="portal-topbar-link__label" data-i18n="nav.replay">Ouvrir Replay</span>
+      </a>
+
+      <button type="button" id="btn-toggle-lang" class="portal-lang-btn font-mono" aria-pressed="false" aria-label="Basculer en anglais">
+        <span class="portal-lang-btn__opt is-active" data-lang-opt="fr">FR</span><span class="portal-lang-btn__sep" aria-hidden="true">|</span><span class="portal-lang-btn__opt" data-lang-opt="en">en</span>
+      </button>
+
+      <button type="button" id="btn-toggle-colorblind" class="v-btn v-btn--colorblind portal-cb-btn" aria-pressed="false" aria-label="Activer le mode daltonien Okabe-Ito" title="Mode daltonien Okabe-Ito" data-i18n-aria="nav.colorblindAria" data-i18n-title="nav.colorblindTitle">
+        <span class="v-icon v-icon--sm" data-icon="icon-eye" aria-hidden="true"></span>
+        <span class="portal-cb-btn__label" data-i18n="nav.colorblind">Okabe-Ito</span>
+      </button>
+
+      <div class="portal-user-chip">
+        <div class="auth-avatar" id="auth-avatar">--</div>
+        <span class="portal-user-chip__name" id="auth-user-name">—</span>
+        <span class="v-badge font-mono portal-user-chip__role" id="auth-role-badge" hidden></span>
+      </div>
+
+      <button class="portal-icon-btn portal-logout-btn" id="btn-logout" type="button" disabled aria-label="Déconnexion" title="Déconnexion" data-i18n-aria="auth.logout" data-i18n-title="auth.logout">
+        <span class="v-icon v-icon--sm" data-icon="icon-logout" aria-hidden="true"></span>
+      </button>
+    </div>
+  </header>
+
+  <div class="portal-sidebar-backdrop" id="portal-sidebar-backdrop" hidden></div>
+
+  <!-- SHELL DASHBOARD : SIDEBAR 220px + CONTENU PRINCIPAL -->
+  <div class="portal-shell">
+
+    <aside class="portal-sidebar" id="portal-sidebar" aria-label="Navigation du portail" data-i18n-aria="nav.aria">
+      <nav class="portal-sidebar__nav">
+        <div class="portal-nav-group">
+          <div class="portal-nav-group__label" data-i18n="sb.group.account">MON COMPTE</div>
+          <a class="portal-side-link is-active" href="#overview-section" data-nav-section="overview">
+            <span class="v-icon v-icon--sm" data-icon="icon-home" aria-hidden="true"></span>
+            <span data-i18n="sb.overview">Vue d'ensemble</span>
+          </a>
+          <a class="portal-side-link" href="#pairing-section" data-nav-section="pairing">
+            <span class="v-icon v-icon--sm" data-icon="icon-link" aria-hidden="true"></span>
+            <span data-i18n="sb.pairing">Appairage RFC 8628</span>
+          </a>
+          <a class="portal-side-link" href="#devices-section" data-nav-section="devices">
+            <span class="v-icon v-icon--sm" data-icon="icon-devices" aria-hidden="true"></span>
+            <span data-i18n="sb.devices">Appareils &amp; Passkeys</span>
+          </a>
+          <a class="portal-side-link" href="#privacy-section" data-nav-section="privacy">
+            <span class="v-icon v-icon--sm" data-icon="icon-shield" aria-hidden="true"></span>
+            <span data-i18n="sb.privacy">Confidentialité RGPD</span>
+          </a>
+          <a class="portal-side-link" href="../../packages/replay-core/index.html">
+            <span class="v-icon v-icon--sm" data-icon="icon-external" aria-hidden="true"></span>
+            <span data-i18n="sb.replay">Ouvrir Replay</span>
+          </a>
+        </div>
+
+        <div class="portal-nav-group" id="sidebar-admin-group" hidden>
+          <div class="portal-nav-group__label" data-i18n="sb.group.admin">ADMINISTRATION</div>
+          <a class="portal-side-link" href="#admin-section" data-nav-section="admin">
+            <span class="v-icon v-icon--sm" data-icon="icon-admin" aria-hidden="true"></span>
+            <span data-i18n="sb.admin">Console Admin</span>
+          </a>
+          <a class="portal-side-link" href="#admin-users-card" data-nav-section="admin-users">
+            <span class="v-icon v-icon--sm" data-icon="icon-users" aria-hidden="true"></span>
+            <span data-i18n="sb.adminUsers">Comptes &amp; Rôles</span>
+          </a>
+          <a class="portal-side-link" href="#audit-log-heading" data-nav-section="audit">
+            <span class="v-icon v-icon--sm" data-icon="icon-log" aria-hidden="true"></span>
+            <span data-i18n="sb.audit">Journal d'audit</span>
+          </a>
+        </div>
+
+        <div class="portal-nav-group portal-nav-group--secondary">
+          <div class="portal-nav-group__label" data-i18n="sb.group.links">ÉCOSYSTÈME</div>
+          <a class="portal-side-link portal-side-link--subtle" href="../site/index.html">
+            <span data-i18n="nav.site">Vitrine</span>
+          </a>
+          <a class="portal-side-link portal-side-link--subtle" href="../site/packs.html">
+            <span data-i18n="nav.packs">Packs</span>
+          </a>
+          <a class="portal-side-link portal-side-link--subtle" href="../site/security.html">
+            <span data-i18n="nav.security">Sécurité &amp; RGPD</span>
+          </a>
+        </div>
+      </nav>
+
+      <div class="portal-sidebar__footer">
+        <div class="portal-status-line">
+          <span class="portal-status-dot" id="sidebar-status-dot" aria-hidden="true"></span>
+          <span id="sidebar-mode-label" data-i18n="sb.mode.local">Mode local · DPAPI</span>
+        </div>
+        <div class="portal-sidebar__version font-mono"><span data-apsil-ver="web"></span> · apsil.eu</div>
+      </div>
+    </aside>
+
+    <main class="portal-main">
+
+      <!-- VUE D'ENSEMBLE & SESSION -->
+      <section class="portal-section" id="overview-section" aria-labelledby="auth-session-title">
+        <div class="portal-page-head">
+          <div class="portal-page-head__titles">
+            <div class="portal-page-title-row">
+              <h1 id="auth-session-title" class="portal-page-title" data-i18n="page.title">Portail Compte &amp; Appareils</h1>
+              <span class="v-badge v-badge--stale" id="auth-state-badge" data-i18n="auth.state.loading">Vérification…</span>
+              <span class="v-badge font-mono" id="auth-mode-badge" hidden></span>
+            </div>
+            <p class="portal-page-subtitle" data-i18n="page.subtitle">Gestion sans mot de passe (Discord OAuth2 PKCE + Passkeys WebAuthn), appairage RFC 8628 et contrôle RGPD local.</p>
+          </div>
+
+          <div class="portal-auth-actions">
+            <button class="v-btn v-btn--primary" id="btn-discord-login" type="button" disabled data-i18n="auth.discord">Connexion via Discord</button>
+            <button class="v-btn v-btn--secondary" id="btn-passkey-login" type="button" disabled title="Requiert un compte déjà initialisé via Discord et une Passkey enregistrée" data-i18n="auth.passkeyLogin" data-i18n-title="auth.passkeyLoginTitle">Connexion par Passkey</button>
+            <button class="v-btn v-btn--secondary" id="btn-add-passkey" type="button" disabled hidden data-i18n="auth.addPasskey">Ajouter une Passkey WebAuthn</button>
+          </div>
+        </div>
+
+        <div class="portal-notice" role="region" aria-label="Notice RGPD et fonctionnement local" data-i18n-aria="banner.aria">
+          <span class="v-icon v-icon--md portal-notice__icon" data-icon="icon-shard-ok" aria-hidden="true"></span>
+          <div class="portal-notice__body">
+            <p class="portal-notice__text"><strong data-i18n="banner.optionalTitle">Compte optionnel :</strong> <span data-i18n="banner.optionalDesc">Apsil Agent et Apsil Replay fonctionnent 100 % localement sans compte ni connexion.</span></p>
+            <p class="portal-notice__text" id="auth-user-meta" data-i18n="auth.meta.loading">Vérification de la session auprès de l'API…</p>
+            <p class="portal-notice__sub" data-i18n="banner.sub">Cookies HttpOnly · Zéro token en localStorage · Liaison sortante RFC 8628 · connect-src 'self' (/api/*) — simulation hors-ligne réservée à file://.</p>
+          </div>
+        </div>
+
+        <div class="portal-error-banner" id="portal-server-error" role="alert" hidden>
+          <div class="portal-error-banner__body">
+            <strong class="portal-error-banner__title" data-i18n="error.banner.title">API de session indisponible</strong>
+            <p class="portal-error-banner__text" id="portal-server-error-desc" data-i18n="error.banner.desc">Impossible de contacter le serveur d'authentification. Aucun mode démo simulé n'est affiché sur HTTP(S) ; vos fichiers locaux restent pleinement utilisables.</p>
+          </div>
+          <button class="v-btn v-btn--secondary" id="btn-retry-session" type="button" data-i18n="error.banner.retry">Réessayer</button>
+        </div>
+      </section>
+
+      <!-- CONSOLE ADMIN (DEVERROUILLEE POUR ROLE ADMIN UNIQUEMENT) -->
+      <section class="portal-section" id="admin-section" aria-labelledby="admin-title" hidden>
+        <div class="portal-section__head">
+          <div>
+            <h2 id="admin-title" data-i18n="admin.title">Console Admin</h2>
+            <p class="portal-section__desc" data-i18n="admin.subtitle">Compteurs techniques agrégés uniquement — zéro IP, zéro email non fourni, zéro télémétrie de jeu.</p>
+          </div>
+          <div class="portal-actions-inline">
+            <span class="v-badge v-badge--info font-mono" data-i18n="admin.badge">Admin · RGPD</span>
+            <button class="v-btn v-btn--secondary" id="btn-admin-refresh" type="button">
+              <span class="v-icon v-icon--sm" data-icon="icon-refresh" aria-hidden="true"></span>
+              <span data-i18n="admin.refresh">Actualiser</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- 4 CARTES KPI TABULAIRES (donnees reelles /api/admin/overview uniquement) -->
+        <div class="admin-kpi-grid" aria-label="Indicateurs clés de la plateforme" data-i18n-aria="admin.kpi.aria">
+          <div class="v-card admin-kpi-card">
+            <div class="admin-kpi-card__label" data-i18n="admin.kpi.users">Comptes inscrits</div>
+            <div class="admin-kpi-card__value tabular-nums font-mono" id="admin-kpi-users">—</div>
+            <div class="admin-kpi-card__sub" id="admin-kpi-users-sub" data-i18n="admin.kpi.waiting">En attente de /api/admin/overview</div>
+          </div>
+
+          <div class="v-card admin-kpi-card">
+            <div class="admin-kpi-card__label" data-i18n="admin.kpi.devices">Appareils appairés</div>
+            <div class="admin-kpi-card__value tabular-nums font-mono" id="admin-kpi-devices">—</div>
+            <div class="admin-kpi-card__sub" id="admin-kpi-devices-sub">—</div>
+          </div>
+
+          <div class="v-card admin-kpi-card">
+            <div class="admin-kpi-card__label" data-i18n="admin.kpi.passkeys">Passkeys FIDO2</div>
+            <div class="admin-kpi-card__value tabular-nums font-mono" id="admin-kpi-passkeys">—</div>
+            <div class="admin-kpi-card__sub" id="admin-kpi-passkeys-sub">Fido2NetLib · WebAuthn</div>
+          </div>
+
+          <div class="v-card admin-kpi-card">
+            <div class="admin-kpi-card__label" data-i18n="admin.kpi.sessions">Sessions web actives</div>
+            <div class="admin-kpi-card__value tabular-nums font-mono" id="admin-kpi-sessions">—</div>
+            <div class="admin-kpi-card__sub" id="admin-kpi-sessions-sub">Cookies BFF HttpOnly</div>
+          </div>
+        </div>
+
+        <!-- STATISTIQUES AGREGEES COMPLETES -->
+        <div class="v-card portal-card-table">
+          <div class="portal-card-head portal-card-head--pad">
+            <h3 class="portal-card-title" data-i18n="admin.stats.title">Statistiques agrégées de la plateforme</h3>
+            <span class="v-badge font-mono" data-i18n="admin.stats.badge">Agrégé · Sans PII</span>
+          </div>
+          <div class="table-scroll">
+            <table class="v-table">
+              <thead>
+                <tr>
+                  <th data-i18n="admin.stats.col.metric">Indicateur</th>
+                  <th class="num" data-i18n="admin.stats.col.value">Valeur</th>
+                  <th data-i18n="admin.stats.col.detail">Détail</th>
+                </tr>
+              </thead>
+              <tbody id="admin-stats-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- COMPTES & ATTRIBUTION DES ROLES + FILTRES CLIENT-SIDE -->
+        <div class="v-card portal-card-table" id="admin-users-card">
+          <div class="portal-card-head portal-card-head--pad">
+            <div class="portal-card-title-group">
+              <h3 class="portal-card-title" data-i18n="admin.users.title">Administration — Comptes &amp; Attribution des rôles</h3>
+              <span class="v-badge font-mono tabular-nums" id="admin-users-count">0</span>
+            </div>
+          </div>
+
+          <div class="admin-filter-bar">
+            <div class="admin-search-wrap">
+              <span class="v-icon v-icon--sm admin-search-wrap__icon" data-icon="icon-search" aria-hidden="true"></span>
+              <label for="admin-user-search" class="v-sr-only" data-i18n="admin.search.aria">Rechercher un utilisateur</label>
+              <input class="portal-input admin-search-input" id="admin-user-search" type="search" placeholder="Rechercher un nom d'utilisateur..." autocomplete="off" data-i18n-placeholder="admin.search.placeholder">
+            </div>
+
+            <div class="admin-role-pills" id="admin-role-filters" role="group" aria-label="Filtrer par rôle" data-i18n-aria="admin.filter.aria">
+              <button type="button" class="admin-role-pill is-active" data-role-filter="all" aria-pressed="true" data-i18n="admin.filter.all">Tout</button>
+              <button type="button" class="admin-role-pill" data-role-filter="admin" aria-pressed="false" data-i18n="admin.filter.admin">Admin</button>
+              <button type="button" class="admin-role-pill" data-role-filter="tester" aria-pressed="false" data-i18n="admin.filter.tester">Tester</button>
+              <button type="button" class="admin-role-pill" data-role-filter="user" aria-pressed="false" data-i18n="admin.filter.user">User</button>
+            </div>
+          </div>
+
+          <div class="table-scroll">
+            <table class="v-table">
+              <thead>
+                <tr>
+                  <th data-i18n="admin.users.col.user">Utilisateur</th>
+                  <th data-i18n="admin.users.col.role">Rôle actuel</th>
+                  <th class="num" data-i18n="admin.users.col.devices">Appareils</th>
+                  <th class="num" data-i18n="admin.users.col.passkeys">Passkeys</th>
+                  <th data-i18n="admin.users.col.created">Inscrit le</th>
+                  <th data-i18n="admin.users.col.last">Dernière activité</th>
+                  <th class="num" data-i18n="admin.users.col.action">Modifier le rôle</th>
+                </tr>
+              </thead>
+              <tbody id="admin-users-tbody"></tbody>
+            </table>
+          </div>
+
+          <div class="admin-pagination" id="admin-users-pagination" hidden>
+            <div class="admin-pagination__meta font-mono tabular-nums" id="admin-page-summary">—</div>
+            <div class="admin-pagination__controls">
+              <label class="admin-pagination__label" for="admin-page-size" data-i18n="admin.page.size">Par page</label>
+              <select class="portal-select" id="admin-page-size" aria-label="Utilisateurs par page" data-i18n-aria="admin.page.sizeAria">
+                <option value="10">10</option>
+                <option value="25" selected>25</option>
+                <option value="50">50</option>
+                <option value="100">100</option>
+              </select>
+              <button type="button" class="v-btn v-btn--secondary" id="btn-admin-prev" disabled data-i18n="admin.page.prev">Précédent</button>
+              <button type="button" class="v-btn v-btn--secondary" id="btn-admin-next" disabled data-i18n="admin.page.next">Suivant</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- APPAIRAGE RFC 8628 & CONFIDENTIALITE RGPD -->
+      <section class="portal-section">
+        <div class="portal-grid-2">
+          <article class="v-card portal-card-surface" id="pairing-section" aria-labelledby="rfc-title">
+            <div class="portal-card-head">
+              <div>
+                <h2 id="rfc-title" class="portal-card-title" data-i18n="rfc.title">Appairage Apsil Agent (RFC 8628)</h2>
+                <p class="portal-card-sub" data-i18n="rfc.subtitle">Liaison sortante sans secret OAuth embarqué ni port ouvert.</p>
+              </div>
+              <span class="v-badge v-badge--info font-mono">Device Flow</span>
+            </div>
+
+            <div class="rfc-code-well">
+              <div class="rfc-code-display tabular-nums" id="rfc-preview-code" aria-live="polite">----</div>
+              <span class="rfc-code-well__hint font-mono" data-i18n="rfc.hint">Code affiché dans Apsil Agent</span>
+            </div>
+
+            <div class="portal-form-row">
+              <div class="portal-field portal-field--code">
+                <label for="rfc-code-input" class="portal-label" data-i18n="rfc.codeLabel">Code d'appairage</label>
+                <input class="portal-input" id="rfc-code-input" type="text" value="" maxlength="9" placeholder="XXXX-XXXX" aria-label="Code d'appairage RFC 8628" data-i18n-aria="rfc.codeAria">
+              </div>
+              <div class="portal-field portal-field--grow">
+                <label for="rfc-device-label" class="portal-label" data-i18n="rfc.deviceLabel">Nom de l'appareil</label>
+                <input class="portal-input" id="rfc-device-label" type="text" value="Poste Principal — Windows 11" maxlength="48" placeholder="Nom de l'appareil" aria-label="Nom de l'appareil" data-i18n-aria="rfc.deviceAria" data-i18n-placeholder="rfc.devicePlaceholder">
+              </div>
+            </div>
+
+            <div class="portal-check-list">
+              <div class="portal-check-item">
+                <span><span class="font-mono">device:pair</span> &amp; <span class="font-mono">profile:read</span></span>
+                <span class="v-badge v-badge--ok" data-i18n="rfc.scope.ok">Autorisé</span>
+              </div>
+              <div class="portal-check-item">
+                <span><span class="font-mono">GET /time</span> (<span class="font-mono">cristian-v1</span>)</span>
+                <span class="v-badge v-badge--ok" data-i18n="rfc.scope.avail">Disponible</span>
+              </div>
+              <div class="portal-check-item">
+                <span data-i18n="rfc.scope.realtime">Publication temps réel &amp; transfert serveur</span>
+                <span class="v-badge v-badge--pending-approval" data-i18n="rfc.scope.locked">Verrouillé · Accord RSI</span>
+              </div>
+            </div>
+
+            <div class="portal-form-actions">
+              <button class="v-btn" id="btn-gen-code" type="button" hidden data-i18n="rfc.btnGen">Nouveau code démo</button>
+              <button class="v-btn v-btn--primary" id="btn-pair-device" type="button" disabled data-i18n="rfc.btnPair">Valider l'appairage</button>
+            </div>
+          </article>
+
+          <article class="v-card portal-card-surface" id="privacy-section" aria-labelledby="privacy-title">
+            <div class="portal-card-head">
+              <div>
+                <h2 id="privacy-title" class="portal-card-title" data-i18n="privacy.title">Confidentialité &amp; droits RGPD</h2>
+                <p class="portal-card-sub" data-i18n="privacy.subtitle">Stockage local DPAPI et visibilité configurable.</p>
+              </div>
+              <span class="v-badge font-mono">DPAPI · UE</span>
+            </div>
+
+            <div class="portal-field">
+              <div class="portal-label-row">
+                <label for="privacy-level-select" class="portal-label" data-i18n="privacy.selectLabel">Visibilité cible par défaut</label>
+                <span class="v-badge v-badge--pending-approval" data-i18n="privacy.lockedBadge">Verrouillé · Accord RSI</span>
+              </div>
+              <select class="portal-select portal-select--full" id="privacy-level-select" disabled>
+                <option value="Exact" data-i18n="privacy.opt.exact">Exact — Δ relatif au mètre</option>
+                <option value="Approx" selected data-i18n="privacy.opt.approx">Approx (Recommandé) — Δ à 1 km + 8 secteurs</option>
+                <option value="Zone" data-i18n="privacy.opt.zone">Zone — Libellé de zone uniquement</option>
+                <option value="Statut" data-i18n="privacy.opt.status">Statut — HP &amp; états, aucune position</option>
+              </select>
+              <p class="portal-field-note" data-i18n="privacy.lockedNote">Préférence réservée aux futures fonctions multi-joueurs — sans effet sur vos captures locales solo (aucune position transmise).</p>
+            </div>
+
+            <ul class="portal-feature-list">
+              <li data-i18n="privacy.bullet1">Passphrase gRPC &amp; refresh tokens chiffrés localement sous Windows DPAPI (CurrentUser), jamais envoyés au portail.</li>
+              <li data-i18n="privacy.bullet2">Droit d'accès, d'export (POST /me/export) et de suppression en cascade : contact@apsil.eu. Journal d'audit sans IP purgé automatiquement à 180 j.</li>
+              <li data-i18n="privacy.bullet3">Signalement d'incident (24 h) : contact@apsil.eu avec l'objet [INCIDENT-SEC].</li>
+              <li data-i18n="privacy.bullet4">Transfert hors UE ponctuel vers Discord Inc. (USA, scope identify seul) uniquement en cas de connexion portail. Droit de réclamation : CNIL (cnil.fr) ou autorité UE.</li>
+            </ul>
+
+            <div class="portal-form-actions">
+              <button class="v-btn" id="btn-export-rgpd" type="button" disabled data-i18n="privacy.btnExport">Exporter mes données (JSON)</button>
+              <button class="v-btn v-btn--danger" id="btn-delete-account" type="button" disabled hidden data-i18n="privacy.btnDelete">Supprimer mon compte</button>
+              <button class="v-btn v-btn--ghost" id="btn-reset-demo" type="button" hidden data-i18n="privacy.btnReset">Réinitialiser la simulation</button>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- MES APPAREILS, PASSKEYS & JOURNAL D'AUDIT -->
+      <section class="portal-section" id="devices-section" aria-labelledby="devices-title">
+        <div class="portal-section__head">
+          <div>
+            <h2 id="devices-title" data-i18n="devices.title">Appareils &amp; Passkeys</h2>
+            <p class="portal-section__desc" data-i18n="devices.subtitle">Révocation immédiate · Rotation des refresh tokens · Clés FIDO2</p>
+          </div>
+        </div>
+
+        <div class="v-card portal-card-table">
+          <div class="portal-card-head portal-card-head--pad">
+            <h3 class="portal-card-title" data-i18n="devices.tableTitle">Mes appareils appairés</h3>
+            <span class="v-badge font-mono">RFC 8628</span>
+          </div>
+          <div class="table-scroll">
+            <table class="v-table">
+              <thead>
+                <tr>
+                  <th data-i18n="devices.col.device">Appareil</th>
+                  <th data-i18n="devices.col.code">Code / ID</th>
+                  <th data-i18n="devices.col.storage">Stockage secret</th>
+                  <th data-i18n="devices.col.seen">Dernière activité</th>
+                  <th data-i18n="devices.col.status">Statut</th>
+                  <th class="num" data-i18n="devices.col.action">Action</th>
+                </tr>
+              </thead>
+              <tbody id="devices-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="v-card portal-card-table">
+          <div class="portal-card-head portal-card-head--pad">
+            <h3 class="portal-card-title" data-i18n="passkeys.tableTitle">Mes Passkeys WebAuthn (FIDO2)</h3>
+            <span class="v-badge v-badge--info font-mono">FIDO2</span>
+          </div>
+          <div class="table-scroll">
+            <table class="v-table">
+              <thead>
+                <tr>
+                  <th data-i18n="passkeys.col.label">Passkey</th>
+                  <th data-i18n="passkeys.col.type">Type</th>
+                  <th data-i18n="passkeys.col.created">Créée le</th>
+                  <th data-i18n="passkeys.col.last">Dernière utilisation</th>
+                  <th class="num" data-i18n="passkeys.col.action">Action</th>
+                </tr>
+              </thead>
+              <tbody id="passkeys-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="v-card portal-card-surface">
+          <div class="portal-card-head">
+            <h3 class="portal-card-title" id="audit-log-heading" data-i18n="audit.heading">Journal d'audit du compte</h3>
+            <span class="v-badge font-mono" data-i18n="audit.badge">Sans IP</span>
+          </div>
+          <ul class="audit-log" id="account-audit-log"></ul>
+        </div>
+      </section>
+
+      <!-- ACCES REPLAY LOCAL -->
+      <section class="portal-section" id="replay" aria-labelledby="replay-title">
+        <div class="v-card portal-replay-card">
+          <div>
+            <div class="portal-card-head">
+              <h2 id="replay-title" class="portal-card-title" data-i18n="replay.title">Ouvrir Apsil Replay (3D/2D local)</h2>
+              <span class="v-badge v-badge--ok font-mono">file:// · CSP connect-src 'none'</span>
+            </div>
+            <p class="portal-card-sub" data-i18n="replay.desc">Chargez vos fichiers .apreplay ou .jsonl localement sans téléversement (plafond anti-bombe : 64 Mio).</p>
+          </div>
+          <div class="portal-actions-inline">
+            <a class="v-btn v-btn--primary" href="../../packages/replay-core/index.html" data-i18n="replay.cta">Lancer Apsil Replay</a>
+            <a class="v-btn" href="../site/security.html" data-i18n="replay.security">Politique Sécurité &amp; RGPD</a>
+          </div>
+        </div>
+      </section>
+
+      <footer class="portal-footer">
+        <div class="portal-footer-grid">
+          <div>
+            <strong class="portal-footer__title">Apsil — Portail (<span class="font-mono">apsil.eu</span>) · <span data-apsil-ver="web"></span></strong>
+            <p class="portal-footer__copy" data-i18n="footer.legal">
+              Apsil est un outil communautaire indépendant, gratuit et open-source (AGPL-3.0 ; contrats et 5 archétypes MIT), ni affilié, ni approuvé, ni supporté par Roberts Space Industries (RSI) ou Cloud Imperium Games (CIG). Compatible avec Star Citizen 5.0+ (Telemetry SDK <span data-apsil-ver="sdk"></span>). Contact : contact@apsil.eu.
+            </p>
+            <div class="portal-footer-links">
+              <a href="../site/index.html" data-i18n="nav.site">Vitrine</a>
+              <a href="../site/packs.html" data-i18n="nav.packs">Packs</a>
+              <a href="../site/security.html" data-i18n="nav.security">Sécurité &amp; Transparence</a>
+              <a href="../../packages/replay-core/index.html" data-i18n="footer.replay">Apsil Replay</a>
+              <a href="https://github.com/apsil-eu/apsil-web" target="_blank" rel="noopener noreferrer" data-i18n="footer.source">Code source (AGPL-3.0 §13)</a>
+            </div>
+          </div>
+          <div>
+            <strong class="portal-footer__title" data-i18n="footer.rightTitle">RGPD &amp; Indépendance</strong>
+            <p class="portal-footer__copy" data-i18n="footer.legalSecondary">
+              100 % autofinancé, aucune collecte de dons active ni prévue, zéro télémétrie envoyée en mode public-local. Stockage DPAPI local, hébergement UE (FR/DE), zéro actif .p4k, zéro pub, zéro paywall · contact@apsil.eu.
+            </p>
+          </div>
+        </div>
+      </footer>
+
+    </main>
+  </div>
+
+  <dialog class="portal-dialog" id="portal-confirm-dialog" aria-labelledby="portal-confirm-title" aria-describedby="portal-confirm-desc">
+    <form method="dialog" class="portal-dialog__form">
+      <div class="portal-dialog__head">
+        <h3 id="portal-confirm-title" class="portal-dialog__title" data-i18n="dialog.confirmTitle">Confirmation</h3>
+        <button class="v-btn v-btn--ghost" type="submit" value="cancel" aria-label="Fermer" data-i18n="dialog.close" data-i18n-aria="dialog.close">Fermer</button>
+      </div>
+      <p id="portal-confirm-desc" class="portal-dialog__desc"></p>
+      <div class="portal-dialog__actions">
+        <button class="v-btn v-btn--ghost" type="submit" value="cancel" id="portal-confirm-cancel" data-i18n="dialog.cancel">Annuler</button>
+        <button class="v-btn v-btn--primary" type="submit" value="confirm" id="portal-confirm-ok" data-i18n="dialog.confirm">Confirmer</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog class="portal-dialog" id="portal-prompt-dialog" aria-labelledby="portal-prompt-title" aria-describedby="portal-prompt-desc">
+    <form method="dialog" class="portal-dialog__form">
+      <div class="portal-dialog__head">
+        <h3 id="portal-prompt-title" class="portal-dialog__title" data-i18n="dialog.passkeyTitle">Nouvelle Passkey</h3>
+        <button class="v-btn v-btn--ghost" type="submit" value="cancel" aria-label="Fermer" data-i18n="dialog.close" data-i18n-aria="dialog.close">Fermer</button>
+      </div>
+      <p id="portal-prompt-desc" class="portal-dialog__desc" data-i18n="dialog.passkeyDesc">Nom de cette Passkey (ex. PC Bureau Windows Hello) :</p>
+      <label for="portal-prompt-input" class="v-sr-only" data-i18n="dialog.passkeyLabel">Nom de la Passkey</label>
+      <input class="portal-input" id="portal-prompt-input" type="text" maxlength="48" autocomplete="off">
+      <div class="portal-dialog__actions">
+        <button class="v-btn v-btn--ghost" type="submit" value="cancel" data-i18n="dialog.cancel">Annuler</button>
+        <button class="v-btn v-btn--primary" type="submit" value="confirm" id="portal-prompt-ok" data-i18n="dialog.save">Continuer</button>
+      </div>
+    </form>
+  </dialog>
+
+  <div class="portal-toast" id="portal-toast" role="status" aria-live="polite" hidden></div>
+
+  <script defer src="release-info.js"></script>
+  <script defer src="portal.js"></script>
+</body>
+</html>
